@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="149" />
+    <meta name="build-version" content="150" />
     <meta name="catalog-tapes" content="9500" />
     <script>
       (function () {
-        var BUILD = '149';
+        var BUILD = '150';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -40,7 +40,7 @@
           var seen = null;
           try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
           try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=149(?:&|#|$)/.test(window.location.search);
+          var hasVersionParam = /[?&]v=150(?:&|#|$)/.test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
@@ -1259,6 +1259,63 @@
       .page-btn.is-current{ background:var(--gold); color:#241a02; border-color:var(--gold); cursor:default; }
       .page-btn.is-disabled{ opacity:.4; cursor:default; }
       .page-ellipsis{ color:var(--muted); padding:0 2px; font-weight:700; }
+
+      /* ——— Build 150 ———
+         1) Carousel covers are never shrunk or cropped again:
+            the featured slide is stacked like a regular card —
+            the cover picture runs the full width of the card at
+            its natural square shape (aspect-ratio 1/1, no height
+            cap, no fixed narrow column, no 180px phone cap) and
+            the photo itself uses object-fit:contain, so the
+            whole picture always shows. The card gets shorter
+            from the info area below the picture instead: tighter
+            padding, smaller tags / title / byline, the
+            description still clamps to two lines, only the first
+            highlight shows, and the buttons shrink.
+         2) Tape spotlights is a carousel now (.spotc- below),
+            sitting above "How streaming & downloading works".
+         3) Both carousels loop forever: each track carries a
+            clone of the last slide in front and a clone of the
+            first slide behind, and the script steps onto a clone
+            at either end, then hops — with no visible motion —
+            to the matching real slide, so the rotation never
+            snaps back to the start. */
+      .featured-carousel{ max-width:660px; }
+      .feat-slide{ flex-direction:column; }
+      .feat-cover-btn{ flex:none; width:100%; }
+      .feat-slide .cover{ width:100%; aspect-ratio:1/1; height:auto; max-height:none; padding:16px; }
+      .feat-slide .cover-photo{ object-fit:contain; background:#0a0703; }
+      .feat-slide .cover .ctitle{ font-size:1.45rem; }
+      .feat-slide .cover .cartist{ font-size:.86rem; }
+      .feat-slide .cover .reel{ width:40px; height:40px; flex-basis:40px; border-width:3px; }
+      .feat-slide .body{ padding:9px 14px 11px; }
+      .feat-slide .tagrow{ margin-bottom:4px; gap:6px; }
+      .feat-slide .tag{ font-size:.64rem; padding:3px 7px; }
+      .featured h2.feat-title{ font-size:1.02rem; line-height:1.15; }
+      .feat-slide .byline{ font-size:.82rem; margin:2px 0 4px; }
+      .feat-desc{ font-size:.85rem; line-height:1.35; }
+      .feat-slide .highlights{ margin-bottom:6px; font-size:.8rem; line-height:1.3; }
+      .feat-slide .highlights li:nth-child(n+2){ display:none; }
+      .feat-slide .actions{ margin-top:4px; gap:8px; }
+      .feat-slide .btn{ padding:6px 11px; min-height:36px; font-size:.82rem; }
+      .feat-slide .stream-note{ font-size:.74rem; margin-top:4px; }
+      @media (max-width:760px){
+        .feat-slide{ flex-direction:column; }
+        .feat-cover-btn{ flex:none; width:100%; }
+        .feat-slide .cover{ height:auto; padding:12px; }
+        .feat-slide .cover .ctitle{ font-size:1.15rem; }
+        .feat-slide .cover .cartist{ font-size:.78rem; }
+        .feat-slide .cover .reel{ width:30px; height:30px; flex-basis:30px; border-width:2px; }
+      }
+      /* Tape Spotlight carousel: one write-up at a time in a
+         clipped viewport, the track sliding between them. */
+      .spotc-head{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+      .spotc-head h2{ margin-bottom:0; }
+      .spotc-viewport{ overflow:hidden; border-radius:10px; margin-top:2px; touch-action:pan-y; cursor:grab; }
+      .spotc-viewport.is-dragging{ cursor:grabbing; }
+      .spotc-track{ display:flex; transition:transform .5s ease; -webkit-user-select:none; user-select:none; }
+      @media (prefers-reduced-motion: reduce){ .spotc-track{ transition:none; } }
+      .spotc-track .story{ flex:0 0 100%; min-width:0; }
     </style>
   </head>
   <body>
@@ -1334,7 +1391,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes on the shelf</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 149 · 9,500 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 150 · 9,500 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1503,6 +1560,62 @@
         </div>
       </section>
 
+      <section class="stories" id="spotlights" aria-label="Tape spotlights">
+        <div class="spotc-head">
+          <h2>Tape spotlights</h2>
+          <div class="feat-nav">
+            <button type="button" class="feat-arrow" id="spotcPrev" aria-label="Previous tape spotlight">‹</button>
+            <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
+          </div>
+        </div>
+        <p class="sub">Four tapes that explain what this library is for — start with any of them.</p>
+        <div class="spotc-viewport" id="spotcViewport">
+          <div class="spotc-track" id="spotcTrack">
+          <article class="story">
+            <div class="tagrow"><span class="tag region">Dirty South · Baton Rouge</span><span class="tag">2013</span><span class="tag">22 tracks</span></div>
+            <h3>The Luca Brasi Story — Kevin Gates</h3>
+            <p>Some breakout tapes announce an artist; this one introduced a whole persona. Gates named his alter ego after the Godfather's enforcer and then rapped like a man confessing and threatening in the same breath — Satellites and 4 Legs and a Biscuit turned a Baton Rouge street reputation into a national one when the tape premiered on LiveMixtapes in 2013. It is the front door to one of the deepest modern runs on the Dirty South shelf: Stranger Than Fiction, Luca Brasi 2 and By Any Means all sit a search away.</p>
+            <div class="spacer"></div>
+            <div class="actions">
+              <button type="button" class="btn btn-play" data-play-id="TheLucaBrasiStory" data-play-title="The Luca Brasi Story" data-play-artist="Kevin Gates · Baton Rouge, Louisiana">▶ Play</button>
+              <a class="btn btn-dl" href="https://archive.org/details/TheLucaBrasiStory" target="_blank" rel="noopener">↓ Download this tape</a>
+            </div>
+          </article>
+          <article class="story">
+            <div class="tagrow"><span class="tag region">Dirty South · Houston</span><span class="tag">1996</span><span class="tag">Chopped &amp; Screwed</span></div>
+            <h3>Chapter 012: June 27th — DJ Screw</h3>
+            <p>Recorded on DJ Screw's birthday, June 27th 1996, this is the most famous Screw tape ever made — Big Moe, Big Pokey, Yungstar and the Screwed Up Click passing the mic over one beat for more than half an hour, slowed to a syrup-thick crawl. Houston treats it like a civic holiday; the freestyle's opening minutes have been sampled and quoted ever since. The tape survives in its original grey-tape form as a ZIP inside the Archive's collection, so it downloads here and streams on the collection's Archive page.</p>
+            <div class="spacer"></div>
+            <div class="actions">
+              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-ii-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
+              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-ii-zipped/DJScrewChapter012June27th1996.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
+            </div>
+          </article>
+          <article class="story">
+            <div class="tagrow"><span class="tag region">Dirty South · Atlanta</span><span class="tag">2015</span><span class="tag">Holiday trap</span></div>
+            <h3>East Atlanta Santa 2 — Gucci Mane</h3>
+            <p>Gucci Mane turned Christmas into a release strategy. The first East Atlanta Santa arrived on Christmas Day 2014 while he was still incarcerated; this sequel, The Night GuWop Stole X-Mas, landed Christmas 2015 with Post Malone, Riff Raff and Lil B on Embarrassed and a pre-fame 21 Savage on Down. It is the middle chapter of a three-tape holiday run — the full East Atlanta Santa series, plus Gucci's Wilt Chamberlain run, is shelved on the Dirty South shelf. This chapter is a direct ZIP download from the Archive's collection.</p>
+            <div class="spacer"></div>
+            <div class="actions">
+              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
+              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-zipped/Gucci_Mane_-_East_Atlanta_Santa_2-2015.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
+            </div>
+          </article>
+          <article class="story">
+            <div class="tagrow"><span class="tag region">R&amp;B · Virginia</span><span class="tag">2011</span><span class="tag">Slow jams</span></div>
+            <h3>Anticipation II — Trey Songz</h3>
+            <p>Between studio albums, Trey Songz built the Anticipation series into the defining R&amp;B mixtape run of its era — full-length, all-original tapes given away free that his core fans rank with his best albums. Anticipation II, from 2011, is the chapter where the formula locks in: bedroom ballads, rap-sung hybrids, and the patience to let a slow record breathe. The whole series is on the R&amp;B shelf; this chapter downloads as a ZIP from the Archive's collection and streams on the collection page.</p>
+            <div class="spacer"></div>
+            <div class="actions">
+              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
+              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-zipped/Trey_Songz_-_Anticipation_2-2011.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="feat-dots" id="spotcDots" aria-label="Choose a tape spotlight"></div>
+      </section>
+
       <section class="how">
         <h2><button type="button" class="fold-toggle" aria-expanded="false" aria-controls="howBody">How streaming &amp; downloading works <span class="fold-chev" aria-hidden="true">▾</span></button></h2>
         <div class="fold-body" id="howBody" hidden>
@@ -1576,53 +1689,6 @@
             <p>Before a record deal, there was the radio freestyle: one mic, one beat, no second takes. Sway &amp; Tech's Wake Up Show and Stretch &amp; Bobbito's WKCR broadcasts were hip-hop's proving grounds — Big L, KRS-One and a young Eminem all passed through them — and Hot 97 kept the tradition live. The other half of this shelf is the DJ as headliner: ITF and Red Bull Thre3style battles, the Invisibl Skratch Piklz turning turntables into an instrument, and Grandmaster Flash live in 1983, when it was all just starting.</p>
           </article>
         </div>
-        </div>
-      </section>
-
-      <section class="stories" id="spotlights" aria-label="Tape spotlights">
-        <h2>Tape spotlights</h2>
-        <p class="sub">Four tapes that explain what this library is for — start with any of them.</p>
-        <div class="story-grid">
-          <article class="story">
-            <div class="tagrow"><span class="tag region">Dirty South · Baton Rouge</span><span class="tag">2013</span><span class="tag">22 tracks</span></div>
-            <h3>The Luca Brasi Story — Kevin Gates</h3>
-            <p>Some breakout tapes announce an artist; this one introduced a whole persona. Gates named his alter ego after the Godfather's enforcer and then rapped like a man confessing and threatening in the same breath — Satellites and 4 Legs and a Biscuit turned a Baton Rouge street reputation into a national one when the tape premiered on LiveMixtapes in 2013. It is the front door to one of the deepest modern runs on the Dirty South shelf: Stranger Than Fiction, Luca Brasi 2 and By Any Means all sit a search away.</p>
-            <div class="spacer"></div>
-            <div class="actions">
-              <button type="button" class="btn btn-play" data-play-id="TheLucaBrasiStory" data-play-title="The Luca Brasi Story" data-play-artist="Kevin Gates · Baton Rouge, Louisiana">▶ Play</button>
-              <a class="btn btn-dl" href="https://archive.org/details/TheLucaBrasiStory" target="_blank" rel="noopener">↓ Download this tape</a>
-            </div>
-          </article>
-          <article class="story">
-            <div class="tagrow"><span class="tag region">Dirty South · Houston</span><span class="tag">1996</span><span class="tag">Chopped &amp; Screwed</span></div>
-            <h3>Chapter 012: June 27th — DJ Screw</h3>
-            <p>Recorded on DJ Screw's birthday, June 27th 1996, this is the most famous Screw tape ever made — Big Moe, Big Pokey, Yungstar and the Screwed Up Click passing the mic over one beat for more than half an hour, slowed to a syrup-thick crawl. Houston treats it like a civic holiday; the freestyle's opening minutes have been sampled and quoted ever since. The tape survives in its original grey-tape form as a ZIP inside the Archive's collection, so it downloads here and streams on the collection's Archive page.</p>
-            <div class="spacer"></div>
-            <div class="actions">
-              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-ii-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
-              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-ii-zipped/DJScrewChapter012June27th1996.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
-            </div>
-          </article>
-          <article class="story">
-            <div class="tagrow"><span class="tag region">Dirty South · Atlanta</span><span class="tag">2015</span><span class="tag">Holiday trap</span></div>
-            <h3>East Atlanta Santa 2 — Gucci Mane</h3>
-            <p>Gucci Mane turned Christmas into a release strategy. The first East Atlanta Santa arrived on Christmas Day 2014 while he was still incarcerated; this sequel, The Night GuWop Stole X-Mas, landed Christmas 2015 with Post Malone, Riff Raff and Lil B on Embarrassed and a pre-fame 21 Savage on Down. It is the middle chapter of a three-tape holiday run — the full East Atlanta Santa series, plus Gucci's Wilt Chamberlain run, is shelved on the Dirty South shelf. This chapter is a direct ZIP download from the Archive's collection.</p>
-            <div class="spacer"></div>
-            <div class="actions">
-              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
-              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-zipped/Gucci_Mane_-_East_Atlanta_Santa_2-2015.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
-            </div>
-          </article>
-          <article class="story">
-            <div class="tagrow"><span class="tag region">R&amp;B · Virginia</span><span class="tag">2011</span><span class="tag">Slow jams</span></div>
-            <h3>Anticipation II — Trey Songz</h3>
-            <p>Between studio albums, Trey Songz built the Anticipation series into the defining R&amp;B mixtape run of its era — full-length, all-original tapes given away free that his core fans rank with his best albums. Anticipation II, from 2011, is the chapter where the formula locks in: bedroom ballads, rap-sung hybrids, and the patience to let a slow record breathe. The whole series is on the R&amp;B shelf; this chapter downloads as a ZIP from the Archive's collection and streams on the collection page.</p>
-            <div class="spacer"></div>
-            <div class="actions">
-              <a class="btn btn-play" href="https://archive.org/details/hip-hop-mixtapes-collection-zipped" target="_blank" rel="noopener">▶ Stream on Archive</a>
-              <a class="btn btn-dl" href="https://archive.org/download/hip-hop-mixtapes-collection-zipped/Trey_Songz_-_Anticipation_2-2011.zip" target="_blank" rel="noopener">↓ Download ZIP</a>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -2719,7 +2785,7 @@
           }
         });
         if (!picks.length){ section.style.display = 'none'; return; }
-        trackEl.innerHTML = picks.map(function(x, n){
+        var slideHTML = picks.map(function(x, n){
           var t = x.t;
           var idx = x.i;
           var kind = streamKind(t);
@@ -2762,39 +2828,95 @@
                 '<a class="btn btn-dl" href="' + esc(t.dl ? t.dl.url : t.url) + '" target="_blank" rel="noopener">' + esc(t.btn || '↓ Download') + '</a>' +
               '</div>' + note +
             '</div></article>';
-        }).join('');
+        });
+        // Build 150: the track carries a clone of the last slide
+        // in front of the first and a clone of the first slide
+        // behind the last. The rotation steps onto a clone when
+        // it runs past either end, then hops — with the
+        // transition off, so nothing visibly moves — to the
+        // matching real slide (see step / settle below). The
+        // loop is continual: it never jerks back to the start.
+        if (picks.length > 1){
+          var cloneAttrs = ' aria-hidden="true" data-feat-clone="1"';
+          var firstClone = slideHTML[0].replace('<article ', '<article' + cloneAttrs + ' ');
+          var lastClone = slideHTML[slideHTML.length - 1].replace('<article ', '<article' + cloneAttrs + ' ');
+          trackEl.innerHTML = lastClone + slideHTML.join('') + firstClone;
+        } else {
+          trackEl.innerHTML = slideHTML.join('');
+        }
         if (dotsEl){
           dotsEl.innerHTML = picks.map(function(x, n){
             return '<button type="button" class="feat-dot" data-feat-dot="' + n + '" aria-label="Featured tape ' + (n + 1) + ' of ' + picks.length + ': ' + esc(x.t.title) + '" aria-current="' + (n === 0 ? 'true' : 'false') + '"></button>';
           }).join('');
         }
+        // Build 150: pos is the track position, clones included —
+        // with more than one pick, real slides sit at positions
+        // 1..N, position 0 is the clone of the last slide and
+        // position N+1 is the clone of the first. cur is the
+        // visitor-facing slide number the dots follow. settle()
+        // performs the invisible hop off a clone onto the real
+        // slide, so stepping past either end looks like the
+        // rotation simply keeps going around.
+        var N = picks.length;
+        var pos = N > 1 ? 1 : 0;
         var cur = 0;
         var timer = null;
         var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        function goTo(n){
-          cur = ((n % picks.length) + picks.length) % picks.length;
-          trackEl.style.transform = 'translateX(-' + (cur * 100) + '%)';
+        function render(animate){
+          if (animate){
+            trackEl.style.transition = '';
+          } else {
+            trackEl.style.transition = 'none';
+          }
+          trackEl.style.transform = 'translateX(-' + (pos * 100) + '%)';
+          if (!animate){
+            void trackEl.offsetWidth;
+            trackEl.style.transition = '';
+          }
           if (dotsEl){
             dotsEl.querySelectorAll('[data-feat-dot]').forEach(function(d){
               d.setAttribute('aria-current', parseInt(d.getAttribute('data-feat-dot'), 10) === cur ? 'true' : 'false');
             });
           }
         }
+        function settle(){
+          if (N < 2) return;
+          if (pos === 0){ pos = N; render(false); }
+          else if (pos === N + 1){ pos = 1; render(false); }
+        }
+        function step(dir){
+          if (N < 2) return;
+          settle();
+          pos += dir;
+          cur = (((pos - 1) % N) + N) % N;
+          render(true);
+          window.setTimeout(settle, 700);
+        }
+        function goTo(n){
+          if (N < 2){ cur = 0; render(false); return; }
+          settle();
+          cur = ((n % N) + N) % N;
+          pos = cur + 1;
+          render(true);
+        }
+        trackEl.addEventListener('transitionend', function(e){
+          if (e.propertyName === 'transform') settle();
+        });
         function start(){
           if (reduceMotion || picks.length < 2 || timer) return;
           timer = window.setInterval(function(){
             if (document.hidden) return;
             if (section.classList.contains('is-hidden')) return;
             if (document.body.classList.contains('modal-open')) return;
-            goTo(cur + 1);
+            step(1);
           }, 6000);
         }
         function stop(){
           if (timer){ window.clearInterval(timer); timer = null; }
         }
         function restart(){ stop(); start(); }
-        if (prevBtn) prevBtn.addEventListener('click', function(){ goTo(cur - 1); restart(); });
-        if (nextBtn) nextBtn.addEventListener('click', function(){ goTo(cur + 1); restart(); });
+        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
+        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
         if (dotsEl){
           dotsEl.addEventListener('click', function(e){
             var d = e.target && e.target.closest ? e.target.closest('[data-feat-dot]') : null;
@@ -2836,7 +2958,7 @@
             }
             if (dragOn){
               dragDX = dx;
-              trackEl.style.transform = 'translateX(calc(-' + (cur * 100) + '% + ' + dx + 'px))';
+              trackEl.style.transform = 'translateX(calc(-' + (pos * 100) + '% + ' + dx + 'px))';
             }
           }
           function featDragEnd(){
@@ -2852,14 +2974,15 @@
             window.setTimeout(function(){ featSuppressClick = false; }, 400);
             var w = featViewport.clientWidth || 0;
             var threshold = Math.max(40, w * 0.18);
-            if (dx <= -threshold) goTo(cur + 1);
-            else if (dx >= threshold) goTo(cur - 1);
-            else goTo(cur);
+            if (dx <= -threshold) step(1);
+            else if (dx >= threshold) step(-1);
+            else render(true);
             restart();
           }
           featViewport.addEventListener('pointerdown', function(e){
             if (picks.length < 2 || dragX !== null) return;
             if (e.button !== undefined && e.button !== 0) return;
+            settle();
             dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragOn = false;
             window.addEventListener('pointermove', featDragMove);
             window.addEventListener('pointerup', featDragEnd, { once: true });
@@ -2874,7 +2997,178 @@
         section.addEventListener('pointerleave', start);
         section.addEventListener('focusin', stop);
         section.addEventListener('focusout', start);
-        goTo(0);
+        render(false);
+        start();
+      })();
+
+      // ——— Tape Spotlight carousel (Build 150) ———
+      // The four Tape Spotlight write-ups used to sit in a static
+      // grid below "How streaming & downloading works". The
+      // section is a carousel now and sits above that section.
+      // It loops exactly like the featured carousel: a clone of
+      // the last slide in front and a clone of the first slide
+      // behind, steps onto a clone at either end, then an
+      // invisible hop to the matching real slide — a continual
+      // rotation that never snaps back to the start. It
+      // auto-advances every 7 seconds and pauses on hover /
+      // focus, while the tape pop-up is open, and for
+      // reduced-motion settings; arrows, dots and swipe all
+      // work. The slides themselves are the write-ups already in
+      // the page — nothing about them changed.
+      (function buildSpotlightCarousel(){
+        var section = document.getElementById('spotlights');
+        var trackEl = document.getElementById('spotcTrack');
+        var viewport = document.getElementById('spotcViewport');
+        var dotsEl = document.getElementById('spotcDots');
+        var prevBtn = document.getElementById('spotcPrev');
+        var nextBtn = document.getElementById('spotcNext');
+        if (!section || !trackEl || !viewport) return;
+        var slides = Array.prototype.slice.call(trackEl.children);
+        var N = slides.length;
+        if (!N) return;
+        if (N > 1){
+          var lastClone = slides[N - 1].cloneNode(true);
+          lastClone.setAttribute('aria-hidden', 'true');
+          lastClone.setAttribute('data-spotc-clone', '1');
+          var firstClone = slides[0].cloneNode(true);
+          firstClone.setAttribute('aria-hidden', 'true');
+          firstClone.setAttribute('data-spotc-clone', '1');
+          trackEl.insertBefore(lastClone, slides[0]);
+          trackEl.appendChild(firstClone);
+        }
+        var pos = N > 1 ? 1 : 0;
+        var cur = 0;
+        var timer = null;
+        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        if (dotsEl){
+          dotsEl.innerHTML = slides.map(function(s, n){
+            var h = s.querySelector('h3');
+            var name = h ? h.textContent : ('Spotlight ' + (n + 1));
+            return '<button type="button" class="feat-dot" data-spotc-dot="' + n + '" aria-label="Tape spotlight ' + (n + 1) + ' of ' + N + ': ' + esc(name) + '" aria-current="' + (n === 0 ? 'true' : 'false') + '"></button>';
+          }).join('');
+        }
+        function render(animate){
+          if (animate){
+            trackEl.style.transition = '';
+          } else {
+            trackEl.style.transition = 'none';
+          }
+          trackEl.style.transform = 'translateX(-' + (pos * 100) + '%)';
+          if (!animate){
+            void trackEl.offsetWidth;
+            trackEl.style.transition = '';
+          }
+          if (dotsEl){
+            dotsEl.querySelectorAll('[data-spotc-dot]').forEach(function(d){
+              d.setAttribute('aria-current', parseInt(d.getAttribute('data-spotc-dot'), 10) === cur ? 'true' : 'false');
+            });
+          }
+        }
+        function settle(){
+          if (N < 2) return;
+          if (pos === 0){ pos = N; render(false); }
+          else if (pos === N + 1){ pos = 1; render(false); }
+        }
+        function step(dir){
+          if (N < 2) return;
+          settle();
+          pos += dir;
+          cur = (((pos - 1) % N) + N) % N;
+          render(true);
+          window.setTimeout(settle, 700);
+        }
+        function goTo(n){
+          if (N < 2){ cur = 0; render(false); return; }
+          settle();
+          cur = ((n % N) + N) % N;
+          pos = cur + 1;
+          render(true);
+        }
+        trackEl.addEventListener('transitionend', function(e){
+          if (e.propertyName === 'transform') settle();
+        });
+        function start(){
+          if (reduceMotion || N < 2 || timer) return;
+          timer = window.setInterval(function(){
+            if (document.hidden) return;
+            if (document.body.classList.contains('modal-open')) return;
+            step(1);
+          }, 7000);
+        }
+        function stop(){
+          if (timer){ window.clearInterval(timer); timer = null; }
+        }
+        function restart(){ stop(); start(); }
+        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
+        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
+        if (dotsEl){
+          dotsEl.addEventListener('click', function(e){
+            var d = e.target && e.target.closest ? e.target.closest('[data-spotc-dot]') : null;
+            if (!d) return;
+            goTo(parseInt(d.getAttribute('data-spotc-dot'), 10));
+            restart();
+          });
+        }
+        // Swipe / drag, mirroring the featured carousel: the
+        // slide follows the drag live, letting go past ~40px
+        // (or a fifth of the width) settles on the next or
+        // previous spotlight, a shorter drag snaps back, and a
+        // real drag suppresses the click it would otherwise
+        // fire so swiping never taps a button by accident.
+        if (window.PointerEvent){
+          var dragX = null, dragY = null, dragDX = 0, dragOn = false, spotSuppressClick = false;
+          function spotDragMove(e){
+            if (dragX === null) return;
+            var dx = e.clientX - dragX;
+            var dy = e.clientY - dragY;
+            if (!dragOn && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){
+              dragOn = true;
+              stop();
+              viewport.classList.add('is-dragging');
+              trackEl.style.transition = 'none';
+            }
+            if (dragOn){
+              dragDX = dx;
+              trackEl.style.transform = 'translateX(calc(-' + (pos * 100) + '% + ' + dx + 'px))';
+            }
+          }
+          function spotDragEnd(){
+            window.removeEventListener('pointermove', spotDragMove);
+            if (dragX === null) return;
+            var wasOn = dragOn;
+            var dx = dragDX;
+            dragX = null; dragY = null; dragDX = 0; dragOn = false;
+            viewport.classList.remove('is-dragging');
+            trackEl.style.transition = '';
+            if (!wasOn) return;
+            spotSuppressClick = true;
+            window.setTimeout(function(){ spotSuppressClick = false; }, 400);
+            var w = viewport.clientWidth || 0;
+            var threshold = Math.max(40, w * 0.18);
+            if (dx <= -threshold) step(1);
+            else if (dx >= threshold) step(-1);
+            else render(true);
+            restart();
+          }
+          viewport.addEventListener('pointerdown', function(e){
+            if (N < 2 || dragX !== null) return;
+            if (e.button !== undefined && e.button !== 0) return;
+            settle();
+            dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragOn = false;
+            window.addEventListener('pointermove', spotDragMove);
+            window.addEventListener('pointerup', spotDragEnd, { once: true });
+            window.addEventListener('pointercancel', spotDragEnd, { once: true });
+          });
+          viewport.addEventListener('click', function(e){
+            if (spotSuppressClick){ e.preventDefault(); e.stopPropagation(); }
+          }, true);
+          viewport.addEventListener('dragstart', function(e){ e.preventDefault(); });
+        }
+        section.addEventListener('pointerenter', stop);
+        section.addEventListener('pointerleave', start);
+        section.addEventListener('focusin', stop);
+        section.addEventListener('focusout', start);
+        render(false);
         start();
       })();
 
