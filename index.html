@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="147" />
+    <meta name="build-version" content="148" />
     <meta name="catalog-tapes" content="9500" />
     <script>
       (function () {
-        var BUILD = '147';
+        var BUILD = '148';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -40,7 +40,7 @@
           var seen = null;
           try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
           try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=147(?:&|#|$)/.test(window.location.search);
+          var hasVersionParam = /[?&]v=148(?:&|#|$)/.test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
@@ -1128,12 +1128,15 @@
       footer{ margin-top:44px; border-top:1px solid var(--line); padding-top:18px; font-size:.88rem; color:var(--muted); }
       footer p{ margin:6px 0; }
 
-      /* Build 144: LiveMixtapes-style split — the home page renders only
-         a slice (newest tapes in the grid, the featured carousel and
-         Hot right now above it); every shelf is its own page and long
-         lists (shelf pages, search results, the whole library) render
-         in chunks of 60 behind a Load more bar, so no view ever builds
-         thousands of cards at once. */
+      /* Build 148: LiveMixtapes-style split — the home page is one
+         page of sections (featured carousel, newest / popular /
+         featured picks, top tracks, top artists, top searches,
+         radio playlists, the Journal and a 20-tape Mixtapes preview
+         with a See all link); the catalog, every shelf page, search
+         results and the Browse views run on true pagination — 20
+         tapes a page with page numbers at the bottom — so no view
+         ever builds thousands of cards at once and every page has
+         a reachable footer. */
       .slice-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:22px; }
       .slice-head[hidden]{ display:none; }
       .slice-head h2{ font-size:1.35rem; }
@@ -1144,6 +1147,41 @@
       .pager-more{ min-height:46px; }
       .shelf-directory.is-hidden{ display:none; }
       .burger-shelves{ border-top:1px solid var(--line); margin-top:4px; padding-top:8px; }
+
+      /* Build 148: homepage sections, See all link, radio playlists,
+         journal cards and the true-pagination bar. */
+      .home-intro{ margin-top:26px; background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); padding:18px 20px; }
+      .home-intro p{ margin:0; font-size:1rem; color:var(--muted); max-width:62rem; }
+      .home-intro strong{ color:var(--ink); }
+      #homeSections[hidden]{ display:none; }
+      .home-sec{ margin-top:36px; }
+      .home-sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .home-sec h2{ font-size:1.4rem; }
+      .home-sec-sub{ color:var(--muted); margin:5px 0 0; font-size:.92rem; max-width:44rem; }
+      .mini-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:14px; }
+      @media (max-width:760px){ .mini-grid{ grid-template-columns:repeat(3,1fr); gap:8px; } }
+      .see-all-link{ color:#5aa9ff; font-weight:700; font-size:1.05rem; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+      .see-all-link:hover{ color:#8fc2ff; }
+      .search-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+      .radio-playlists{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px; }
+      .radio-pl{ background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); padding:16px; display:flex; flex-direction:column; gap:8px; }
+      .radio-pl h3{ font-size:1.05rem; font-family:inherit; font-weight:700; }
+      .radio-pl p{ margin:0; color:var(--muted); font-size:.9rem; flex:1; }
+      .journal-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:14px; }
+      .journal-card{ background:var(--surface); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); padding:18px; display:flex; flex-direction:column; gap:7px; }
+      .journal-card h3{ font-size:1.08rem; }
+      .journal-card p{ margin:0; color:var(--muted); font-size:.92rem; }
+      .journal-card .post-date{ font-size:.8rem; }
+      .journal-card a{ font-weight:700; margin-top:auto; }
+      .pager{ flex-direction:column; align-items:stretch; gap:10px; }
+      .pager-info{ text-align:center; }
+      .pager-nums{ display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
+      .page-btn{ display:inline-flex; align-items:center; justify-content:center; min-width:42px; min-height:42px; padding:8px 12px; border:1.5px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:6px; font:inherit; font-weight:700; font-size:.95rem; cursor:pointer; text-decoration:none; }
+      a.page-btn:hover{ border-color:var(--gold); color:var(--gold-hi); }
+      button.page-btn:hover{ border-color:var(--gold); color:var(--gold-hi); }
+      .page-btn.is-current{ background:var(--gold); color:#241a02; border-color:var(--gold); cursor:default; }
+      .page-btn.is-disabled{ opacity:.4; cursor:default; }
+      .page-ellipsis{ color:var(--muted); padding:0 2px; font-weight:700; }
     </style>
   </head>
   <body>
@@ -1219,7 +1257,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes on the shelf</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 147 · 9,500 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 148 · 9,500 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1245,6 +1283,9 @@
         <div class="feat-dots" id="featDots" aria-label="Choose a featured tape"></div>
       </section>
 
+      <section class="home-intro" aria-label="About this library">
+        <p>Mixtape Messiah is a free mixtape library — <strong>9,500 tapes and 179,081 tracks</strong> shelved by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by shelf, search any artist, tape or song title, or press play on Messiah Music Radio and let it shuffle.</p>
+      </section>
 
       <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
         <span class="ad-label">Advertisement</span>
@@ -1283,19 +1324,72 @@
         <div id="browsePanelBody"></div>
       </section>
 
+      <div id="homeSections">
+        <section class="home-sec" aria-label="Newest tapes">
+          <div class="home-sec-head"><h2>Newest</h2></div>
+          <p class="home-sec-sub">The latest drops on the shelves — newest years first.</p>
+          <div class="mini-grid" id="secNewestGrid"></div>
+        </section>
+        <section class="home-sec" aria-label="Popular tapes">
+          <div class="home-sec-head"><h2>Popular</h2></div>
+          <p class="home-sec-sub">The biggest tapes in the library — the long DJ compilations with the most tracks on them.</p>
+          <div class="mini-grid" id="secPopularGrid"></div>
+        </section>
+        <section class="home-sec" aria-label="Featured tapes">
+          <div class="home-sec-head"><h2>Featured</h2></div>
+          <p class="home-sec-sub">Hand-picked tapes — the same names riding in the featured carousel up top.</p>
+          <div class="mini-grid" id="secFeaturedGrid"></div>
+        </section>
+        <section class="home-sec" aria-label="Top tracks">
+          <div class="home-sec-head"><h2>Top Tracks</h2></div>
+          <p class="home-sec-sub">The songs that turn up on the most tapes in the library, counted from the real track lists. Tap a song to find every tape it is on.</p>
+          <div class="rank-list" id="secTopTracks"></div>
+        </section>
+        <section class="home-sec" aria-label="Top artists">
+          <div class="home-sec-head"><h2>Top Artists</h2></div>
+          <p class="home-sec-sub">The artists holding down the most tapes on the site. Tap a name to pull up their tapes.</p>
+          <div class="rank-list" id="secTopArtists"></div>
+        </section>
+        <section class="home-sec" aria-label="Top searches">
+          <div class="home-sec-head"><h2>Top Searches</h2></div>
+          <p class="home-sec-sub">The names and tapes people dig for first. Tap one to run the search across the whole catalog.</p>
+          <div class="search-chips" id="secTopSearches"></div>
+        </section>
+        <section class="home-sec" aria-label="Messiah Music Radio playlists">
+          <div class="home-sec-head"><h2>Messiah Music Radio — Playlists</h2></div>
+          <p class="home-sec-sub">Press play and the radio shuffles random songs from that shelf's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
+          <div class="radio-playlists">
+            <div class="radio-pl"><h3>Every Shelf Shuffle</h3><p>Random songs from random tapes across the whole library.</p><button type="button" class="btn btn-play" data-radio-shelf="">▶ Play this playlist</button></div>
+            <div class="radio-pl"><h3>Dirty South Ride-Out</h3><p>Wayne, Gucci, Screw, Dolph and the whole Southern circuit on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="Dirty South">▶ Play this playlist</button></div>
+            <div class="radio-pl"><h3>East Coast Classics</h3><p>New York boom bap, golden-era blends and Brooklyn drill on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="East Coast">▶ Play this playlist</button></div>
+            <div class="radio-pl"><h3>R&amp;B Slow Jam Session</h3><p>Slow jams and singer-led tapes on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="R&amp;B">▶ Play this playlist</button></div>
+            <div class="radio-pl"><h3>Party / Dance Floor</h3><p>House, go-go and bounce on shuffle — keep the floor full.</p><button type="button" class="btn btn-play" data-radio-shelf="Party / Dance">▶ Play this playlist</button></div>
+          </div>
+        </section>
+        <section class="home-sec" aria-label="Messiah Journal">
+          <div class="home-sec-head"><h2>Messiah Journal</h2><a class="see-all-link" href="#journal" data-view-link="journal">Read the Journal →</a></div>
+          <p class="home-sec-sub">Notes from the shelves — write-ups on the tapes, series and artists in this library.</p>
+          <div class="journal-cards">
+            <article class="journal-card"><h3>The Dedication Series: When the Mixtape Became the Main Event</h3><p class="post-date">December 4, 2026</p><p>How Lil Wayne's Gangsta Grillz run with DJ Drama turned free tapes into the main event of mid-2000s rap — Dedication 2, the hunger years, and a series that documents an appetite the albums can't show.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></article>
+            <article class="journal-card"><h3>East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</h3><p class="post-date">December 3, 2026</p><p>Most rappers take December off. Gucci Mane made it a franchise — three holiday tapes, five years apart, that end up telling his story as well as the classics do.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></article>
+            <article class="journal-card"><h3>Next Up from the South: The New Wave Already on These Shelves</h3><p class="post-date">December 1, 2026</p><p>Trap Dickey, Slime Fool and Jass Clutch — the new and upcoming Southern artists already shelved next to the veterans, and why the canon being settled doesn't mean the shelves are.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></article>
+          </div>
+        </section>
+      </div>
+
       <div class="slice-head" id="sliceHead">
         <div>
-          <h2>Newest tapes</h2>
-          <p>The latest tapes on the site. The full library lives on the shelf pages — open a shelf from the menu or the directory below. Search above digs through every tape, artist and song title on the site.</p>
+          <h2>Mixtapes</h2>
+          <p>20 tapes from the library, right here on the home page. The full catalog runs page by page — 20 tapes on every page, with the page numbers at the bottom, so the footer is always within reach.</p>
         </div>
-        <button type="button" class="btn btn-ghost" id="browseAllBtn">Browse the whole library →</button>
+        <a class="see-all-link" id="seeAllLink" href="#catalog">See all</a>
       </div>
 
       <div class="grid" id="grid"></div>
-      <div class="pager" id="pager" hidden>
+      <nav class="pager" id="pager" hidden aria-label="Page numbers">
         <p class="pager-info" id="pagerInfo" aria-live="polite"></p>
-        <button type="button" class="btn btn-go pager-more" id="loadMoreBtn">Load more tapes</button>
-      </div>
+        <div class="pager-nums" id="pagerNums"></div>
+      </nav>
       <div class="empty" id="empty">
         <h2>Nothing on that shelf</h2>
         <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Hide search-only, or try another artist, city, or song title.</p>
@@ -1316,7 +1410,7 @@
 
       <section class="shelves shelf-directory" id="shelfDirectory" aria-label="Browse the shelves">
         <h2>Browse the shelves</h2>
-        <p class="sub">Nine shelves, each with its own page, loading in chunks so every page stays quick. Every tape on every shelf is in the search above too.</p>
+        <p class="sub">Nine shelves, each with its own page — 20 tapes a page, with page numbers at the bottom. Every tape on every shelf is in the search above too.</p>
         <div class="shelf-grid" id="shelfGrid">
           <button type="button" class="shelf-card" data-shelf="East Coast"><h3>East Coast</h3><p>New York boom bap and golden-era blends through Brooklyn drill — Nas and the Wu next to Pop Smoke and Fivio Foreign.</p><span class="cnt" data-count-for="East Coast"></span></button>
           <button type="button" class="shelf-card" data-shelf="Dirty South"><h3>Dirty South</h3><p>The biggest shelf in the library — DJ Screw, Gangsta Grillz, Wayne's Dedication run, Gucci, Dolph and the new Memphis and Carolina wave.</p><span class="cnt" data-count-for="Dirty South"></span></button>
@@ -1656,7 +1750,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">Messiah Journal</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 147 · Updated December 4, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 148 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -1791,17 +1885,25 @@
       // in the current results were found that way.
       var songMatches = {};
       var songHitCount = 0;
-      // Build 144: paged catalog state. The home page renders only a
-      // slice (homeSlice); shelf pages, search results, era filters and
-      // the whole-library view render the filtered list in chunks of
-      // MM_PAGE_SIZE behind the Load more bar. mmPageList is the list
-      // the pager is currently walking (set by render() and by the
-      // browse views' paintGrid), mmPageShown how many of its cards
-      // are on the page, and mmLastSig resets the chunk whenever the
-      // filter/search/sort combination changes.
-      var MM_PAGE_SIZE = 60;
+      // Build 148: paginated catalog state. The home page renders
+      // only its 20-tape Mixtapes preview (homeSlice); the catalog,
+      // shelf pages, search results, era filters and the Browse
+      // views render the filtered list one page of MM_PAGE_SIZE
+      // tapes at a time, with true page numbers (see updatePager).
+      // mmPageList is the list the pager is currently walking (set
+      // by render() and by the browse views' paintGrid), mmPageShown
+      // how many cards the current page holds, mmCurrentPage the
+      // 1-based page on screen, mmPendingPage a page handed in by
+      // the hash router (#catalog/47 opens page 47), mmBrowseIndices
+      // the tape indices behind a Browse view's grid (null when the
+      // main render owns the grid), and mmLastSig resets the page
+      // whenever the filter/search/sort combination changes.
+      var MM_PAGE_SIZE = 20;
       var mmPageList = [];
       var mmPageShown = 0;
+      var mmCurrentPage = 1;
+      var mmPendingPage = 0;
+      var mmBrowseIndices = null;
       var mmLastSig = '';
       var mmSliceActive = false;
       var homeSlice = true;
@@ -2755,6 +2857,7 @@
       var radioOn = false;
       var radioTape = null;
       var radioPool = null;
+      var radioShelfFilter = null;
       var radioSkipPending = false;
       var radioBtn = document.getElementById('radioBtn');
       var radioQueue = [];
@@ -2767,12 +2870,13 @@
         if (!radioPool){
           radioPool = [];
           TAPES.forEach(function(t, i){
+            if (radioShelfFilter && t.shelf !== radioShelfFilter) return;
             if (!tapeIdFromUrl(t.url)) return;
             var songs = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[i] : null;
             if (songs && songs.length) radioPool.push(i);
           });
           if (!radioPool.length){
-            TAPES.forEach(function(t, i){ if (tapeIdFromUrl(t.url)) radioPool.push(i); });
+            TAPES.forEach(function(t, i){ if ((!radioShelfFilter || t.shelf === radioShelfFilter) && tapeIdFromUrl(t.url)) radioPool.push(i); });
           }
         }
         return radioPool;
@@ -2930,6 +3034,11 @@
       function startRadio(){
         // Build 146: the whole catalog is inlined in this page,
         // so Radio picks from it right away — nothing to load.
+        // Build 148: the nav Radio button always plays every shelf;
+        // the homepage playlist cards use startRadioPlaylist below
+        // to shuffle one shelf instead.
+        radioShelfFilter = null;
+        radioPool = null;
         radioQueue = [];
         radioQueueIdx = 0;
         radioEnsureQueue();
@@ -2938,6 +3047,24 @@
         playerTitle.textContent = '📻 Messiah Music Radio';
         playerArtist.textContent = 'Picking a random tape…';
         playerStatus.textContent = 'Messiah Music Radio is starting — a random song from a random tape.';
+        radioPlayCurrent();
+      }
+      // Build 148: a homepage radio playlist — Messiah Music Radio
+      // shuffling random songs from one shelf's tapes (or every
+      // shelf when shelf is null). Same queue, same player bar.
+      function startRadioPlaylist(shelf){
+        radioShelfFilter = shelf || null;
+        radioPool = null;
+        radioQueue = [];
+        radioQueueIdx = 0;
+        radioEnsureQueue();
+        setRadio(true);
+        showPlayer();
+        playerTitle.textContent = '📻 Messiah Music Radio';
+        playerArtist.textContent = radioShelfFilter ? (radioShelfFilter + ' playlist') : 'Every shelf playlist';
+        playerStatus.textContent = radioShelfFilter
+          ? 'Messiah Music Radio is playing the ' + radioShelfFilter + ' playlist — random songs from ' + radioShelfFilter + ' tapes.'
+          : 'Messiah Music Radio is playing every shelf — random songs from random tapes.';
         radioPlayCurrent();
       }
       function stopRadio(){
@@ -3794,14 +3921,237 @@
         }
       })();
 
+      // ——— Build 148 homepage sections: Newest / Popular / Featured
+      // mini-grids, Top Tracks, Top Artists, Top Searches and the
+      // radio playlist cards, all built from the live catalog. Card
+      // clicks open the tape pop-up through the same delegated
+      // [data-tape-idx] handler as the main grid; song / artist /
+      // search rows run a real search through render(). ———
+      (function buildHomeSections(){
+        var wrap = document.getElementById('homeSections');
+        if (!wrap) return;
+        function cards(list){ return list.map(function(t){ return cardHTML(t); }).join(''); }
+        var newestEl = document.getElementById('secNewestGrid');
+        if (newestEl){
+          newestEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); }).slice(0, 6));
+        }
+        var popEl = document.getElementById('secPopularGrid');
+        if (popEl){
+          popEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.tracks || 0) - (a.tracks || 0) || (b.year || 0) - (a.year || 0); }).slice(0, 6));
+        }
+        var featEl = document.getElementById('secFeaturedGrid');
+        if (featEl){
+          var order = [
+            { artist: 'Quavo', title: 'QRÖMELIFE' },
+            { artist: 'Lil Durk', title: 'Deep Thoughts' },
+            { artist: 'Wiz Khalifa', title: 'Kush & Orange Juice (15th Anniversary Edition)' },
+            { artist: 'The Game', title: 'Every Movie Needs A Trailer' },
+            { artist: 'Trap Dickey', title: 'The Ville' },
+            { artist: 'T.I.', title: 'Kill the King' }
+          ];
+          var picks = [];
+          order.forEach(function(want){
+            for (var i = 0; i < TAPES.length; i++){
+              var t = TAPES[i];
+              if (/big freedia/i.test(String(t.artist || ''))) continue;
+              if (String(t.artist || '').indexOf(want.artist) !== -1 && String(t.title || '') === want.title){ picks.push(t); break; }
+            }
+          });
+          featEl.innerHTML = cards(picks);
+        }
+        var ttEl = document.getElementById('secTopTracks');
+        if (ttEl && typeof TRACKLISTS !== 'undefined' && TRACKLISTS){
+          var GENERIC = { 'intro': 1, 'outro': 1, 'interlude': 1, 'skit': 1, 'untitled': 1, 'bonus track': 1, 'hidden track': 1, 'snippet': 1, 'preview': 1, 'side a': 1, 'side b': 1 };
+          var counts = {}, display = {};
+          Object.keys(TRACKLISTS).forEach(function(k){
+            var seen = {};
+            (TRACKLISTS[k] || []).forEach(function(raw){
+              var name = stripTrackNumber(String(raw || '')).trim();
+              var key = name.toLowerCase();
+              if (!name || key.length < 3 || GENERIC[key] || seen[key]) return;
+              if (/^\d+$/.test(key) || /^track\s*\d+$/.test(key)) return;
+              seen[key] = 1;
+              counts[key] = (counts[key] || 0) + 1;
+              if (!display[key]) display[key] = name;
+            });
+          });
+          var rows = Object.keys(counts).map(function(k){ return { name: display[k], n: counts[k] }; })
+            .sort(function(a, b){ return b.n - a.n || a.name.localeCompare(b.name); }).slice(0, 10);
+          ttEl.innerHTML = rows.map(function(r, i){
+            return '<button type="button" class="rank-row" data-song="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(r.name) + '</span><span class="rank-c">on ' + r.n + (r.n === 1 ? ' tape' : ' tapes') + '</span></button>';
+          }).join('');
+        }
+        var taEl = document.getElementById('secTopArtists');
+        if (taEl){
+          var acounts = {};
+          TAPES.forEach(function(t){
+            var name = String(t.artist || '').split('·')[0].trim();
+            if (name) acounts[name] = (acounts[name] || 0) + 1;
+          });
+          var arows = Object.keys(acounts).map(function(k){ return { name: k, n: acounts[k] }; })
+            .sort(function(a, b){ return b.n - a.n || a.name.localeCompare(b.name); }).slice(0, 10);
+          taEl.innerHTML = arows.map(function(r, i){
+            return '<button type="button" class="rank-row" data-artist="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(r.name) + '</span><span class="rank-c">' + r.n + (r.n === 1 ? ' tape' : ' tapes') + '</span></button>';
+          }).join('');
+        }
+        var tsEl = document.getElementById('secTopSearches');
+        if (tsEl){
+          var terms = ['Lil Wayne', 'Gucci Mane', 'DJ Screw', 'Nas', 'Pop Smoke', 'King Von', 'Dedication', 'DJ Drama', 'Future', 'Young Dolph', 'June 27th', 'drill'];
+          tsEl.innerHTML = terms.map(function(term){
+            return '<button type="button" class="chip" data-search-term="' + esc(term) + '">' + esc(term) + '</button>';
+          }).join('');
+        }
+        function runHomeSearch(text){
+          if (q) q.value = text;
+          searchCommitted = true;
+          homeSlice = false;
+          render();
+          scrollToList();
+        }
+        wrap.addEventListener('click', function(e){
+          var pl = e.target && e.target.closest ? e.target.closest('[data-radio-shelf]') : null;
+          if (pl){ startRadioPlaylist(pl.getAttribute('data-radio-shelf') || null); return; }
+          var s = e.target && e.target.closest ? e.target.closest('[data-song]') : null;
+          if (s){ runHomeSearch(s.getAttribute('data-song')); return; }
+          var a = e.target && e.target.closest ? e.target.closest('[data-artist]') : null;
+          if (a){ runHomeSearch(a.getAttribute('data-artist')); return; }
+          var c = e.target && e.target.closest ? e.target.closest('[data-search-term]') : null;
+          if (c){ runHomeSearch(c.getAttribute('data-search-term')); return; }
+        });
+        if (typeof revealCards === 'function') revealCards(wrap);
+      })();
+
+      function mmTotalPages(){
+        return Math.max(1, Math.ceil((mmPageList ? mmPageList.length : 0) / MM_PAGE_SIZE));
+      }
+      // Build 148: true pagination. The pager shows the current page
+      // range plus Prev / page-number / Next controls. On the catalog
+      // and the shelf pages the numbers are real links whose address
+      // (#catalog/47, #shelf/East Coast/3) opens that exact page;
+      // in search results and the Browse views they are buttons that
+      // page the same list in place. There is no load-more anywhere:
+      // every list is one page of 20 tapes at a time, so the footer
+      // at the bottom of the page is always reachable.
+      function pagerBase(){
+        if (mmBrowseIndices || mmSliceActive) return null;
+        // Real page links only on the pure catalog / shelf views —
+        // the address alone must reproduce the page. Filtered,
+        // sorted or searched lists page in place with buttons, so
+        // a page click never drops the visitor's filter.
+        var pure = false;
+        try { pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && sortSel && sortSel.value === 'shelf'; } catch(e){}
+        if (!pure) return null;
+        if (activeShelf !== 'All') return '#shelf/' + encodeURIComponent(activeShelf) + '/';
+        if (homeSlice) return null;
+        return '#catalog/';
+      }
       function updatePager(){
         var pager = document.getElementById('pager');
         if (!pager) return;
         var info = document.getElementById('pagerInfo');
+        var nums = document.getElementById('pagerNums');
         var total = mmPageList ? mmPageList.length : 0;
-        var show = !mmSliceActive && total > 0 && mmPageShown < total;
+        var pages = mmTotalPages();
+        var show = !mmSliceActive && total > 0 && pages > 1;
         pager.hidden = !show;
-        if (info) info.textContent = show ? ('Showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(total) + ' tapes') : '';
+        if (!show){ if (info) info.textContent = ''; if (nums) nums.innerHTML = ''; return; }
+        if (mmCurrentPage > pages) mmCurrentPage = pages;
+        if (mmCurrentPage < 1) mmCurrentPage = 1;
+        var start = (mmCurrentPage - 1) * MM_PAGE_SIZE + 1;
+        var end = Math.min(mmCurrentPage * MM_PAGE_SIZE, total);
+        if (info) info.textContent = 'Page ' + fmtNum(mmCurrentPage) + ' of ' + fmtNum(pages) + ' — showing tapes ' + fmtNum(start) + '–' + fmtNum(end) + ' of ' + fmtNum(total);
+        if (nums){
+          var base = pagerBase();
+          function pageItem(n){
+            if (n === mmCurrentPage) return '<span class="page-btn is-current" aria-current="page">' + fmtNum(n) + '</span>';
+            if (base) return '<a class="page-btn" href="' + base + n + '">' + fmtNum(n) + '</a>';
+            return '<button type="button" class="page-btn" data-page="' + n + '">' + fmtNum(n) + '</button>';
+          }
+          function navItem(dir, label){
+            var target = dir === 'prev' ? mmCurrentPage - 1 : mmCurrentPage + 1;
+            var disabled = dir === 'prev' ? mmCurrentPage <= 1 : mmCurrentPage >= pages;
+            if (disabled) return '<span class="page-btn is-disabled" aria-disabled="true">' + label + '</span>';
+            if (base) return '<a class="page-btn" href="' + base + target + '">' + label + '</a>';
+            return '<button type="button" class="page-btn" data-page="' + target + '">' + label + '</button>';
+          }
+          var picks = {};
+          [1, 2, pages - 1, pages, mmCurrentPage - 2, mmCurrentPage - 1, mmCurrentPage, mmCurrentPage + 1, mmCurrentPage + 2].forEach(function(n){
+            if (n >= 1 && n <= pages) picks[n] = true;
+          });
+          var sorted = Object.keys(picks).map(Number).sort(function(a, b){ return a - b; });
+          var html = navItem('prev', '← Prev');
+          var last = 0;
+          sorted.forEach(function(n){
+            if (last && n - last > 1) html += '<span class="page-ellipsis" aria-hidden="true">…</span>';
+            html += pageItem(n);
+            last = n;
+          });
+          html += navItem('next', 'Next →');
+          nums.innerHTML = html;
+        }
+      }
+      function paintBrowsePage(){
+        var list = mmPageList || [];
+        var pages = mmTotalPages();
+        if (mmCurrentPage > pages) mmCurrentPage = pages;
+        if (mmCurrentPage < 1) mmCurrentPage = 1;
+        var start = (mmCurrentPage - 1) * MM_PAGE_SIZE;
+        grid.innerHTML = list.slice(start, start + MM_PAGE_SIZE).map(cardHTML).join('');
+        revealCards(grid);
+        empty.classList.toggle('show', list.length === 0);
+        if (typeof markPlayingButtons === 'function') markPlayingButtons();
+        updatePager();
+      }
+      function goToPage(n){
+        var pages = mmTotalPages();
+        n = parseInt(n, 10);
+        if (!n || n < 1) n = 1;
+        if (n > pages) n = pages;
+        mmCurrentPage = n;
+        if (mmBrowseIndices) paintBrowsePage();
+        else render();
+        scrollToList();
+      }
+      // Keep the address bar pointing at the page on screen, so the
+      // address of any catalog / shelf page can be shared as-is:
+      // page 1 is #catalog (or #shelf/<name>), page N adds /N.
+      function syncPageHash(){
+        try {
+          if (mmBrowseIndices || mmSliceActive) return;
+          var pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && sortSel && sortSel.value === 'shelf';
+          if (!pure) return;
+          if (activeShelf !== 'All'){
+            history.replaceState(null, '', '#shelf/' + encodeURIComponent(activeShelf) + (mmCurrentPage > 1 ? '/' + mmCurrentPage : ''));
+            return;
+          }
+          if (!homeSlice) history.replaceState(null, '', '#catalog' + (mmCurrentPage > 1 ? '/' + mmCurrentPage : ''));
+        } catch(e){}
+      }
+      function parsePageHash(){
+        var h = String(location.hash || '');
+        var m = h.match(/^#(?:catalog|mixtapes)(?:\/(\d+))?\/?$/);
+        if (m) return { type: 'catalog', page: Math.max(1, parseInt(m[1] || '1', 10) || 1) };
+        if (h.indexOf('#shelf/') === 0){
+          var parts = h.slice(7).split('/');
+          var name = '';
+          try { name = decodeURIComponent(parts[0] || ''); } catch(e){}
+          if (name && name !== 'All' && shelves.indexOf(name) !== -1){
+            return { type: 'shelf', shelf: name, page: Math.max(1, parseInt(parts[1] || '1', 10) || 1) };
+          }
+        }
+        return null;
+      }
+      function openCatalog(page){
+        mmBrowseIndices = null;
+        homeSlice = false;
+        activeShelf = 'All';
+        mmPendingPage = Math.max(1, parseInt(page, 10) || 1);
+        buildChips(regionChipsBox, shelves, activeShelf, setShelf, '');
+        syncShelfCards();
+        document.title = 'Mixtapes — Mixtape Messiah';
+        try { history.pushState(null, '', '#catalog' + (mmPendingPage > 1 ? '/' + mmPendingPage : '')); } catch(e){}
+        render();
+        scrollToList();
       }
 
       function render(){
@@ -3842,33 +4192,43 @@
         if (s === 'tracks') list.sort(function(a,b){ return (b.tracks||0) - (a.tracks||0); });
         if (s === 'az') list.sort(function(a,b){ return a.title.localeCompare(b.title); });
 
-        // Build 144: render only the current chunk — the home slice
-        // (24 newest) or the first mmPageShown of the filtered list.
+        // Build 148: render exactly one page — the home page shows
+        // its 20-tape Mixtapes preview (the sections above it carry
+        // the newest / popular / featured picks); every other view
+        // (catalog, shelf pages, search results, filters) shows the
+        // current page of 20 tapes, with page numbers in the pager
+        // at the bottom. mmPendingPage is set by the hash router so
+        // a shared address like #catalog/47 opens on page 47.
         var shelfSpecific = activeShelf !== 'All';
         var searching = searchCommitted && query !== '';
         var isDefault = !shelfSpecific && activeEra === 'All' && !query && sortSel.value === 'shelf' && !hideSearchOnly;
         var sliceMode = isDefault && homeSlice;
         mmSliceActive = sliceMode;
+        mmBrowseIndices = null;
         mmPageList = list;
         var sig = [query, activeShelf, activeEra, sortSel.value, hideSearchOnly ? '1' : '0', sliceMode ? 'slice' : 'page'].join('|');
-        if (sig !== mmLastSig){ mmLastSig = sig; mmPageShown = MM_PAGE_SIZE; }
+        if (sig !== mmLastSig){ mmLastSig = sig; mmCurrentPage = 1; }
+        if (mmPendingPage){ mmCurrentPage = mmPendingPage; mmPendingPage = 0; }
         if (sliceMode){
-          var newest = list.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); });
-          var sliceList = newest.slice(0, 24);
-          mmPageShown = sliceList.length;
-          grid.innerHTML = sliceList.map(cardHTML).join('');
+          mmPageShown = Math.min(MM_PAGE_SIZE, list.length);
+          grid.innerHTML = list.slice(0, MM_PAGE_SIZE).map(cardHTML).join('');
         } else {
-          if (mmPageShown > list.length) mmPageShown = list.length;
-          if (mmPageShown < 0) mmPageShown = 0;
-          grid.innerHTML = list.slice(0, mmPageShown).map(cardHTML).join('');
+          var pages = Math.max(1, Math.ceil(list.length / MM_PAGE_SIZE));
+          if (mmCurrentPage > pages) mmCurrentPage = pages;
+          if (mmCurrentPage < 1) mmCurrentPage = 1;
+          var start = (mmCurrentPage - 1) * MM_PAGE_SIZE;
+          mmPageShown = Math.min(MM_PAGE_SIZE, Math.max(0, list.length - start));
+          grid.innerHTML = list.slice(start, start + MM_PAGE_SIZE).map(cardHTML).join('');
         }
         revealCards(grid);
         empty.classList.toggle('show', list.length === 0);
-        if (featuredCard) featuredCard.classList.toggle('is-hidden', shelfSpecific || searching);
+        if (featuredCard) featuredCard.classList.toggle('is-hidden', !sliceMode);
         var hotRowEl = document.getElementById('hotRow');
-        if (hotRowEl) hotRowEl.classList.toggle('is-hidden', shelfSpecific || searching);
+        if (hotRowEl) hotRowEl.classList.toggle('is-hidden', !sliceMode);
         var spotlightEl = document.getElementById('spotlight');
-        if (spotlightEl) spotlightEl.classList.toggle('is-hidden', shelfSpecific || searching);
+        if (spotlightEl) spotlightEl.classList.toggle('is-hidden', !sliceMode);
+        var homeSecEl = document.getElementById('homeSections');
+        if (homeSecEl) homeSecEl.hidden = !sliceMode;
         var sliceHeadEl = document.getElementById('sliceHead');
         if (sliceHeadEl) sliceHeadEl.hidden = !sliceMode;
         var shelfDirEl = document.getElementById('shelfDirectory');
@@ -3888,11 +4248,11 @@
             var displayNames = { 'R&B': 'R&B Mixtapes' };
             var displayName = displayNames[activeShelf] || activeShelf;
             listTitle.textContent = displayName + ' \u2014 ' + list.length + (list.length === 1 ? ' tape' : ' tapes');
-            listSub.textContent = 'The ' + displayName + ' shelf, on its own page, loading in chunks. Search, sort, and the Vet / New filters still apply.';
+            listSub.textContent = 'The ' + displayName + ' shelf, on its own page — 20 tapes a page, page numbers at the bottom. Search, sort, and the Vet / New filters still apply.';
             if (backAllBtn) backAllBtn.textContent = '\u2190 Back to all shelves';
           } else if (wholeLibrary){
             listTitle.textContent = 'The Whole Library \u2014 ' + fmtNum(list.length) + (list.length === 1 ? ' tape' : ' tapes');
-            listSub.textContent = 'Every tape on the site in shelf order, loading in chunks \u2014 or open one shelf\u2019s own page from the menu.';
+            listSub.textContent = 'Every tape on the site in shelf order \u2014 20 tapes a page, page numbers at the bottom \u2014 or open one shelf\u2019s own page from the menu.';
             if (backAllBtn) backAllBtn.textContent = '\u2190 Back to home';
           }
         }
@@ -3904,9 +4264,9 @@
         if (searching) label += ' \u00b7 Search: \u201c' + q.value.trim() + '\u201d';
         var total = visibleTotal();
         if (sliceMode){
-          countline.textContent = 'Home \u2014 the newest ' + mmPageShown + ' tapes, with featured and hot picks above and all ' + fmtNum(list.length) + ' tapes on the shelf pages below.';
-        } else if (mmPageShown < list.length){
-          countline.textContent = 'Showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label + ' \u2014 Load more below for the next chunk';
+          countline.textContent = 'Home \u2014 the Mixtapes section below shows ' + mmPageShown + ' of ' + fmtNum(list.length) + ' tapes. \u201cSee all\u201d opens the full catalog, one page at a time.';
+        } else if (list.length > MM_PAGE_SIZE){
+          countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label + ' \u2014 page numbers are at the bottom';
         } else if (list.length === total && !label){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Freestyles & DJ Sets';
         } else if (hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
@@ -3915,6 +4275,7 @@
           countline.textContent = 'Showing ' + fmtNum(list.length) + ' of ' + fmtNum(total) + ' tapes' + label;
         }
         updatePager();
+        syncPageHash();
         updateHeroCounts();
         if (typeof markPlayingButtons === 'function') markPlayingButtons();
       }
@@ -3958,25 +4319,46 @@
       sortSel.addEventListener('change', render);
       render();
 
-      // Build 144: Load more, whole-library button, home resets and
-      // shelf deep links (#shelf/<name> opens that shelf's page).
-      var loadMoreBtn = document.getElementById('loadMoreBtn');
-      if (loadMoreBtn){
-        loadMoreBtn.addEventListener('click', function(){
-          if (!mmPageList.length || mmPageShown >= mmPageList.length) return;
-          var before = mmPageShown;
-          mmPageShown = Math.min(mmPageShown + MM_PAGE_SIZE, mmPageList.length);
-          grid.insertAdjacentHTML('beforeend', mmPageList.slice(before, mmPageShown).map(cardHTML).join(''));
-          revealCards(grid);
-          if (typeof markPlayingButtons === 'function') markPlayingButtons();
-          updatePager();
+      // Build 148: pagination wiring. The page-number buttons in
+      // search results and the Browse views page the current list
+      // in place (goToPage); on the catalog and the shelf pages the
+      // numbers are real links (see updatePager) whose hash change
+      // is routed by the hashchange listener below. The blue
+      // "See all" link over the home Mixtapes section opens the
+      // catalog at page 1.
+      var pagerEl = document.getElementById('pager');
+      if (pagerEl){
+        pagerEl.addEventListener('click', function(e){
+          var b = e.target && e.target.closest ? e.target.closest('[data-page]') : null;
+          if (!b || b.disabled) return;
+          goToPage(parseInt(b.getAttribute('data-page'), 10));
         });
       }
-      var browseAllBtn = document.getElementById('browseAllBtn');
-      if (browseAllBtn){
-        browseAllBtn.textContent = 'Browse all ' + fmtNum(TAPES.length) + ' tapes \u2192';
-        browseAllBtn.addEventListener('click', function(){ homeSlice = false; render(); scrollToList(); });
+      var seeAllLink = document.getElementById('seeAllLink');
+      if (seeAllLink){
+        seeAllLink.addEventListener('click', function(e){
+          e.preventDefault();
+          openCatalog(1);
+        });
       }
+      window.addEventListener('hashchange', function(){
+        var route = parsePageHash();
+        if (!route) return;
+        var home = document.getElementById('view-home');
+        if (home && home.hidden && typeof showView === 'function') showView('home');
+        mmPendingPage = route.page;
+        if (route.type === 'shelf'){ setShelf(route.shelf); }
+        else {
+          homeSlice = false;
+          if (activeShelf !== 'All'){
+            activeShelf = 'All';
+            buildChips(regionChipsBox, shelves, activeShelf, setShelf, '');
+            syncShelfCards();
+          }
+          render();
+        }
+        scrollToList();
+      });
       document.addEventListener('click', function(e){
         var a = e.target && e.target.closest ? e.target.closest('[data-view-link="home"]') : null;
         if (!a) return;
@@ -3992,13 +4374,15 @@
         document.title = 'Mixtape Messiah';
         render();
       });
+      // Build 148: shareable page addresses — #catalog/47 opens the
+      // catalog on page 47, #shelf/East Coast/3 opens that shelf on
+      // page 3, plain #catalog / #shelf/<name> open page 1.
       (function(){
-        var h = String(location.hash || '');
-        if (h.indexOf('#shelf/') === 0){
-          var name = '';
-          try { name = decodeURIComponent(h.slice(7)); } catch(e){}
-          if (name && name !== 'All' && shelves.indexOf(name) !== -1) setShelf(name);
-        }
+        var route = parsePageHash();
+        if (!route) return;
+        mmPendingPage = route.page;
+        if (route.type === 'shelf') setShelf(route.shelf);
+        else { homeSlice = false; render(); }
       })();
 
       // ——— Info pages: Catalog / About / Journal / Privacy / DMCA / Contact ———
@@ -4267,6 +4651,9 @@
         }
         function hideHomeSections(hide){
           if (featuredCard) featuredCard.classList.toggle('is-hidden', hide);
+          var hs = document.getElementById('homeSections');
+          if (hs) hs.hidden = hide;
+          if (hide){ try { mmBrowseIndices = null; } catch(e){} }
           var hot = document.getElementById('hotRow');
           if (hot) hot.classList.toggle('is-hidden', hide);
           var spot = document.getElementById('spotlight');
@@ -4287,10 +4674,16 @@
         }
         function paintGrid(indices){
           var list = indices.map(function(i){ return TAPES[i]; });
-          // Build 144: browse views page in chunks too, through the
-          // same Load more bar as the shelf pages and search results.
-          try { mmPageList = list; mmSliceActive = false; mmPageShown = Math.min(MM_PAGE_SIZE, list.length); } catch(e){}
-          grid.innerHTML = list.slice(0, mmPageShown).map(cardHTML).join('');
+          // Build 148: browse views paginate like everything else —
+          // one page of 20 tapes, page numbers in the pager below.
+          try {
+            mmBrowseIndices = indices.slice();
+            mmPageList = list;
+            mmSliceActive = false;
+            mmCurrentPage = 1;
+            mmPageShown = Math.min(MM_PAGE_SIZE, list.length);
+          } catch(e){}
+          grid.innerHTML = list.slice(0, MM_PAGE_SIZE).map(cardHTML).join('');
           if (typeof revealCards === 'function') revealCards(grid);
           empty.classList.toggle('show', list.length === 0);
           if (typeof markPlayingButtons === 'function') markPlayingButtons();
