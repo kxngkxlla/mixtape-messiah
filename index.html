@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="153" />
+    <meta name="build-version" content="155" />
     <meta name="catalog-tapes" content="9500" />
     <script>
       (function () {
-        var BUILD = '154';
+        var BUILD = '155';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -40,7 +40,7 @@
           var seen = null;
           try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
           try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=153(?:&|#|$)/.test(window.location.search);
+          var hasVersionParam = /[?&]v=155(?:&|#|$)/.test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
@@ -163,7 +163,7 @@
       .shelf-card[data-shelf="West Coast"]{ --shelfA:#159a8c; --shelfB:#073f3a; }
       .shelf-card[data-shelf="R&B"]{ --shelfA:#a83a68; --shelfB:#47152b; }
       .shelf-card[data-shelf="Party / Dance"]{ --shelfA:#e4571d; --shelfB:#7c1d05; }
-      .shelf-card[data-shelf="Freestyles & DJ Sets"]{ --shelfA:#3d9e68; --shelfB:#123524; }
+      .shelf-card[data-shelf="Soulful Country"]{ --shelfA:#b06a2c; --shelfB:#4a2c0d; }
       .shelf-card[data-shelf="Live"]{ --shelfA:#0ea5b7; --shelfB:#083344; }
       .shelf-card[data-shelf="Reggae / Dancehall"]{ --shelfA:#009b3a; --shelfB:#004d1a; }
       /* Logo-style graffiti shelf names (Build 80): the shelf name wears
@@ -340,8 +340,8 @@
          shelf's accent color (the fb-* classes, set per tape by
          shelfCoverClass in the script), so the shelf still reads at a
          glance: East Coast red, Dirty South gold, Midwest steel blue,
-         West Coast teal, R&B pink, Party / Dance orange, Freestyles &
-         DJ Sets green, Reggae / Dancehall lime (Build 129). Build 86 strips everything that competed with
+         West Coast teal, R&B pink, Party / Dance orange, Soulful Country copper,
+         Reggae / Dancehall lime (Build 129). Build 86 strips everything that competed with
          the lettering: the cassette reels, the glow wash, the party
          stripes and the cover's stripe pattern are gone from these
          covers — the black base stays, and the accent survives only
@@ -357,7 +357,7 @@
       .fb-west{ --fbA:#2dd4bf; }
       .fb-rnb{ --fbA:#f06ba8; }
       .fb-party{ --fbA:#ff8a3d; }
-      .fb-dj{ --fbA:#4ade80; }
+      .fb-country{ --fbA:#c98a3d; }
       .fb-live{ --fbA:#22d3ee; }
       .fb-reggae{ --fbA:#9ecb1e; }
       .cover[class*="fb-"]{ background:#070402; justify-content:center;
@@ -616,24 +616,23 @@
       .stream-status.ss-away .ss-ico{ color:#ffd83d; }
       .stream-status.ss-none{ background:rgba(255,106,53,.12); border-color:var(--accent); color:#ffd9c7; }
       .stream-status.ss-none .ss-ico{ color:var(--accent); }
-      .modal-player{ margin-top:14px; border:1.5px solid var(--gold); border-radius:8px; background:var(--surface2); padding:12px 14px 14px; }
-      .modal-player .mp-meta strong{ display:block; font-family:Georgia,serif; font-size:1rem; line-height:1.25; }
-      .modal-player .mp-meta span{ display:block; font-size:.85rem; color:var(--muted); margin-top:2px; }
-      .modal-player .mp-meta .mp-status{ font-size:.86rem; color:var(--teal); white-space:normal; line-height:1.45; }
-      .modal-player .mp-meta .mp-status a{ color:var(--gold-hi); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
-      .mp-controls{ display:flex; align-items:center; gap:12px; margin-top:12px; }
-      .mp-play{ width:54px; height:54px; min-height:54px; border-radius:50%; background:#0b6b60; color:#fff; border:1.5px solid #35c48d; font-size:1.15rem; line-height:1; cursor:pointer; flex:0 0 auto; }
-      .mp-play:hover{ filter:brightness(1.12); }
-      .mp-play.needs-tap{ animation:mpTapPulse 1.1s ease-in-out infinite; }
+      /* Build 155: the pop-up player wears the Messiah Music Radio
+         player bar's exact layout — the same meta block, the same
+         gold transport strip (Prev / Play / Next cluster, seek,
+         time), the same action row (Tracks / On Archive / Close) —
+         stacked in the pop-up's narrower frame, driving the one
+         shared audio element. */
+      .modal-player{ margin-top:14px; border:1.5px solid var(--gold); border-radius:8px; background:var(--surface); overflow:hidden; }
+      .modal-player .player-inner{ grid-template-columns:1fr; gap:8px; padding:12px 14px 14px; max-width:none; }
+      .modal-player .player-meta strong{ white-space:normal; }
+      .modal-player .player-meta span{ white-space:normal; }
+      .modal-player .player-meta .p-status{ font-size:.86rem; line-height:1.45; }
+      .modal-player .player-meta .p-status a{ color:var(--gold-hi); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
       @keyframes mpTapPulse{ 0%{ box-shadow:0 0 0 0 rgba(53,196,141,.55); } 70%{ box-shadow:0 0 0 14px rgba(53,196,141,0); } 100%{ box-shadow:0 0 0 0 rgba(53,196,141,0); } }
-      @media (prefers-reduced-motion: reduce){ .mp-play.needs-tap{ animation:none; outline:3px solid #35c48d; outline-offset:2px; } }
-      .mp-seek{ flex:1 1 auto; min-width:0; accent-color:var(--gold); height:38px; cursor:pointer; }
-      .mp-time{ font-size:.8rem; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
-      .mp-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
       .mp-archive{ color:var(--gold-hi) !important; border-color:rgba(255,216,61,.65) !important; box-shadow:0 0 10px rgba(255,216,61,.28); text-decoration:none; display:inline-flex; align-items:center; }
       .mp-archive:hover{ color:var(--gold-hi-soft) !important; border-color:var(--gold-hi) !important; }
-      .modal-player .player-tracks{ max-width:none; margin:0; padding:0; }
-      .modal-player .player-tracks ol{ margin:10px 0 0; }
+      .modal-player .player-tracks{ max-width:none; margin:0; padding:0 14px; }
+      .modal-player .player-tracks ol{ margin:0 0 12px; }
       /* Build 110: the Archive's own embedded player, loaded in place
          when this page's own player cannot reach the Archive for the
          track list (or a tape's tracks will not play as a direct
@@ -764,7 +763,7 @@
       .list-head[data-shelf="West Coast"]{ --shelfA:#159a8c; --shelfB:#073f3a; }
       .list-head[data-shelf="R&B"]{ --shelfA:#a83a68; --shelfB:#47152b; }
       .list-head[data-shelf="Party / Dance"]{ --shelfA:#e4571d; --shelfB:#7c1d05; }
-      .list-head[data-shelf="Freestyles & DJ Sets"]{ --shelfA:#3d9e68; --shelfB:#123524; }
+      .list-head[data-shelf="Soulful Country"]{ --shelfA:#b06a2c; --shelfB:#4a2c0d; }
       .list-head[data-shelf="Live"]{ --shelfA:#0ea5b7; --shelfB:#083344; }
       .list-head[data-shelf="Reggae / Dancehall"]{ --shelfA:#009b3a; --shelfB:#004d1a; }
       .list-head[data-shelf]:not([data-shelf=""]){ background:
@@ -843,13 +842,49 @@
       .page-view li{ margin:4px 0; }
       .page-view .updated{ color:var(--muted); font-size:.9rem; }
 
-      /* Messiah Journal (Build 147): original write-ups in the same
+      /* The Messiah Speaks (Build 147; renamed in Build 155): original write-ups in the same
          page-view shell — post title, gold date line, rule between
          posts. */
       .journal-post{ padding:22px 0 6px; border-top:1px solid var(--line); margin-top:22px; }
       .journal-post:first-of-type{ border-top:0; margin-top:6px; padding-top:6px; }
       .journal-post h3{ font-size:1.45rem; margin:0 0 4px; line-height:1.25; }
       .journal-post .post-date{ color:var(--gold); font-size:.88rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin:0 0 12px; }
+
+      /* Build 155: The Messiah Speaks — every post carries a News or
+         Feature tag, the full page filters by chip (All / Beefs /
+         New Drops / Headlines, styled like the Top Searches chips)
+         and pages 20 posts at a time, and a small round ✕ closes
+         the page — never a big bar button. */
+      .post-tag{ display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin:0 0 7px; vertical-align:middle; }
+      .post-tag.tag-news{ background:var(--gold); color:#241a02; border:1.5px solid #8a6508; }
+      .post-tag.tag-feature{ background:var(--surface2); color:var(--gold-hi); border:1.5px solid var(--gold-dim, var(--line)); }
+      .journal-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+      .journal-close{ font:inherit; font-size:1rem; font-weight:700; line-height:1; color:var(--gold-hi); border:1.5px solid var(--gold-dim, var(--line)); background:var(--surface2); border-radius:999px; width:36px; height:36px; min-width:36px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; padding:0 0 2px; margin-top:12px; }
+      .journal-close:hover{ border-color:var(--gold-hi); color:var(--gold-hi-soft, var(--gold-hi)); background:#000; }
+      .journal-close:focus-visible{ outline:3px solid var(--gold-hi); outline-offset:2px; }
+      .journal-tagline{ color:var(--muted); font-size:1rem; margin:2px 0 4px; }
+      .journal-filters{ margin:14px 0 6px; }
+      .journal-filters .chip[aria-pressed="true"]{ background:var(--gold); color:#241a02; border-color:#8a6508; }
+      #journalPager{ margin-top:26px; }
+      /* Build 155: every Browse view opens in ONE box — graffiti
+         title, tagline, and a small round ✕ that closes the view
+         back to the open hamburger menu. Grid views carry the tape
+         grid and the pager inside the same box. */
+      .browse-panel-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+      .browse-panel-title{ font-family:var(--font-graffiti); font-weight:400; font-size:1.65rem; line-height:1.25; letter-spacing:.02em; color:var(--gold); -webkit-text-stroke:1px #050200; text-shadow:1.5px 0 0 #050200, -1.5px 0 0 #050200, 0 1.5px 0 #050200, 0 -1px 0 #050200, 3px 3px 0 #9c1218; margin:0; }
+      .browse-panel-close{ font:inherit; font-size:1.05rem; font-weight:700; line-height:1; color:var(--gold-hi); border:1.5px solid var(--gold-dim, var(--line)); background:var(--surface2); border-radius:999px; width:42px; height:42px; min-width:42px; min-height:42px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; padding:0 0 2px; }
+      .browse-panel-close:hover{ border-color:var(--gold-hi); color:var(--gold-hi-soft, var(--gold-hi)); background:#000; }
+      .browse-panel-close:focus-visible{ outline:3px solid var(--gold-hi); outline-offset:2px; }
+      .browse-panel-sub{ margin:4px 0 12px; color:var(--muted); font-size:.93rem; max-width:44rem; }
+      .browse-panel-sub:empty{ display:none; }
+      .browse-panel .pager{ margin-top:16px; }
+      /* Build 155: the small round ✕ in the list header — shown on
+         views opened from the hamburger menu (a crate page, a Vet /
+         New & Upcoming filter); closing returns to the open menu. */
+      .list-close{ font:inherit; font-size:1.05rem; font-weight:700; line-height:1; color:var(--gold-hi); border:1.5px solid var(--gold-dim, var(--line)); background:var(--surface2); border-radius:999px; width:42px; height:42px; min-width:42px; min-height:42px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; padding:0 0 2px; }
+      .list-close[hidden]{ display:none; }
+      .list-close:hover{ border-color:var(--gold-hi); color:var(--gold-hi-soft, var(--gold-hi)); background:#000; }
+      .list-close:focus-visible{ outline:3px solid var(--gold-hi); outline-offset:2px; }
 
       /* Submit Your Tape (Build 91): graffiti page title in the logo's
          bubble-letter style, and a phone-first form with big tap
@@ -892,7 +927,7 @@
       /* Browse navigation (Build 115): hamburger menu in the upper left
          with a Browse dropdown in the site's own voice, a magnifying-glass
          search button in the upper right, and the browse views (fresh
-         drops, the vault, heavy rotation, heavy hitters, shelf playlists)
+         drops, the vault, crate playlists)
          rendered into the same grid / a ranked-list panel. Same deep-black
          night theme and gold accents as the rest of the site. */
       .site-nav{ justify-content:flex-start; }
@@ -1132,7 +1167,7 @@
          page of sections (featured carousel, newest / popular /
          featured picks, top tracks, top artists, top searches,
          radio playlists, the Journal and a 20-tape Mixtapes preview
-         with a See all link); the catalog, every shelf page, search
+         with a See all link); the catalog, every crate page, search
          results and the Browse views run on true pagination — 20
          tapes a page with page numbers at the bottom — so no view
          ever builds thousands of cards at once and every page has
@@ -1186,7 +1221,7 @@
          4) Radio playlists read as chunky gold-bordered buttons in
             rows of two; the whole card is the play target.
          5) Journal cards, Journal posts and the How /
-            Inside-the-shelves sections fold open and closed. */
+            Inside-the-crates sections fold open and closed. */
       .featured-carousel{ max-width:660px; }
       .feat-slide{ flex-direction:row; align-items:stretch; }
       .feat-cover-btn{ flex:0 0 216px; width:216px; }
@@ -1461,16 +1496,14 @@
               <button type="button" data-browse="today" role="menuitem">Dropped Today</button>
               <button type="button" data-browse="past" role="menuitem">From the Vault</button>
               <button type="button" data-browse="featured" role="menuitem">The Chosen Ones</button>
-              <button type="button" data-browse="toptracks" role="menuitem">Heavy Rotation</button>
-              <button type="button" data-browse="topartists" role="menuitem">Heavy Hitters</button>
-              <button type="button" data-browse="topplaylists" role="menuitem">The Shelf Playlists</button>
+              <button type="button" data-browse="topplaylists" role="menuitem">The Crate Playlists</button>
             </div>
             <div class="burger-era">
               <span class="burger-pages-label" id="eraLabel">Artists</span>
               <div class="chips chips-menu" id="eraChips" role="group" aria-labelledby="eraLabel"></div>
             </div>
             <div class="burger-shelves">
-              <span class="burger-pages-label">Shelves</span>
+              <span class="burger-pages-label">Crates</span>
               <div class="browse-list" id="shelfNavList">
                 <button type="button" data-shelf-nav="East Coast" role="menuitem">East Coast</button>
                 <button type="button" data-shelf-nav="Dirty South" role="menuitem">Dirty South</button>
@@ -1478,7 +1511,7 @@
                 <button type="button" data-shelf-nav="West Coast" role="menuitem">West Coast</button>
                 <button type="button" data-shelf-nav="R&amp;B" role="menuitem">R&amp;B</button>
                 <button type="button" data-shelf-nav="Party / Dance" role="menuitem">Party / Dance</button>
-                <button type="button" data-shelf-nav="Freestyles &amp; DJ Sets" role="menuitem">Freestyles &amp; DJ Sets</button>
+                <button type="button" data-shelf-nav="Soulful Country" role="menuitem">Soulful Country</button>
                 <button type="button" data-shelf-nav="Live" role="menuitem">Live</button>
                 <button type="button" data-shelf-nav="Reggae / Dancehall" role="menuitem">Reggae / Dancehall</button>
               </div>
@@ -1487,7 +1520,7 @@
               <span class="burger-pages-label">Pages</span>
               <a href="#home" data-view-link="home" role="menuitem">Home</a>
               <a href="#about" data-view-link="about" role="menuitem">About</a>
-              <a href="#journal" data-view-link="journal" role="menuitem">Messiah Journal</a>
+              <a href="#journal" data-view-link="journal" role="menuitem">The Messiah Speaks</a>
               <a href="#privacy" data-view-link="privacy" role="menuitem">Privacy Policy</a>
               <a href="#dmca" data-view-link="dmca" role="menuitem">Copyright &amp; Takedown</a>
               <a href="#contact" data-view-link="contact" role="menuitem">Contact</a>
@@ -1509,9 +1542,9 @@
         <div>
           <h1>Mixtape <em>Messiah</em></h1>
           <div class="hero-stats">
-            <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes on the shelf</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
+            <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 153 · 9,500 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 155 · 9,500 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1538,7 +1571,7 @@
       </section>
 
       <section class="home-intro" aria-label="About this library">
-        <p>Mixtape Messiah is a free mixtape library — <strong>9,500 tapes and 179,081 tracks</strong> shelved by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by shelf, search any artist, tape or song title, or press play on Messiah Music Radio and let it shuffle.</p>
+        <p>Mixtape Messiah is a free mixtape library — <strong>9,500 tapes and 179,081 tracks</strong> stacked in crates by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by crate, search any artist, tape or song title, or press play on Messiah Music Radio and let it shuffle.</p>
       </section>
 
       <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
@@ -1551,7 +1584,7 @@
           <input type="search" id="q" enterkeyhint="search" placeholder="Search a song title, tape, artist, city, or DJ — try “Nas”, “DJ Screw”, “Young Dolph”, “Kehlani”, “Pop Smoke”, “King Von”, “drill”, “Dedication”, “June 27th”, “bounce”, “go-go”, “house”, “dancehall”, “Rare Essence”, “Big Freedia”…" aria-label="Search mixtapes and songs" />
           <button type="submit" class="btn btn-go" id="searchGo">Go</button>
           <select id="sort" aria-label="Sort mixtapes">
-            <option value="shelf">Shelf order</option>
+            <option value="shelf">Crate order</option>
             <option value="new">Newest first</option>
             <option value="old">Oldest first</option>
             <option value="tracks">Most tracks</option>
@@ -1571,64 +1604,85 @@
           <h2 id="listTitle"></h2>
           <p id="listSub"></p>
         </div>
-        <button type="button" class="btn btn-ghost" id="backAllBtn">← Back to all shelves</button>
+        <button type="button" class="btn btn-ghost" id="backAllBtn">← Back to all crates</button>
+        <button type="button" class="list-close" id="listCloseBtn" hidden aria-label="Close this view and return to the menu">✕</button>
       </div>
 
       <section class="browse-panel" id="browsePanel" aria-label="Browse view" hidden>
+        <div class="browse-panel-head">
+          <h2 class="browse-panel-title" id="browsePanelTitle"></h2>
+          <button type="button" class="browse-panel-close" id="browsePanelClose" aria-label="Close this view and return to the menu">✕</button>
+        </div>
+        <p class="browse-panel-sub" id="browsePanelSub"></p>
         <div id="browsePanelBody"></div>
+        <div id="browseGridSlot"></div>
       </section>
 
       <div id="homeSections">
         <section class="home-sec" aria-label="Newest tapes">
           <div class="home-sec-head"><h2>Newest</h2></div>
-          <p class="home-sec-sub">The latest drops on the shelves — newest years first.</p>
+          <p class="home-sec-sub">The latest drops</p>
           <div class="mini-grid" id="secNewestGrid"></div>
         </section>
-        <section class="home-sec" aria-label="Popular tapes">
-          <div class="home-sec-head"><h2>Popular</h2></div>
-          <p class="home-sec-sub">The biggest tapes in the library — the long DJ compilations with the most tracks on them.</p>
-          <div class="mini-grid" id="secPopularGrid"></div>
+        <section class="hot-row" id="hotRow" aria-label="Hot right now">
+          <div class="hot-head">
+            <h2><span class="hot-star" aria-hidden="true">★</span> Hot right now</h2>
+            <p>The freshest big-name drops on the site — the newest releases from the names everybody knows. Tap any tape to open it.</p>
+          </div>
+          <div class="hot-grid" id="hotTrack"></div>
         </section>
-        <section class="home-sec" aria-label="Featured tapes">
-          <div class="home-sec-head"><h2>Featured</h2></div>
-          <p class="home-sec-sub">Hand-picked tapes — the same names riding in the featured carousel up top.</p>
-          <div class="mini-grid" id="secFeaturedGrid"></div>
-        </section>
-        <div class="home-duo">
-        <section class="home-sec" aria-label="Top tracks">
-          <div class="home-sec-head"><h2>Top Tracks</h2></div>
-          <p class="home-sec-sub">Real song titles from the library's own track lists — the songs that keep turning up on tape after tape, each with the artist it is by underneath. Tap a song to find every tape it is on.</p>
-          <div class="rank-list" id="secTopTracks"></div>
-        </section>
-        <section class="home-sec" aria-label="Top artists">
-          <div class="home-sec-head"><h2>Top Artists</h2></div>
-          <p class="home-sec-sub">The performers actually on the tapes — the headliners plus the guests named in the track lists, with the DJ hosts left out. Tap a name to pull up their tapes.</p>
-          <div class="rank-list" id="secTopArtists"></div>
-        </section>
-        </div>
         <section class="home-sec" aria-label="Top searches">
           <div class="home-sec-head"><h2>Top Searches</h2></div>
           <p class="home-sec-sub">The names and tapes people dig for first. Tap one to run the search across the whole catalog.</p>
           <div class="search-chips" id="secTopSearches"></div>
         </section>
+        <section class="stories spotlight" id="spotlight" aria-label="Artist spotlights">
+          <div class="spotc-head">
+            <h2>Artist spotlights</h2>
+            <div class="feat-nav">
+              <button type="button" class="feat-arrow" id="artistPrev" aria-label="Previous artist spotlight">‹</button>
+              <button type="button" class="feat-arrow" id="artistNext" aria-label="Next artist spotlight">›</button>
+            </div>
+          </div>
+          <p class="sub">The top artists in the crates, one tape each, with one short line on every pick. Tap a cover to open the tape.</p>
+          <div class="spotc-viewport" id="artistViewport">
+            <div class="spotc-track" id="artistTrack"></div>
+          </div>
+          <div class="feat-dots" id="artistDots" aria-label="Choose an artist spotlight"></div>
+        </section>
+        <section class="stories" id="spotlights" aria-label="Tape spotlights">
+          <div class="spotc-head">
+            <h2>Tape spotlights</h2>
+            <div class="feat-nav">
+              <button type="button" class="feat-arrow" id="spotcPrev" aria-label="Previous tape spotlight">‹</button>
+              <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
+            </div>
+          </div>
+          <p class="sub">A different handful of tapes every time you visit, with one short line each. Tap a cover to open the tape.</p>
+          <div class="spotc-viewport" id="spotcViewport">
+            <div class="spotc-track" id="spotcTrack">
+            </div>
+          </div>
+          <div class="feat-dots" id="spotcDots" aria-label="Choose a tape spotlight"></div>
+        </section>
         <section class="home-sec" aria-label="Messiah Music Radio playlists">
           <div class="home-sec-head"><h2>Messiah Music Radio — Playlists</h2></div>
-          <p class="home-sec-sub">Press play and the radio shuffles random songs from that shelf's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
-          <div class="radio-playlists">
-            <div class="radio-pl" data-radio-shelf=""><h3>Every Shelf Shuffle</h3><p>Random songs from random tapes across the whole library.</p><button type="button" class="btn btn-play" data-radio-shelf="">▶ Play this playlist</button></div>
-            <div class="radio-pl" data-radio-shelf="Dirty South"><h3>Dirty South Ride-Out</h3><p>Wayne, Gucci, Screw, Dolph and the whole Southern circuit on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="Dirty South">▶ Play this playlist</button></div>
-            <div class="radio-pl" data-radio-shelf="East Coast"><h3>East Coast Classics</h3><p>New York boom bap, golden-era blends and Brooklyn drill on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="East Coast">▶ Play this playlist</button></div>
-            <div class="radio-pl" data-radio-shelf="R&amp;B"><h3>R&amp;B Slow Jam Session</h3><p>Slow jams and singer-led tapes on shuffle.</p><button type="button" class="btn btn-play" data-radio-shelf="R&amp;B">▶ Play this playlist</button></div>
-            <div class="radio-pl" data-radio-shelf="Party / Dance"><h3>Party / Dance Floor</h3><p>House, go-go and bounce on shuffle — keep the floor full.</p><button type="button" class="btn btn-play" data-radio-shelf="Party / Dance">▶ Play this playlist</button></div>
+          <p class="home-sec-sub">Press play and the radio shuffles random songs from that crate's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
+          <div class="search-chips radio-chips">
+            <button type="button" class="chip" data-radio-shelf="">▶ Every Crate Shuffle</button>
+            <button type="button" class="chip" data-radio-shelf="Dirty South">▶ Dirty South Ride-Out</button>
+            <button type="button" class="chip" data-radio-shelf="East Coast">▶ East Coast Classics</button>
+            <button type="button" class="chip" data-radio-shelf="R&amp;B">▶ R&amp;B Slow Jam Session</button>
+            <button type="button" class="chip" data-radio-shelf="Party / Dance">▶ Party / Dance Floor</button>
           </div>
         </section>
-        <section class="home-sec" aria-label="Messiah Journal">
-          <div class="home-sec-head"><h2>Messiah Journal</h2><a class="see-all-link" href="#journal" data-view-link="journal">Read the Journal →</a></div>
-          <p class="home-sec-sub">Notes from the shelves — write-ups on the tapes, series and artists in this library.</p>
+        <section class="home-sec" aria-label="The Messiah Speaks">
+          <div class="home-sec-head"><h2>The Messiah Speaks</h2><a class="see-all-link" href="#journal" data-view-link="journal">Read The Messiah Speaks →</a></div>
+          <p class="home-sec-sub">Latest hip-hop news and blog</p>
           <div class="journal-cards">
-            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="journal-card-title">The Dedication Series: When the Mixtape Became the Main Event</span><span class="post-date">December 4, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>How Lil Wayne's Gangsta Grillz run with DJ Drama turned free tapes into the main event of mid-2000s rap — Dedication 2, the hunger years, and a series that documents an appetite the albums can't show.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></div></article>
-            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="journal-card-title">East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</span><span class="post-date">December 3, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Most rappers take December off. Gucci Mane made it a franchise — three holiday tapes, five years apart, that end up telling his story as well as the classics do.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></div></article>
-            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="journal-card-title">Next Up from the South: The New Wave Already on These Shelves</span><span class="post-date">December 1, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Trap Dickey, Slime Fool and Jass Clutch — the new and upcoming Southern artists already shelved next to the veterans, and why the canon being settled doesn't mean the shelves are.</p><a href="#journal" data-view-link="journal">Read it in the Journal →</a></div></article>
+            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="journal-card-title">Weekend Recap: Don Toliver's SNL Debut Caps a Stacked New Music Friday</span><span class="post-date">December 7, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Don Toliver's SNL debut and his new album NITROUS, 2 Chainz's Playaz Only Live Once, Drake's “Not Like Us” appeal hearing, Roc Marciano, Mac Miller and the full Tupac interview — the weekend, recapped.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
+            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">The Dedication Series: When the Mixtape Became the Main Event</span><span class="post-date">December 4, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>How Lil Wayne's Gangsta Grillz run with DJ Drama turned free tapes into the main event of mid-2000s rap — Dedication 2, the hunger years, and a series that documents an appetite the albums can't show.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
+            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</span><span class="post-date">December 3, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Most rappers take December off. Gucci Mane made it a franchise — three holiday tapes, five years apart, that end up telling his story as well as the classics do.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
           </div>
         </section>
       </div>
@@ -1636,7 +1690,6 @@
       <div class="slice-head" id="sliceHead">
         <div>
           <h2>Mixtapes</h2>
-          <p>20 tapes from the library, right here on the home page. The full catalog runs page by page — 20 tapes on every page, with the page numbers at the bottom, so the footer is always within reach.</p>
         </div>
         <a class="see-all-link" id="seeAllLink" href="#catalog">See all</a>
       </div>
@@ -1647,63 +1700,24 @@
         <div class="pager-nums" id="pagerNums"></div>
       </nav>
       <div class="empty" id="empty">
-        <h2>Nothing on that shelf</h2>
+        <h2>Nothing in that crate</h2>
         <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Hide search-only, or try another artist, city, or song title.</p>
       </div>
 
-      <section class="hot-row" id="hotRow" aria-label="Hot right now">
-        <div class="hot-head">
-          <h2><span class="hot-star" aria-hidden="true">★</span> Hot right now</h2>
-          <p>The freshest big-name drops on the site — the newest releases from the names everybody knows. Tap any tape to open it.</p>
-        </div>
-        <div class="hot-grid" id="hotTrack"></div>
-      </section>
-
-      <section class="stories spotlight" id="spotlight" aria-label="Artist spotlights">
-        <div class="spotc-head">
-          <h2>Artist spotlights</h2>
-          <div class="feat-nav">
-            <button type="button" class="feat-arrow" id="artistPrev" aria-label="Previous artist spotlight">‹</button>
-            <button type="button" class="feat-arrow" id="artistNext" aria-label="Next artist spotlight">›</button>
-          </div>
-        </div>
-        <p class="sub">The top artists on the shelves, one tape each — real cover art up front and one short line. Tap a cover to open the tape.</p>
-        <div class="spotc-viewport" id="artistViewport">
-          <div class="spotc-track" id="artistTrack"></div>
-        </div>
-        <div class="feat-dots" id="artistDots" aria-label="Choose an artist spotlight"></div>
-      </section>
-
-      <section class="shelves shelf-directory" id="shelfDirectory" aria-label="Browse the shelves">
-        <h2>Browse the shelves</h2>
-        <p class="sub">Nine shelves, each with its own page — 20 tapes a page, with page numbers at the bottom. Every tape on every shelf is in the search above too.</p>
+      <section class="shelves shelf-directory" id="shelfDirectory" aria-label="Diggin' N Da Crates">
+        <h2>Diggin' N Da Crates</h2>
+        <p class="sub">Crates of mixtapes from every region</p>
         <div class="shelf-grid" id="shelfGrid">
           <button type="button" class="shelf-card" data-shelf="East Coast"><h3>East Coast</h3><p>New York boom bap and golden-era blends through Brooklyn drill — Nas and the Wu next to Pop Smoke and Fivio Foreign.</p><span class="cnt" data-count-for="East Coast"></span></button>
-          <button type="button" class="shelf-card" data-shelf="Dirty South"><h3>Dirty South</h3><p>The biggest shelf in the library — DJ Screw, Gangsta Grillz, Wayne's Dedication run, Gucci, Dolph and the new Memphis and Carolina wave.</p><span class="cnt" data-count-for="Dirty South"></span></button>
+          <button type="button" class="shelf-card" data-shelf="Dirty South"><h3>Dirty South</h3><p>The biggest crate in the library — DJ Screw, Gangsta Grillz, Wayne's Dedication run, Gucci, Dolph and the new Memphis and Carolina wave.</p><span class="cnt" data-count-for="Dirty South"></span></button>
           <button type="button" class="shelf-card" data-shelf="Midwest"><h3>Midwest</h3><p>Chicago twice over — Kanye's soul-sampled come-up and drill with Durk and Von — plus Detroit, St. Louis and the Twin Cities.</p><span class="cnt" data-count-for="Midwest"></span></button>
           <button type="button" class="shelf-card" data-shelf="West Coast"><h3>West Coast</h3><p>Swap-meet DJ tapes, G-funk and Bay Area hyphy through Nipsey Hussle and Kendrick.</p><span class="cnt" data-count-for="West Coast"></span></button>
           <button type="button" class="shelf-card" data-shelf="R&amp;B"><h3>R&amp;B</h3><p>Slow jams and singer-led tapes — the Anticipation series, 90s R&amp;B blends and quiet-storm sets.</p><span class="cnt" data-count-for="R&amp;B"></span></button>
           <button type="button" class="shelf-card" data-shelf="Party / Dance"><h3>Party / Dance</h3><p>Chicago house, D.C. go-go and New Orleans bounce sharing one floor.</p><span class="cnt" data-count-for="Party / Dance"></span></button>
-          <button type="button" class="shelf-card" data-shelf="Freestyles &amp; DJ Sets"><h3>Freestyles &amp; DJ Sets</h3><p>Radio freestyles and ciphers — the Wake Up Show, Stretch &amp; Bobbito, Hot 97 — plus live DJ sets and turntablist battles.</p><span class="cnt" data-count-for="Freestyles &amp; DJ Sets"></span></button>
+          <button type="button" class="shelf-card" data-shelf="Soulful Country"><h3>Soulful Country</h3><p>Where hip-hop meets country and country meets R&amp;B — trail-ride soul, back-road stories and Southern gospel grit. The first tapes land here soon.</p><span class="cnt" data-count-for="Soulful Country"></span></button>
           <button type="button" class="shelf-card" data-shelf="Live"><h3>Live</h3><p>Full concert recordings, from Public Enemy in 1987 to Snoop Dogg at Bonnaroo and Motown live albums.</p><span class="cnt" data-count-for="Live"></span></button>
           <button type="button" class="shelf-card" data-shelf="Reggae / Dancehall"><h3>Reggae / Dancehall</h3><p>Jamaica's sound-system and dancehall circuit — DJ Rondon, DJ Scope, the Pure Winery run — with reggaeton and soca riding along.</p><span class="cnt" data-count-for="Reggae / Dancehall"></span></button>
         </div>
-      </section>
-
-      <section class="stories" id="spotlights" aria-label="Tape spotlights">
-        <div class="spotc-head">
-          <h2>Tape spotlights</h2>
-          <div class="feat-nav">
-            <button type="button" class="feat-arrow" id="spotcPrev" aria-label="Previous tape spotlight">‹</button>
-            <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
-          </div>
-        </div>
-        <p class="sub">A different handful of tapes every time you visit — real cover art up front and one short line each. Tap a cover to open the tape.</p>
-        <div class="spotc-viewport" id="spotcViewport">
-          <div class="spotc-track" id="spotcTrack">
-          </div>
-        </div>
-        <div class="feat-dots" id="spotcDots" aria-label="Choose a tape spotlight"></div>
       </section>
 
       <section class="how">
@@ -1713,7 +1727,7 @@
           <div class="step">
             <div class="n">1</div>
             <h3>Pick your region</h3>
-            <p>Start with East Coast, Dirty South, Midwest, West Coast, R&amp;B, Party / Dance, Reggae / Dancehall, or Freestyles &amp; DJ Sets, then narrow by Vets or New &amp; Upcoming.</p>
+            <p>Start with East Coast, Dirty South, Midwest, West Coast, R&amp;B, Party / Dance, Reggae / Dancehall, Live, or Soulful Country, then narrow by Vets or New &amp; Upcoming.</p>
           </div>
           <div class="step">
             <div class="n">2</div>
@@ -1741,26 +1755,26 @@
       </section>
 
 
-      <section class="stories" id="stories" aria-label="Stories behind the shelves">
-        <h2><button type="button" class="fold-toggle" aria-expanded="false" aria-controls="storiesBody">Inside the shelves <span class="fold-chev" aria-hidden="true">▾</span></button></h2>
+      <section class="stories" id="stories" aria-label="Stories behind the crates">
+        <h2><button type="button" class="fold-toggle" aria-expanded="false" aria-controls="storiesBody">Inside the crates <span class="fold-chev" aria-hidden="true">▾</span></button></h2>
         <div class="fold-body" id="storiesBody" hidden>
-        <p class="sub">Every shelf on Mixtape Messiah is a scene with its own history — where the tapes were sold, who hosted them, and why they still matter. A short tour before you start digging.</p>
+        <p class="sub">Every crate on Mixtape Messiah is a scene with its own history — where the tapes were sold, who hosted them, and why they still matter. A short tour before you start digging.</p>
         <div class="story-grid">
           <article class="story">
             <h3>East Coast — where the mixtape was invented</h3>
-            <p>Before streaming, New York ran hip-hop through cassette. DJs like Clue, Doo Wop and Ron G pressed blends and exclusives onto tapes that moved hand to hand through barbershops, bodegas and Canal Street stalls — and a freestyle on the right tape could change a career. This shelf runs from that golden-era boom bap through the 2000s street-tape wars to Brooklyn drill, the sound that took the same raw energy online: Nas and the Wu next to Pop Smoke and Fivio Foreign, with Philly's own heavy hitters in between.</p>
+            <p>Before streaming, New York ran hip-hop through cassette. DJs like Clue, Doo Wop and Ron G pressed blends and exclusives onto tapes that moved hand to hand through barbershops, bodegas and Canal Street stalls — and a freestyle on the right tape could change a career. This crate runs from that golden-era boom bap through the 2000s street-tape wars to Brooklyn drill, the sound that took the same raw energy online: Nas and the Wu next to Pop Smoke and Fivio Foreign, with Philly's own heavy hitters in between.</p>
           </article>
           <article class="story">
             <h3>Dirty South — the tape hustle perfected</h3>
-            <p>The South turned the mixtape into an industry. DJ Screw sold slowed-down grey tapes straight out of his Houston house until a whole city moved at his tempo; in Atlanta, DJ Drama's Gangsta Grillz and DJ Scream's circuit made the hosted tape the way a street record broke; Memphis built horrorcore in bedrooms years before the majors called. Master P and Cash Money proved a tape could be a business plan. This is the biggest shelf in the library for a reason — Wayne's Dedication and No Ceilings runs, Gucci's endless vault, Three 6, UGK, Boosie, Dolph and the new Memphis and Carolina wave all live here.</p>
+            <p>The South turned the mixtape into an industry. DJ Screw sold slowed-down grey tapes straight out of his Houston house until a whole city moved at his tempo; in Atlanta, DJ Drama's Gangsta Grillz and DJ Scream's circuit made the hosted tape the way a street record broke; Memphis built horrorcore in bedrooms years before the majors called. Master P and Cash Money proved a tape could be a business plan. This is the biggest crate in the library for a reason — Wayne's Dedication and No Ceilings runs, Gucci's endless vault, Three 6, UGK, Boosie, Dolph and the new Memphis and Carolina wave all live here.</p>
           </article>
           <article class="story">
             <h3>Midwest — two cities, two revolutions</h3>
-            <p>Chicago changed rap twice from this shelf: first with Kanye West's soul-sampled pre-fame grind, then with drill — Chief Keef, Lil Durk and King Von turning block-level reporting into a global sound that London and Brooklyn would borrow back. Detroit runs alongside it, from Eminem's battle-circuit come-up to the relentless punch-in style of its current street scene, with St. Louis and the Twin Cities filling out a region that never needed New York or LA's permission.</p>
+            <p>Chicago changed rap twice from this crate: first with Kanye West's soul-sampled pre-fame grind, then with drill — Chief Keef, Lil Durk and King Von turning block-level reporting into a global sound that London and Brooklyn would borrow back. Detroit runs alongside it, from Eminem's battle-circuit come-up to the relentless punch-in style of its current street scene, with St. Louis and the Twin Cities filling out a region that never needed New York or LA's permission.</p>
           </article>
           <article class="story">
             <h3>West Coast — from swap meets to Slauson</h3>
-            <p>LA's first rap records were DJ tapes: the 1980s swap-meet circuit where a young Dr. Dre was cutting mixes years before The Chronic. G-funk turned that lowrider funk into the sound of a decade, the Bay built hyphy out of Oakland sideshow energy, and Nipsey Hussle closed the loop — selling his own tapes out of the Marathon store on Crenshaw and Slauson, at prices he set himself, until the whole industry studied the model. The shelf stretches from those 80s DJ dubs to Kendrick and YG.</p>
+            <p>LA's first rap records were DJ tapes: the 1980s swap-meet circuit where a young Dr. Dre was cutting mixes years before The Chronic. G-funk turned that lowrider funk into the sound of a decade, the Bay built hyphy out of Oakland sideshow energy, and Nipsey Hussle closed the loop — selling his own tapes out of the Marathon store on Crenshaw and Slauson, at prices he set himself, until the whole industry studied the model. The crate stretches from those 80s DJ dubs to Kendrick and YG.</p>
           </article>
           <article class="story">
             <h3>R&amp;B — the slow-jam tape tradition</h3>
@@ -1772,11 +1786,7 @@
           </article>
           <article class="story">
             <h3>Reggae / Dancehall — Kingston's gift to the party</h3>
-            <p>Jamaica built modern DJ culture first: sound systems, dub plates and deejays toasting over riddims in Kingston dancehalls became the blueprint hip-hop borrowed. This shelf gathers the island's mixtape circuit — DJ Rondon's long-running Dancehall Reggae volumes, DJ Scope's Reggae Picks, DJ Triple Exe's Pure Winery run hosted by Mavado, Shenseea, Busy Signal and I-Octane, and DJ Roy's Bashment mixes — roots reggae and vocal sets next to bashment, with reggaeton and a soca set from DJ Rondon riding along. Vybz Kartel, Popcaan, Spice and Buju Banton all pass through these tracklists.</p>
-          </article>
-          <article class="story">
-            <h3>Freestyles &amp; DJ Sets — the purist shelf</h3>
-            <p>Before a record deal, there was the radio freestyle: one mic, one beat, no second takes. Sway &amp; Tech's Wake Up Show and Stretch &amp; Bobbito's WKCR broadcasts were hip-hop's proving grounds — Big L, KRS-One and a young Eminem all passed through them — and Hot 97 kept the tradition live. The other half of this shelf is the DJ as headliner: ITF and Red Bull Thre3style battles, the Invisibl Skratch Piklz turning turntables into an instrument, and Grandmaster Flash live in 1983, when it was all just starting.</p>
+            <p>Jamaica built modern DJ culture first: sound systems, dub plates and deejays toasting over riddims in Kingston dancehalls became the blueprint hip-hop borrowed. This crate gathers the island's mixtape circuit — DJ Rondon's long-running Dancehall Reggae volumes, DJ Scope's Reggae Picks, DJ Triple Exe's Pure Winery run hosted by Mavado, Shenseea, Busy Signal and I-Octane, and DJ Roy's Bashment mixes — roots reggae and vocal sets next to bashment, with reggaeton and a soca set from DJ Rondon riding along. Vybz Kartel, Popcaan, Spice and Buju Banton all pass through these tracklists.</p>
           </article>
         </div>
         </div>
@@ -1788,7 +1798,7 @@
         <div class="support-grid">
           <div class="support-card">
             <h3>Support Mixtape Messiah</h3>
-            <p>If these shelves saved you a hunt — or reunited you with a tape you thought was lost — drop a tip. Tips help cover the time spent digging through the Archive and verifying every download link.</p>
+            <p>If these crates saved you a hunt — or reunited you with a tape you thought was lost — drop a tip. Tips help cover the time spent digging through the Archive and verifying every download link.</p>
             <a class="btn btn-tip" href="https://ko-fi.com/mixtapemessiah" target="_blank" rel="noopener" aria-label="Tip or donate to support Mixtape Messiah on Ko-fi">Tip / Donate</a>
             <span class="note">Tips go through Ko-fi — tap the button and it takes you straight to the Mixtape Messiah Ko-fi page.</span>
           </div>
@@ -1805,18 +1815,18 @@
 
       <section class="page-view" id="view-about" hidden aria-label="About Mixtape Messiah">
         <h2 class="graffiti-title">About Mixtape Messiah</h2>
-        <p>Mixtape Messiah is a free mixtape library — a single, searchable shelf of <strong><span id="aboutTapeCount">9,500</span> mixtapes and <span id="aboutTrackCount">179,081</span> tracks</strong>, built and curated by one person who grew up on this music and got tired of watching it disappear. Tapes vanish when hosting sites shut down, links rot, and whole regional scenes survive only because somebody kept a copy. This site exists to put as much of that history as possible back in one place where anyone can find it, stream it, and download it — free, with no sign-up and no paywall. The track total is counted from the catalog itself: it adds up the listed track count across all tapes, including search-only cards where a track count is listed; tapes with no listed count contribute 0.</p>
+        <p>Mixtape Messiah is a free mixtape library — one searchable home for <strong><span id="aboutTapeCount">9,500</span> mixtapes and <span id="aboutTrackCount">179,081</span> tracks</strong>, built and curated by one person who grew up on this music and got tired of watching it disappear. Tapes vanish when hosting sites shut down, links rot, and whole regional scenes survive only because somebody kept a copy. This site exists to put as much of that history as possible back in one place where anyone can find it, stream it, and download it — free, with no sign-up and no paywall. The track total is counted from the catalog itself: it adds up the listed track count across all tapes, including search-only cards where a track count is listed; tapes with no listed count contribute 0.</p>
         <h3>How it works</h3>
-        <p>Mixtape Messiah does not host any music itself. Every tape in the catalog lives on the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, the nonprofit digital library at archive.org, and this page is a browsing shelf that links to each tape's Archive home. When you tap Play, the audio streams straight from the Archive into the player bar at the bottom of this page. When you tap Download, you go to that tape's Archive page (or download its ZIP directly) and take the files from there — the same free files the Archive offers everyone.</p>
-        <p>Every tape is checked against the Archive's own file lists before it goes on a shelf, so a card here means a real file was verified behind it — or the card says plainly that there isn't one yet. New tapes are added in regular sweeps of the Archive's collections, cross-checked against the classic mixtape platforms — LiveMixtapes, DatPiff, Spinrilla, MyMixtapez and Audiomack — so the catalog keeps growing toward the full history of the format.</p>
+        <p>Mixtape Messiah does not host any music itself. Every tape in the catalog lives on the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, the nonprofit digital library at archive.org, and this page is a wall of crates that links to each tape's Archive home. When you tap Play, the audio streams straight from the Archive into the player bar at the bottom of this page. When you tap Download, you go to that tape's Archive page (or download its ZIP directly) and take the files from there — the same free files the Archive offers everyone.</p>
+        <p>Every tape is checked against the Archive's own file lists before it goes in a crate, so a card here means a real file was verified behind it — or the card says plainly that there isn't one yet. New tapes are added in regular sweeps of the Archive's collections, cross-checked against the classic mixtape platforms — LiveMixtapes, DatPiff, Spinrilla, MyMixtapez and Audiomack — so the catalog keeps growing toward the full history of the format.</p>
         <h3>The three kinds of cards</h3>
         <ul>
           <li><strong>Full Archive tapes</strong> stream right here in the player bar and download from their Archive page.</li>
           <li><strong>ZIP tapes</strong> live as a ZIP file inside one of the Archive's big mixtape collections. They download straight through this site; to stream them, their button takes you to the collection's page on the Archive.</li>
           <li><strong>Search-only tapes</strong> are real, important tapes that the Archive doesn't carry as a file yet. Their detail view searches the Archive instead of downloading, and its <strong>Listen elsewhere</strong> links search for that same tape on Spotify, Apple Music, Audiomack, SoundCloud and YouTube, so you can still hear it on those services. A search-only tape stops being search-only when the artist themselves offers a free download of it on Bandcamp, SoundCloud, Audiomack, DatPiff or LiveMixtapes, or when Certified Mixtapes offers it as a free ZIP download — then its button reads “Download on …” and goes to that download page. The <strong>Hide search-only</strong> toggle under the search bar hides these cards when you only want tapes you can play or download immediately.</li>
         </ul>
-        <h3>What's on the shelves</h3>
-        <p>Nine shelves organize the library: <strong>East Coast</strong>, <strong>Dirty South</strong>, <strong>Midwest</strong> and <strong>West Coast</strong> hip-hop; an <strong>R&amp;B</strong> shelf of slow jams and singer-led tapes; <strong>Party / Dance</strong>, where Chicago house, D.C. go-go and New Orleans bounce share one floor; <strong>Reggae / Dancehall</strong>, Jamaica's sound-system and dancehall circuit — DJ Rondon's Dancehall Reggae volumes, DJ Scope's Reggae Picks and DJ Triple Exe's Pure Winery series, with reggaeton and soca riding along; and <strong>Freestyles &amp; DJ Sets</strong>, where radio freestyles and ciphers — the Wake Up Show, Stretch &amp; Bobbito, Hot 97 — sit alongside live DJ sets and turntablist battles like the ITF Championship and Red Bull Thre3style; and <strong>Live</strong>, full concert recordings — Public Enemy in 1987, Wu-Tang Clan at Randall's Island, Outkast, D'Angelo, Snoop Dogg at Bonnaroo and Motown live albums from the Temptations and the Four Tops. Coverage runs from 1980s DJ tapes to current releases, with established veterans shelved next to new and upcoming artists — filter by era with the Vet / New chips. Landmark studio albums sit alongside the mixtapes they influenced, each one labeled and verified the same way. The <a href="#home" data-view-link="home" data-goto="stories">Inside the shelves</a> stories on the catalog page tell each scene's story in short.</p>
+        <h3>What's in the crates</h3>
+        <p>Nine crates organize the library: <strong>East Coast</strong>, <strong>Dirty South</strong>, <strong>Midwest</strong> and <strong>West Coast</strong> hip-hop; an <strong>R&amp;B</strong> crate of slow jams and singer-led tapes; <strong>Party / Dance</strong>, where Chicago house, D.C. go-go and New Orleans bounce share one floor; <strong>Reggae / Dancehall</strong>, Jamaica's sound-system and dancehall circuit — DJ Rondon's Dancehall Reggae volumes, DJ Scope's Reggae Picks and DJ Triple Exe's Pure Winery series, with reggaeton and soca riding along; and <strong>Live</strong>, full concert recordings — Public Enemy in 1987, Wu-Tang Clan at Randall's Island, Outkast, D'Angelo, Snoop Dogg at Bonnaroo and Motown live albums from the Temptations and the Four Tops; and <strong>Soulful Country</strong>, a brand-new crate for hip-hop/country and country/R&amp;B fusions — its first tapes are on the way. Coverage runs from 1980s DJ tapes to current releases, with established veterans stacked next to new and upcoming artists — filter by era with the Vet / New chips. Landmark studio albums sit alongside the mixtapes they influenced, each one labeled and verified the same way. The <a href="#home" data-view-link="home" data-goto="stories">Inside the crates</a> stories on the catalog page tell each scene's story in short.</p>
         <h3>Free means free</h3>
         <p>Every stream and download on Mixtape Messiah is free and always will be — no paywall, no accounts, no download limits set by this site. The library is supported by voluntary tips, one clearly labeled sponsored Featured Artist spot, and the marked ad slots on the catalog page. None of that ever sits between you and a tape.</p>
         <h3>Playing with your screen off — lock-screen controls</h3>
@@ -1825,12 +1835,12 @@
         <h3>Why offline mode is a bigger job</h3>
         <p>Streaming and offline are opposites. Streaming needs no storage because nothing is saved: when you press Play, your phone pulls the sound from the Internet Archive's servers as it plays, and when you stop, nothing is left on the phone. Offline means the opposite — the sound has to already be <em>on</em> your phone before the internet goes away. That one difference is why offline is a much bigger build:</p>
         <ul>
-          <li><strong>The files are big.</strong> One tape runs roughly 50–150 MB as a ZIP of MP3s. Saving even a shelf of favourites could eat gigabytes of phone storage, so offline needs a proper “saved tapes” library — save a tape, see how much space it's using, delete it when you're done — not just a switch.</li>
+          <li><strong>The files are big.</strong> One tape runs roughly 50–150 MB as a ZIP of MP3s. Saving even a crate of favourites could eat gigabytes of phone storage, so offline needs a proper “saved tapes” library — save a tape, see how much space it's using, delete it when you're done — not just a switch.</li>
           <li><strong>The browser guards that storage.</strong> A web page doesn't get a permanent locker on your phone. Browsers cap how much a site can store and can clear it out when storage runs low or the site isn't visited for a while — so a saved tape could quietly vanish, and the site would have to detect that and say so honestly instead of promising music that isn't there.</li>
           <li><strong>It needs machinery this page doesn't have.</strong> Real offline takes a background worker that downloads each track, stores it, checks it arrived whole, and serves it back to the player with no network — plus keeping that in step with a catalog of 4,843 tapes that changes with every sweep. Lock-screen controls, by comparison, are one standard phone feature switched on for the player that already exists.</li>
           <li><strong>The music isn't this site's to copy around.</strong> Every tape lives on the Archive and streams from there. Downloading copies into the site's own storage to re-serve offline is a different thing from linking to the Archive — the way the Download button already works — and it isn't a step to take quietly.</li>
         </ul>
-        <p>So for now there is no offline mode — but you are not stuck. The <strong>Download</strong> button on any tape grabs its ZIP from the Archive or its download page; once it's on your phone it plays in whatever music app you already use, with no internet at all. That is real offline listening today, through your own player. A built-in “save for offline” shelf stays on the list for later — it is a project of its own, not a toggle.</p>
+        <p>So for now there is no offline mode — but you are not stuck. The <strong>Download</strong> button on any tape grabs its ZIP from the Archive or its download page; once it's on your phone it plays in whatever music app you already use, with no internet at all. That is real offline listening today, through your own player. A built-in “save for offline” crate stays on the list for later — it is a project of its own, not a toggle.</p>
         <h3>About the music itself</h3>
         <p>Mixtapes are culture, but they are also other people's recordings — most were made with uncleared samples and beats, and many are owned by artists and labels. The Archive preserves and lends them as a library; this site links to that library rather than hosting or selling anything. If you are an artist or rights holder and want a link changed or removed, see the <a href="#contact" data-view-link="contact">Contact page</a> — requests are taken seriously and handled promptly. Our <a href="#privacy" data-view-link="privacy">Privacy Policy</a> explains what this site does and doesn't collect.</p>
       </section>
@@ -1885,59 +1895,86 @@
         <h3>If your tape was removed by mistake</h3>
         <p>If you believe your tape was taken down in error — because you are the rights holder, or you had permission to share it — email <a href="mailto:mixtapemessiahofficial@gmail.com">mixtapemessiahofficial@gmail.com</a> with the tape title and the details, and the listing will be reviewed and restored if the removal was a mistake.</p>
         <h3>Everything else</h3>
-        <p>Corrections to a listing — a wrong year, a mislabeled shelf, a broken link — don't need the takedown process; the <a href="#contact" data-view-link="contact">Contact page</a> covers those, and the same email address reaches both.</p>
+        <p>Corrections to a listing — a wrong year, a mislabeled crate, a broken link — don't need the takedown process; the <a href="#contact" data-view-link="contact">Contact page</a> covers those, and the same email address reaches both.</p>
       </section>
 
-      <section class="page-view" id="view-journal" hidden aria-label="Messiah Journal">
-        <h2 class="graffiti-title">Messiah Journal</h2>
-        <p>Notes from the shelves — short write-ups on the tapes, series and artists in this library, written for the Journal. New entries land here as the catalog grows.</p>
+      <section class="page-view" id="view-journal" hidden aria-label="The Messiah Speaks">
+        <div class="journal-head">
+          <h2 class="graffiti-title">The Messiah Speaks</h2>
+          <button type="button" class="journal-close" id="journalCloseBtn" aria-label="Close The Messiah Speaks and return to the catalog">✕</button>
+        </div>
+        <p class="journal-tagline">Latest hip-hop news and blog</p>
+        <div class="search-chips journal-filters" id="journalFilters" role="group" aria-label="Filter The Messiah Speaks posts">
+          <button type="button" class="chip" data-jfilter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-jfilter="beefs" aria-pressed="false">Beefs</button>
+          <button type="button" class="chip" data-jfilter="newdrops" aria-pressed="false">New Drops</button>
+          <button type="button" class="chip" data-jfilter="headlines" aria-pressed="false">Headlines</button>
+        </div>
+        <div id="journalPosts">
 
-        <article class="journal-post">
-          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-title">The Dedication Series: When the Mixtape Became the Main Event</span><span class="post-date">December 4, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+        <article class="journal-post" data-kind="news" data-cat="headlines newdrops">
+          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-news">News</span><span class="post-title">Weekend Recap: Don Toliver's SNL Debut Caps a Stacked New Music Friday</span><span class="post-date">December 7, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+          <div class="post-body" hidden>
+          <p><strong>Lead —</strong> Don Toliver owned the weekend. His sixth album, NITROUS, dropped Friday, December 4 — 16 tracks he recorded, produced and engineered himself, with SZA, Ye, Usher, Justin Timberlake, YoungBoy Never Broke Again, FKA twigs and Tame Impala among the guests. It is his second full-length of 2026, following January's OCTANE, his first album to debut at No. 1 on the Billboard 200. Then on Saturday, December 5, he made his Saturday Night Live debut as musical guest on the episode hosted by Amanda Seyfried, performing "VOGUE" with FKA twigs and Tame Impala, then "E85" from OCTANE. He is up for five awards at the 2027 Grammys, including Best New Artist.</p>
+          <p><strong>Friday's other big drop —</strong> 2 Chainz released his tenth studio album, Playaz Only Live Once, on December 4 through Million Dollar Habits and EMPIRE: 18 tracks, every one produced by Statik Selektah. Mary J. Blige joins him on “Special,” which the pair performed on The Tonight Show Starring Jimmy Fallon ahead of release; T.I. is on “Walk,” and Big Sean and Erykah Badu team up on “Situation.” Cash Cobain, Young Nudy, Leon Thomas, and Ronald Isley with The-Dream round out a guest list that leans soulful, matching Statik's sample-driven production.</p>
+          <p><strong>In court —</strong> on Friday, December 4, a three-judge panel of the U.S. Court of Appeals for the Second Circuit (Judges Joseph F. Bianco, Michael H. Park and Myrna Pérez) heard oral argument in Drake's appeal of his defamation suit against Universal Music Group over Kendrick Lamar's “Not Like Us.” Drake, whose legal name is Aubrey Drake Graham, sued UMG — not Kendrick Lamar — in January 2025 in the Southern District of New York, alleging the label defamed him by releasing and promoting a song that calls him a “certified pedophile.” Both artists are signed to UMG. U.S. District Judge Jeannette A. Vargas dismissed the whole case on October 9, 2025, ruling the lyrics were non-actionable opinion in the context of a rap battle. At Friday's hearing Judge Bianco pressed Drake's attorney on whether the song could be judged apart from the full rap battle around it, while Drake's side argued UMG's heavy promotion carried the accusation to millions who knew nothing about the feud, pointing to the cover art and polling about Drake's reputation. The panel reserved its decision; no ruling has been issued and one is expected sometime in 2027. No court has found that Drake is a pedophile.</p>
+          <p><strong>The Tupac Tapes —</strong> on Thursday, December 3, Netflix added a surprise fifth episode to The Tupac Tapes with Angie Martinez, titled “The Tapes”: about 2 hours and 8 minutes of Angie Martinez's May 1996 interview with Tupac, recorded at his Los Angeles home about three months before he died, played straight through with no panel cutting in. Martinez owns the tapes and aired only about 12 minutes of the conversation on Hot 97 back in 1996, fearing the Bad Boy, Biggie and Diddy material could get someone killed. The four-part series premiered November 27. The new episode carries a disclaimer that some contact and personal identifying information was anonymized for legal reasons, and reports still differ on the original recording's total length — some put it just over two hours — so the episode is best described as the full interview with legal edits, not as proven completely uncut. The criticism from Outlawz member E.D.I. Mean that the series used only about 45 to 60 minutes of the interview was aimed at the four-part series before this episode landed.</p>
+          <p><strong>Also out this weekend —</strong> Roc Marciano's Mount Marci II arrived December 5 on Pimpire Records and Marci Enterprises: 12 songs in about 35 minutes, with only three guests — Q-Tip on “Taxidermy,” Action Bronson on “Frank Ward” and Errol Holden on “MR. Coffee.” And the Mac Miller Estate released The Divine Feminine Live on December 4 via Warner Records, a 10-track album built from Mac's 2016 long-form performance of The Divine Feminine.</p>
+          <p><strong>Quick hits to close —</strong> Monaleo dropped the single “Parking Lot Pimpin” on December 4, with Love Island USA standout Olandria Carthen appearing in the video. And in label news, Warner Records named former Def Jam chairman and CEO Tunji Balogun its President, Urban Music on December 3.</p>
+          </div>
+        </article>
+
+        <article class="journal-post" data-kind="feature" data-cat="">
+          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="post-title">The Dedication Series: When the Mixtape Became the Main Event</span><span class="post-date">December 4, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="post-body" hidden>
           <p>There was a stretch in the mid-2000s when the most important rapper alive wasn't proving it on his albums — he was proving it on other people's beats, for free, one mixtape at a time. Lil Wayne's run with DJ Drama's Gangsta Grillz banner, the Dedication series, is the clearest example of that era ever produced. The first Dedication arrived in 2005, in the space between Tha Carter and Tha Carter II, and it already had the shape of the whole series: Drama's drops and sequencing wrapped around Wayne treating every borrowed beat like it had personally disrespected him.</p>
           <p>Dedication 2, in 2006, is the one people still argue about with real feeling. Wayne spent that tape rapping over the biggest instrumentals of the moment and, more often than not, leaving with the beat's dignity in his pocket. It was also a smarter tape than it gets credit for — funny, furious and political in turns, with "Georgia... Bush" closing the door on any idea that this was just punchline sport. By the time Dedication 3 landed in 2008, Wayne was the biggest star in rap and the series had become an institution: part victory lap, part proving ground for the Young Money roster waiting in the wings.</p>
-          <p>What makes the series worth shelving together — all the way through Dedication 4, 5, 6 and 6: Reloaded — is that it documents something the album catalog can't: a great rapper's appetite, in real time, across more than a decade. The albums show you the destinations. The Dedications show you the hunger that got him there. Find the full run on the Dirty South shelf.</p>
+          <p>What makes the series worth stacking together — all the way through Dedication 4, 5, 6 and 6: Reloaded — is that it documents something the album catalog can't: a great rapper's appetite, in real time, across more than a decade. The albums show you the destinations. The Dedications show you the hunger that got him there. Find the full run on the Dirty South crate.</p>
           </div>
         </article>
 
-        <article class="journal-post">
-          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-title">East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</span><span class="post-date">December 3, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+        <article class="journal-post" data-kind="feature" data-cat="">
+          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="post-title">East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</span><span class="post-date">December 3, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="post-body" hidden>
           <p>Most rappers take December off. Gucci Mane made it a franchise. East Atlanta Santa, released on Christmas Day 2014, took the most predictable gimmick on the calendar — the holiday tape — and played it completely straight-faced: Gucci in the Santa suit, Zone 6 standing in for the North Pole, and a full-length project where the joke ends about thirty seconds in and the rapping takes over. It worked because Gucci never winked. The trap didn't pause for the season; the season got folded into the trap.</p>
           <p>He came back the next Christmas with East Atlanta Santa 2: The Night GuWop Stole Xmas, and by then the pattern was set — the holidays were simply another slot in the most relentless release schedule in rap. This is a man who recorded entire projects in single sittings and treated the mixtape not as a warm-up but as the main body of work, with the albums as occasional summaries. East Atlanta Santa 3 arrived in December 2019, after his release and comeback, and it carries a different weight: the same character, the same date on the calendar, but now it's a tradition being kept by somebody who had every reason not to be here to keep it.</p>
-          <p>Line the three up together and you get a small, strange time capsule — five years of Gucci Mane measured out in Christmases. That's the thing about a deep catalog: the themed tapes, the ones that look like throwaways, end up telling the story just as well as the classics. All three are on the Dirty South shelf, ready for December — or whenever.</p>
+          <p>Line the three up together and you get a small, strange time capsule — five years of Gucci Mane measured out in Christmases. That's the thing about a deep catalog: the themed tapes, the ones that look like throwaways, end up telling the story just as well as the classics. All three are in the Dirty South crate, ready for December — or whenever.</p>
           </div>
         </article>
 
-        <article class="journal-post">
-          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-title">Next Up from the South: The New Wave Already on These Shelves</span><span class="post-date">December 1, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
+        <article class="journal-post" data-kind="feature" data-cat="">
+          <button type="button" class="post-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="post-title">Next Up from the South: The New Wave Already in These Crates</span><span class="post-date">December 1, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button>
           <div class="post-body" hidden>
-          <p>The Dirty South shelf is the biggest one in this library by a wide margin, and it isn't just the legends holding it up. Underneath the Waynes and Guccis there's a working layer of new and upcoming Southern artists — Memphis and Atlanta, Florida and Alabama, and a Carolinas scene that keeps producing names worth knowing. This library was built to shelve the next wave right next to the veterans, so here are three to start with.</p>
+          <p>The Dirty South crate is the biggest one in this library by a wide margin, and it isn't just the legends holding it up. Underneath the Waynes and Guccis there's a working layer of new and upcoming Southern artists — Memphis and Atlanta, Florida and Alabama, and a Carolinas scene that keeps producing names worth knowing. This library was built to stack the next wave right next to the veterans, so here are three to start with.</p>
           <p>Trap Dickey carries South Carolina in his name and his subject matter — small-town Carolina life rapped with the confidence of somebody who expects the whole country to know his town before he's done. From Raleigh, North Carolina, Slime Fool brings the kind of hungry, close-to-the-ground street rap that the state's bigger cities have been quietly feeding for years. And Jass Clutch, out of Henderson, North Carolina, represents the side of the new South that doesn't fit the trap template at all — proof that the region's next chapter won't sound like just one thing.</p>
-          <p>That's the point of the Vet / New &amp; Upcoming filter in this catalog: the canon is settled, but the shelves aren't. Every era of Southern rap started as somebody's local tape that the rest of the world hadn't caught up to yet. Dig the Dirty South shelf with the New &amp; Upcoming chip on, and you'll hear the next few years arriving early.</p>
+          <p>That's the point of the Vet / New &amp; Upcoming filter in this catalog: the canon is settled, but the crates aren't. Every era of Southern rap started as somebody's local tape that the rest of the world hadn't caught up to yet. Dig the Dirty South crate with the New &amp; Upcoming chip on, and you'll hear the next few years arriving early.</p>
           </div>
         </article>
+        </div>
+        <nav class="pager" id="journalPager" aria-label="The Messiah Speaks page numbers">
+          <p class="pager-info" id="journalPagerInfo" aria-live="polite"></p>
+          <div class="pager-nums" id="journalPagerNums"></div>
+        </nav>
       </section>
 
       <section class="page-view" id="view-contact" hidden aria-label="Contact Mixtape Messiah">
         <h2 class="graffiti-title">Contact Mixtape Messiah</h2>
         <p>Mixtape Messiah is run by one person, and messages are read by that same person. Email <a href="mailto:mixtapemessiahofficial@gmail.com">mixtapemessiahofficial@gmail.com</a> about:</p>
         <ul>
-          <li><strong>Tape requests</strong> — a mixtape, DJ, artist run or regional scene you can't find on the shelves. Requests drive the next sweeps.</li>
-          <li><strong>Corrections to a tape or artist</strong> — a wrong year, a mislabeled shelf, a broken link, or a tape credited to the wrong artist.</li>
+          <li><strong>Tape requests</strong> — a mixtape, DJ, artist run or regional scene you can't find in the crates. Requests drive the next sweeps.</li>
+          <li><strong>Corrections to a tape or artist</strong> — a wrong year, a mislabeled crate, a broken link, or a tape credited to the wrong artist.</li>
           <li><strong>Rights-holder requests</strong> — if you are an artist or rights holder and your music is linked here and you want a link updated or removed, say so and it will be handled promptly.</li>
           <li><strong>Featured Artist spot</strong> — indie artists asking about the sponsored spotlight on the catalog page.</li>
           <li><strong>Submit your own tape</strong> — artists: use the <a href="#submit" data-view-link="submit">Submit Your Tape form</a> — it asks for exactly what's needed and sends it here as one clean email.</li>
         </ul>
         <h3>How to reach the site</h3>
-        <p>Use the contact button below. To get a faster answer, include the tape title, the shelf it's on, and its Archive.org link if you have it — that makes any request or fix easy to find and verify.</p>
+        <p>Use the contact button below. To get a faster answer, include the tape title, the crate it's in, and its Archive.org link if you have it — that makes any request or fix easy to find and verify.</p>
         <div class="actions" style="margin:6px 0 10px;">
           <a class="btn btn-feature" href="mailto:mixtapemessiahofficial@gmail.com" aria-label="Email Mixtape Messiah at mixtapemessiahofficial@gmail.com">Email Mixtape Messiah</a>
         </div>
         <p class="updated">Email: <a href="mailto:mixtapemessiahofficial@gmail.com">mixtapemessiahofficial@gmail.com</a> — tapping the button above opens your mail app with that address filled in.</p>
         <h3>Artists — submit your tape</h3>
-        <p>Got a tape you want on these shelves? The <a href="#submit" data-view-link="submit">Submit Your Tape form</a> is the fastest way in: artist name, tape title, year, where you're from, and a link to the music. Every submission is reviewed by hand before anything goes up.</p>
+        <p>Got a tape you want in these crates? The <a href="#submit" data-view-link="submit">Submit Your Tape form</a> is the fastest way in: artist name, tape title, year, where you're from, and a link to the music. Every submission is reviewed by hand before anything goes up.</p>
         <div class="actions" style="margin:6px 0 10px;">
           <a class="btn btn-feature" href="#submit" data-view-link="submit" aria-label="Open the Submit Your Tape form">Submit Your Tape</a>
         </div>
@@ -1948,10 +1985,10 @@
 
       <section class="page-view" id="view-submit" hidden aria-label="Submit Your Tape">
         <h2 class="graffiti-title">Submit Your Tape</h2>
-        <p>You're an artist with a tape that belongs on these shelves — this is how you send it in. Fill out the form and hit the button: it opens your own email app with everything filled in, addressed to <a href="mailto:mixtapemessiahofficial@gmail.com">mixtapemessiahofficial@gmail.com</a>, so your submission lands straight in the Mixtape Messiah inbox. Nothing is uploaded to this site — Mixtape Messiah hosts no files, and your music stays wherever you've already put it.</p>
+        <p>You're an artist with a tape that belongs in these crates — this is how you send it in. Fill out the form and hit the button: it opens your own email app with everything filled in, addressed to <a href="mailto:mixtapemessiahofficial@gmail.com">mixtapemessiahofficial@gmail.com</a>, so your submission lands straight in the Mixtape Messiah inbox. Nothing is uploaded to this site — Mixtape Messiah hosts no files, and your music stays wherever you've already put it.</p>
         <div class="submit-note">
-          <p><strong>Every submission is reviewed by See personally</strong>, and he decides what goes on the site — sending a tape in doesn't guarantee a spot on the shelves.</p>
-          <p><strong>One thing to know:</strong> tapes stream and download here through the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>. If your tape has a real file on the Archive, it can go up as a full streaming / download tape. If it doesn't, it will be listed as a <strong>search-only</strong> card — your name and tape on the shelf, with links out so people can still find and hear it — until an Archive copy turns up. An Archive link in the form below is the fastest way to a full listing.</p>
+          <p><strong>Every submission is reviewed by See personally</strong>, and he decides what goes on the site — sending a tape in doesn't guarantee a spot in the crates.</p>
+          <p><strong>One thing to know:</strong> tapes stream and download here through the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>. If your tape has a real file on the Archive, it can go up as a full streaming / download tape. If it doesn't, it will be listed as a <strong>search-only</strong> card — your name and tape in the crate, with links out so people can still find and hear it — until an Archive copy turns up. An Archive link in the form below is the fastest way to a full listing.</p>
         </div>
         <form class="submit-form" id="submitTapeForm">
           <div class="field">
@@ -1969,7 +2006,7 @@
           <div class="field">
             <label for="subRegion">Region / state</label>
             <input type="text" id="subRegion" name="region" autocomplete="off" placeholder="City, state — or the region you rep" />
-            <p class="hint">This decides the shelf: East Coast, Dirty South, Midwest, West Coast, R&amp;B, Party / Dance, Reggae / Dancehall, or Freestyles &amp; DJ Sets.</p>
+            <p class="hint">This decides the crate: East Coast, Dirty South, Midwest, West Coast, R&amp;B, Party / Dance, Reggae / Dancehall, Live, or Soulful Country.</p>
           </div>
           <div class="field">
             <label for="subLink">Link to the music *</label>
@@ -1991,8 +2028,8 @@
       </section>
 
       <footer>
-        <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">Messiah Journal</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 149 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 155 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2056,7 +2093,7 @@
          arrays, the totals/shelf counts, and the window.MM shim the
          main script already uses — nothing is fetched at runtime. */
       window.MM_TOTALS = {"tapes":9500,"tracks":179081,"searchOnly":778};
-      window.MM_SHELF_COUNTS = {"East Coast":{"n":1398,"so":340},"Dirty South":{"n":6769,"so":248},"Midwest":{"n":317,"so":109},"West Coast":{"n":271,"so":47},"R&B":{"n":299,"so":19},"Reggae / Dancehall":{"n":216,"so":0},"Party / Dance":{"n":85,"so":15},"Freestyles & DJ Sets":{"n":111,"so":0},"Live":{"n":34,"so":0}};
+      window.MM_SHELF_COUNTS = {"East Coast":{"n":1453,"so":340},"Dirty South":{"n":6785,"so":248},"Midwest":{"n":321,"so":109},"West Coast":{"n":307,"so":47},"R&B":{"n":299,"so":19},"Reggae / Dancehall":{"n":216,"so":0},"Party / Dance":{"n":85,"so":15},"Soulful Country":{"n":0,"so":0},"Live":{"n":34,"so":0}};
       window.MM_TAPES = [];
       window.MM_TRACKLISTS = {};
       window.MM = {
@@ -2208,7 +2245,7 @@
       }
       updateShelfCounts();
 
-      var shelves = ['All', 'East Coast', 'Dirty South', 'Midwest', 'West Coast', 'R&B', 'Party / Dance', 'Reggae / Dancehall', 'Freestyles & DJ Sets', 'Live'];
+      var shelves = ['All', 'East Coast', 'Dirty South', 'Midwest', 'West Coast', 'R&B', 'Party / Dance', 'Reggae / Dancehall', 'Soulful Country', 'Live'];
       // Build 120: the "Artists" group in the hamburger menu has
       // exactly two chips — "Vets" and "New & Upcoming". The
       // "All Artists" chip from Build 119 is removed. The filters
@@ -2221,7 +2258,7 @@
         box.innerHTML = '';
         values.forEach(function(v){
           var val = Array.isArray(v) ? v[0] : v;
-          var label = Array.isArray(v) ? v[1] : (val === 'All' && box === regionChipsBox ? 'All Shelves' : val);
+          var label = Array.isArray(v) ? v[1] : (val === 'All' && box === regionChipsBox ? 'All Crates' : val);
           if (box === eraChipsBox && !Array.isArray(v)) {
             if (val === 'All') label = 'All Artists';
             if (val === 'new') label = 'New & Upcoming';
@@ -2629,7 +2666,7 @@
           case 'West Coast': return 'fb-west';
           case 'R&B': return 'fb-rnb';
           case 'Party / Dance': return 'fb-party';
-          case 'Freestyles & DJ Sets': return 'fb-dj';
+          case 'Soulful Country': return 'fb-country';
           case 'Live': return 'fb-live';
           case 'Reggae / Dancehall': return 'fb-reggae';
           default: return 'fb-south';
@@ -2761,11 +2798,13 @@
         var modalPlayerHTML = '';
         if (kind === 'details'){
           playBtn = '<button type="button" class="btn btn-play" data-play-idx="' + idx + '">▶ Play</button>';
-          streamStatus = '<div class="stream-status ss-here" role="status"><span class="ss-ico" aria-hidden="true">▶</span><span><strong>Streams here.</strong> Hit Play and this tape plays right on this page — the player is built into this pop-up below (the same player as the bar at the bottom of the page), streaming from the Internet Archive. Close the pop-up with the ✕ up top and it keeps playing down there — or hit <strong>Close — stop music</strong> in the player below to stop it. Lock your screen and it keeps playing there too: pause, skip and seek from your lock screen controls.</span></div>';
+          streamStatus = '<div class="stream-status ss-here" role="status"><span class="ss-ico" aria-hidden="true">▶</span><span><strong>Streams here.</strong> Hit Play and this tape plays right on this page — the player is built into this pop-up below (the same player as the bar at the bottom of the page), streaming from the Internet Archive. Close the pop-up with the ✕ up top and it keeps playing down there — or hit <strong>Close</strong> in the player below to stop it. Lock your screen and it keeps playing there too: pause, skip and seek from your lock screen controls.</span></div>';
           modalPlayerHTML = '<div class="modal-player" id="modalPlayer">' +
-            '<div class="mp-meta"><strong id="mpTitle">' + esc(t.title) + '</strong><span id="mpArtist">' + esc(t.artist) + '</span><span class="mp-status" id="mpStatus" aria-live="polite">Hit Play — this tape streams right here, from the Internet Archive.</span></div>' +
-            '<div class="mp-controls"><button type="button" class="mp-play" id="mpPlayBtn" aria-label="Play or pause this tape">▶</button><input type="range" class="mp-seek" id="mpSeek" min="0" max="0" step="0.1" value="0" aria-label="Seek through the current track" /><span class="mp-time"><span id="mpCur">0:00</span> / <span id="mpDur">0:00</span></span></div>' +
-            '<div class="mp-actions"><button type="button" class="p-btn" id="mpPrev">Prev</button><button type="button" class="p-btn" id="mpNext">Next</button><button type="button" class="p-btn p-radio-btn" id="mpTracksBtn" aria-expanded="false">Tracks 🎵</button><a class="p-btn mp-archive" id="mpArchiveLink" href="' + esc(t.url) + '" target="_blank" rel="noopener">On Archive ↗</a><button type="button" class="p-btn p-radio-btn" id="mpClose">Close — stop music</button></div>' +
+            '<div class="player-inner">' +
+              '<div class="player-meta"><strong id="mpTitle">' + esc(t.title) + '</strong><span id="mpArtist">' + esc(t.artist) + '</span><span class="p-status" id="mpStatus" aria-live="polite">Hit Play — this tape streams right here, from the Internet Archive.</span></div>' +
+              '<div class="player-transport"><div class="p-cluster" role="group" aria-label="Previous, play or pause, and next"><button type="button" class="p-btn p-nav-btn" id="mpPrev" aria-label="Previous track">◀</button><button type="button" class="p-btn p-nav-btn p-play-btn" id="mpPlayBtn" aria-label="Play or pause this tape">▶</button><button type="button" class="p-btn p-nav-btn" id="mpNext" aria-label="Next track">▶</button></div><input type="range" class="p-seek" id="mpSeek" min="0" max="0" step="0.1" value="0" aria-label="Seek through the current track" /><span class="p-time"><span id="mpCur">0:00</span> / <span id="mpDur">0:00</span></span></div>' +
+              '<div class="player-actions"><button type="button" class="p-btn p-radio-btn" id="mpTracksBtn" aria-expanded="false" aria-controls="mpTracksWrap">Tracks 🎵</button><a class="p-btn p-radio-btn mp-archive" id="mpArchiveLink" href="' + esc(t.url) + '" target="_blank" rel="noopener">On Archive ↗</a><button type="button" class="p-btn p-radio-btn" id="mpClose">Close</button></div>' +
+            '</div>' +
             '<div class="player-tracks" id="mpTracksWrap"><ol id="mpTracks"></ol></div>' +
             '<div class="mp-embed" id="mpEmbedWrap" hidden></div>' +
           '</div>';
@@ -3613,10 +3652,10 @@
         setRadio(true);
         showPlayer();
         playerTitle.textContent = '📻 Messiah Music Radio';
-        playerArtist.textContent = radioShelfFilter ? (radioShelfFilter + ' playlist') : 'Every shelf playlist';
+        playerArtist.textContent = radioShelfFilter ? (radioShelfFilter + ' playlist') : 'Every crate playlist';
         playerStatus.textContent = radioShelfFilter
           ? 'Messiah Music Radio is playing the ' + radioShelfFilter + ' playlist — random songs from ' + radioShelfFilter + ' tapes.'
-          : 'Messiah Music Radio is playing every shelf — random songs from random tapes.';
+          : 'Messiah Music Radio is playing every crate — random songs from random tapes.';
         radioPlayCurrent();
       }
       function stopRadio(){
@@ -4650,9 +4689,11 @@
         start();
       })();
 
-      // ——— Build 148 homepage sections: Newest / Popular / Featured
-      // mini-grids, Top Tracks, Top Artists, Top Searches and the
-      // radio playlist cards, all built from the live catalog. Card
+      // ——— Build 148 homepage sections: the Newest mini-grid, Top
+      // Searches and the radio playlists, all built from the live
+      // catalog. (Build 155: Popular, the duplicate Featured grid,
+      // Top Tracks and Top Artists are gone — Hot Right Now sits in
+      // Popular's old spot, and the radio playlists are chips.) Card
       // clicks open the tape pop-up through the same delegated
       // [data-tape-idx] handler as the main grid; song / artist /
       // search rows run a real search through render(). ———
@@ -4663,125 +4704,6 @@
         var newestEl = document.getElementById('secNewestGrid');
         if (newestEl){
           newestEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); }).slice(0, 6));
-        }
-        var popEl = document.getElementById('secPopularGrid');
-        if (popEl){
-          popEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.tracks || 0) - (a.tracks || 0) || (b.year || 0) - (a.year || 0); }).slice(0, 6));
-        }
-        var featEl = document.getElementById('secFeaturedGrid');
-        if (featEl){
-          var order = [
-            { artist: 'Quavo', title: 'QRÖMELIFE' },
-            { artist: 'Lil Durk', title: 'Deep Thoughts' },
-            { artist: 'Wiz Khalifa', title: 'Kush & Orange Juice (15th Anniversary Edition)' },
-            { artist: 'The Game', title: 'Every Movie Needs A Trailer' },
-            { artist: 'Trap Dickey', title: 'The Ville' },
-            { artist: 'T.I.', title: 'Kill the King' }
-          ];
-          var picks = [];
-          order.forEach(function(want){
-            for (var i = 0; i < TAPES.length; i++){
-              var t = TAPES[i];
-              if (/big freedia/i.test(String(t.artist || ''))) continue;
-              if (String(t.artist || '').indexOf(want.artist) !== -1 && String(t.title || '') === want.title){ picks.push(t); break; }
-            }
-          });
-          featEl.innerHTML = cards(picks);
-        }
-        var ttEl = document.getElementById('secTopTracks');
-        if (ttEl && typeof TRACKLISTS !== 'undefined' && TRACKLISTS){
-          // Build 149: real song titles only — no tape counts
-          // shown. Generic slot labels (Freestyle, Intro, Outro,
-          // Skit, Instrumental, shout-outs…) and the lowercase
-          // fragments continuous mixes leave in the track lists
-          // are filtered out, and a title only charts when it
-          // turns up under at least three different tape
-          // headliners, so the list is songs, not keywords.
-          var GENERIC = { 'intro': 1, 'outro': 1, 'interlude': 1, 'skit': 1, 'untitled': 1, 'bonus track': 1, 'hidden track': 1, 'snippet': 1, 'preview': 1, 'side a': 1, 'side b': 1, 'freestyle': 1, 'instrumental': 1, 'shoutouts': 1, 'shoutout': 1, 'shout outs': 1, 'speaks': 1, 'drop': 1, 'drops': 1, 'psa': 1, 'intermission': 1, 'commercial': 1, 'promo': 1 };
-          var BADTOKEN = { 'freestyle': 1, 'intro': 1, 'outro': 1, 'skit': 1, 'interlude': 1, 'instrumental': 1, 'intermission': 1, 'snippet': 1 };
-          var counts = {}, display = {}, spread = {}, avotes = {}, adisp = {};
-          Object.keys(TRACKLISTS).forEach(function(k){
-            var ti = parseInt(k, 10);
-            var head = (TAPES[ti] ? String(TAPES[ti].artist || '').split('·')[0].trim().toLowerCase() : '');
-            var headDisp = (TAPES[ti] ? String(TAPES[ti].artist || '').split('·')[0].trim() : '');
-            if (head && headDisp && !adisp[head]) adisp[head] = headDisp;
-            var seen = {};
-            (TRACKLISTS[k] || []).forEach(function(raw){
-              var name = stripTrackNumber(String(raw || '')).trim().replace(/^\d{1,3}\s+(?=[A-Za-z])/, '');
-              var key = name.toLowerCase();
-              if (!name || key.length < 3 || GENERIC[key] || seen[key]) return;
-              if (/^\d+$/.test(key) || /^track\s*\d+$/.test(key)) return;
-              if (!/^[A-Z0-9"“'(]/.test(name)) return;
-              var toks = key.split(/[^a-z0-9]+/), bad = false;
-              for (var w = 0; w < toks.length; w++){ if (BADTOKEN[toks[w]]){ bad = true; break; } }
-              if (bad) return;
-              seen[key] = 1;
-              counts[key] = (counts[key] || 0) + 1;
-              if (!display[key]) display[key] = name.replace(/\s*\[(?:prod\.?\s*by|produced\s*by)[^\]]*\]\s*$/i, '');
-              if (head){ (spread[key] = spread[key] || {})[head] = 1; }
-              if (head){ var av = (avotes[key] = avotes[key] || {}); av[head] = (av[head] || 0) + 1; }
-            });
-          });
-          var rows = Object.keys(counts).map(function(k){
-              return { name: display[k], n: counts[k], s: spread[k] ? Object.keys(spread[k]).length : 0, artist: (function(){ var v = avotes[k] || {}, best = '', bn = -1; Object.keys(v).forEach(function(h){ if (v[h] > bn){ bn = v[h]; best = h; } }); return best ? (adisp[best] || best) : ''; })() };
-            })
-            .filter(function(r){ return r.s >= 3; })
-            .sort(function(a, b){ return b.n - a.n || b.s - a.s || a.name.localeCompare(b.name); }).slice(0, 5);
-          ttEl.innerHTML = rows.map(function(r, i){
-            return '<button type="button" class="rank-row" data-song="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-main"><span class="rank-name">' + esc(r.name) + '</span><span class="rank-artist">' + esc(r.artist || 'Various Artists') + '</span></span></button>';
-          }).join('');
-        }
-        var taEl = document.getElementById('secTopArtists');
-        if (taEl){
-          // Build 149: the performers actually on the tapes, not
-          // the DJ hosts. A name scores a tape when it headlines
-          // the tape — unless it is a DJ, a host or a series
-          // brand — or when the tape's track list credits it
-          // with a feature. Ranked by tapes appeared on; the
-          // top five are shown.
-          var isHostName = function(n){
-            return !n || /^dj\b/i.test(n) || /\bdj\b/i.test(n) || /^various\b/i.test(n) ||
-              /mixtapes?$/i.test(n) || /trap-a-holics/i.test(n) || /traps n trunks/i.test(n);
-          };
-          var headDisplay = {};
-          TAPES.forEach(function(t){
-            var h = String(t.artist || '').split('·')[0].trim();
-            if (h) headDisplay[h.toLowerCase()] = h;
-          });
-          var featNames = function(raw){
-            var m = String(raw || '').match(/[\(\[]?\s*(?:feat\.?|ft\.?|featuring)\s+([^\)\]]+)/i);
-            if (!m) return [];
-            return m[1].split(/\s*(?:,|&|\band\b|\bx\b|\bwith\b)\s*/i).map(function(p){
-              return p.replace(/\(.*$/, '').trim();
-            }).filter(function(p){ return p.length > 1 && p.length < 40; });
-          };
-          var acounts = {}, adisplay = {};
-          TAPES.forEach(function(t, ti){
-            var per = {};
-            var head = String(t.artist || '').split('·')[0].trim();
-            if (head && !isHostName(head)) per[head.toLowerCase()] = head;
-            var list = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[String(ti)] : null;
-            if (list){
-              for (var li = 0; li < list.length; li++){
-                var fs = featNames(list[li]);
-                for (var fi = 0; fi < fs.length; fi++){
-                  if (!isHostName(fs[fi])){
-                    var fk = fs[fi].toLowerCase();
-                    if (!per[fk]) per[fk] = headDisplay[fk] || fs[fi];
-                  }
-                }
-              }
-            }
-            Object.keys(per).forEach(function(pk){
-              acounts[pk] = (acounts[pk] || 0) + 1;
-              if (!adisplay[pk]) adisplay[pk] = per[pk];
-            });
-          });
-          var arows = Object.keys(acounts).map(function(k){ return { name: adisplay[k], n: acounts[k] }; })
-            .sort(function(a, b){ return b.n - a.n || a.name.localeCompare(b.name); }).slice(0, 5);
-          taEl.innerHTML = arows.map(function(r, i){
-            return '<button type="button" class="rank-row" data-artist="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(r.name) + '</span></button>';
-          }).join('');
         }
         var tsEl = document.getElementById('secTopSearches');
         if (tsEl){
@@ -5049,19 +4971,19 @@
           if (searching){
             listTitle.textContent = 'Results for \u201c' + q.value.trim() + '\u201d \u2014 ' + list.length + (list.length === 1 ? ' tape' : ' tapes');
             listSub.textContent = (shelfSpecific
-              ? 'On the ' + activeShelf + ' shelf. Clear the search to go back to browsing.'
-              : 'Searched across all ' + fmtNum(visibleTotal()) + ' tapes \u2014 every shelf, tape titles, artists and song titles.')
+              ? 'In the ' + activeShelf + ' crate. Clear the search to go back to browsing.'
+              : 'Searched across all ' + fmtNum(visibleTotal()) + ' tapes \u2014 every crate, tape titles, artists and song titles.')
               + (songHitCount ? ' ' + songHitCount + (songHitCount === 1 ? ' tape was' : ' tapes were') + ' found by song title \u2014 the \u266a line on the card names the song, and the card names the tape and artist it is on.' : '');
             if (backAllBtn) backAllBtn.textContent = '\u2715 Clear search';
           } else if (shelfSpecific){
             var displayNames = { 'R&B': 'R&B Mixtapes' };
             var displayName = displayNames[activeShelf] || activeShelf;
             listTitle.textContent = displayName + ' \u2014 ' + list.length + (list.length === 1 ? ' tape' : ' tapes');
-            listSub.textContent = 'The ' + displayName + ' shelf, on its own page — 20 tapes a page, page numbers at the bottom. Search, sort, and the Vet / New filters still apply.';
-            if (backAllBtn) backAllBtn.textContent = '\u2190 Back to all shelves';
+            listSub.textContent = 'The ' + displayName + ' crate, all on its own page. Search, sort, and the Vet / New filters still apply.';
+            if (backAllBtn) backAllBtn.textContent = '\u2190 Back to all crates';
           } else if (wholeLibrary){
             listTitle.textContent = 'The Whole Library \u2014 ' + fmtNum(list.length) + (list.length === 1 ? ' tape' : ' tapes');
-            listSub.textContent = 'Every tape on the site in shelf order \u2014 20 tapes a page, page numbers at the bottom \u2014 or open one shelf\u2019s own page from the menu.';
+            listSub.textContent = 'Every tape on the site in crate order \u2014 or open one crate\u2019s own page from the menu.';
             if (backAllBtn) backAllBtn.textContent = '\u2190 Back to home';
           }
         }
@@ -5077,7 +4999,7 @@
         } else if (list.length > MM_PAGE_SIZE){
           countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label + ' \u2014 page numbers are at the bottom';
         } else if (list.length === total && !label){
-          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Freestyles & DJ Sets';
+          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Soulful Country';
         } else if (hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' streamable / downloadable tapes \u2014 ' + searchOnlyTotal + ' search-only hidden';
         } else {
@@ -5207,7 +5129,7 @@
       var pageTitles = {
         home: 'Mixtape Messiah',
         about: 'About — Mixtape Messiah',
-        journal: 'Messiah Journal — Mixtape Messiah',
+        journal: 'The Messiah Speaks — Mixtape Messiah',
         privacy: 'Privacy Policy — Mixtape Messiah',
         dmca: 'Copyright & Takedown — Mixtape Messiah',
         contact: 'Contact — Mixtape Messiah',
@@ -5479,7 +5401,7 @@
           listHead.setAttribute('data-shelf', '');
           if (listTitle) listTitle.textContent = title;
           if (listSub) listSub.textContent = sub;
-          if (backAllBtn) backAllBtn.textContent = '← Back to all shelves';
+          if (backAllBtn) backAllBtn.textContent = '← Back to all crates';
         }
         function paintGrid(indices){
           var list = indices.map(function(i){ return TAPES[i]; });
@@ -5499,23 +5421,67 @@
           if (typeof updatePager === 'function') updatePager();
           return list.length;
         }
-        function showGridView(indices, title, sub, countLabel){
-          browsePanel.hidden = true;
-          hideHomeSections(true);
-          var n = paintGrid(indices);
-          setListHead(title, sub);
-          countline.textContent = countLabel || ('Showing ' + fmtNum(n) + ' of ' + fmtNum(TAPES.length) + ' tapes · ' + title);
-          scrollToList();
+        // Build 155: every Browse view opens in ONE box — the panel
+        // carries the view's graffiti title, its tagline and a small
+        // round ✕; grid views move the tape grid and the pager
+        // inside the same box, and closing the box puts them back,
+        // restores the home sections and reopens the menu.
+        var pagerEl2 = document.getElementById('pager');
+        var gridHomeParent = grid ? grid.parentNode : null;
+        var gridHomeNext = grid ? grid.nextSibling : null;
+        var pagerHomeNext = pagerEl2 ? pagerEl2.nextSibling : null;
+        var browseTitleEl = document.getElementById('browsePanelTitle');
+        var browseSubEl = document.getElementById('browsePanelSub');
+        var browseSlot = document.getElementById('browseGridSlot');
+        function restoreGridHome(){
+          if (grid && gridHomeParent && grid.parentNode !== gridHomeParent){
+            gridHomeParent.insertBefore(grid, gridHomeNext);
+          }
+          if (pagerEl2 && gridHomeParent && pagerEl2.parentNode !== gridHomeParent){
+            gridHomeParent.insertBefore(pagerEl2, pagerHomeNext);
+          }
         }
-        function showPanelView(title, sub, html, countLabel){
-          grid.innerHTML = '';
-          empty.classList.remove('show');
+        function openBrowseBox(title, sub, withGrid){
           hideHomeSections(true);
-          setListHead(title, sub);
-          countline.textContent = countLabel || title;
-          browsePanelBody.innerHTML = html;
+          if (listHead) listHead.classList.remove('show');
+          if (browseTitleEl) browseTitleEl.textContent = title;
+          if (browseSubEl) browseSubEl.textContent = sub || '';
+          if (withGrid && browseSlot){
+            if (grid) browseSlot.appendChild(grid);
+            if (pagerEl2) browseSlot.appendChild(pagerEl2);
+          } else {
+            restoreGridHome();
+          }
           browsePanel.hidden = false;
           window.setTimeout(function(){ browsePanel.scrollIntoView({ behavior:'smooth', block:'start' }); }, 40);
+        }
+        function openBurgerMenu(){
+          if (burgerPanel) burgerPanel.hidden = false;
+          if (burgerBtn){ burgerBtn.setAttribute('aria-expanded', 'true'); try { burgerBtn.focus({ preventScroll:true }); } catch(e){} }
+          document.body.classList.add('menu-open');
+        }
+        function closeBrowseBox(){
+          restoreGridHome();
+          browsePanel.hidden = true;
+          browsePanelBody.innerHTML = '';
+          browseMode = null;
+          syncBrowseCurrent();
+          hideHomeSections(false);
+          try { homeSlice = true; } catch(e){}
+          render();
+          openBurgerMenu();
+        }
+        function showGridView(indices, title, sub, countLabel){
+          openBrowseBox(title, sub, true);
+          var n = paintGrid(indices);
+          countline.textContent = countLabel || ('Showing ' + fmtNum(n) + ' of ' + fmtNum(TAPES.length) + ' tapes · ' + title);
+        }
+        function showPanelView(title, sub, html, countLabel){
+          if (grid) grid.innerHTML = '';
+          empty.classList.remove('show');
+          browsePanelBody.innerHTML = html;
+          openBrowseBox(title, sub, false);
+          countline.textContent = countLabel || title;
         }
         function ensureHome(){
           var home = document.getElementById('view-home');
@@ -5561,85 +5527,22 @@
           var opts = '<option value="">All years — oldest to newest</option>' + yearList.map(function(y){
             return '<option value="' + y + '"' + (year === y ? ' selected' : '') + '>' + y + '</option>';
           }).join('');
-          browsePanelBody.innerHTML = '<h3>From the Vault</h3>' +
-            '<p class="browse-note">Dig through the years — every tape sorted oldest to newest, or pick one year and stay there.</p>' +
-            '<div class="year-picker"><label for="browseYearSel">Release year</label><select id="browseYearSel">' + opts + '</select></div>';
-          browsePanel.hidden = false;
+          openBrowseBox('From the Vault', 'The Evolution of Mixtapes', true);
+          browsePanelBody.innerHTML = '<div class="year-picker"><label for="browseYearSel">Release year</label><select id="browseYearSel">' + opts + '</select></div>';
           var sel = document.getElementById('browseYearSel');
           if (sel) sel.addEventListener('change', function(){ viewPast(sel.value ? parseInt(sel.value, 10) : null); });
-          hideHomeSections(true);
           var idxs = vaultIndices(year);
           var n = paintGrid(idxs);
-          var title = year ? ('From the Vault — ' + year) : 'From the Vault';
-          setListHead(title, year
-            ? 'Every tape on the site from ' + year + '.'
-            : 'Every tape on the site, oldest to newest — ' + (yearList.length ? yearList[yearList.length - 1] + ' to ' + yearList[0] + '.' : ''));
-          countline.textContent = 'Showing ' + fmtNum(n) + ' of ' + fmtNum(TAPES.length) + ' tapes · ' + title;
-          window.setTimeout(function(){ browsePanel.scrollIntoView({ behavior:'smooth', block:'start' }); }, 40);
-        }
-        function viewTopTracks(){
-          // The site keeps no play counts and no search counters, so
-          // Heavy Rotation ranks the real track lists: a song climbs
-          // by turning up on more of the library's tapes. Generic
-          // non-song labels (intros, skits…) are left out so the list
-          // is songs people actually look for.
-          var GENERIC = { 'intro':1, 'outro':1, 'interlude':1, 'skit':1, 'untitled':1, 'bonus track':1, 'hidden track':1, 'snippet':1, 'preview':1, 'side a':1, 'side b':1 };
-          var counts = {}, display = {}, avotes = {}, adisp = {};
-          if (typeof TRACKLISTS !== 'undefined' && TRACKLISTS){
-            Object.keys(TRACKLISTS).forEach(function(k){
-              var ti2 = parseInt(k, 10);
-              var head2 = (TAPES[ti2] ? String(TAPES[ti2].artist || '').split('·')[0].trim() : '');
-              var head2Key = head2.toLowerCase();
-              if (head2Key && !adisp[head2Key]) adisp[head2Key] = head2;
-              var songs = TRACKLISTS[k] || [];
-              var seen = {};
-              songs.forEach(function(raw){
-                var name = stripTrackNumber(String(raw || '')).trim();
-                var key = name.toLowerCase();
-                if (!name || key.length < 3 || GENERIC[key] || seen[key]) return;
-                if (/^\d+$/.test(key) || /^track\s*\d+$/.test(key)) return;
-                seen[key] = 1;
-                counts[key] = (counts[key] || 0) + 1;
-                if (head2Key){ var av2 = (avotes[key] = avotes[key] || {}); av2[head2Key] = (av2[head2Key] || 0) + 1; }
-                if (!display[key]) display[key] = name;
-              });
-            });
-          }
-          var rows = Object.keys(counts).map(function(k){ return { name: display[k], n: counts[k], artist: (function(){ var v = avotes[k] || {}, best = '', bn = -1; Object.keys(v).forEach(function(h){ if (v[h] > bn){ bn = v[h]; best = h; } }); return best ? (adisp[best] || best) : ''; })() }; })
-            .sort(function(a, b){ return b.n - a.n || a.name.localeCompare(b.name); }).slice(0, 40);
-          var html = '<h3>Heavy Rotation</h3>' +
-            '<p class="browse-note">Real song titles from the library\'s own track lists, each with the artist it is by underneath. Tap a song to find every tape it is on.</p>' +
-            '<div class="rank-list">' + rows.map(function(r, i){
-              return '<button type="button" class="rank-row" data-song="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-main"><span class="rank-name">' + esc(r.name) + '</span><span class="rank-artist">' + esc(r.artist || 'Various Artists') + '</span></span></button>';
-            }).join('') + '</div>';
-          showPanelView('Heavy Rotation', 'Real song titles from the library\'s own track lists. Tap one to find every tape it is on.', html, 'Heavy Rotation — top ' + rows.length + ' songs');
-        }
-        function viewTopArtists(){
-          var counts = {};
-          TAPES.forEach(function(t){
-            var name = String(t.artist || '').split('·')[0].trim();
-            if (name) counts[name] = (counts[name] || 0) + 1;
-          });
-          var rows = Object.keys(counts).map(function(k){ return { name: k, n: counts[k] }; })
-            .sort(function(a, b){ return b.n - a.n || a.name.localeCompare(b.name); }).slice(0, 40);
-          var html = '<h3>Heavy Hitters</h3>' +
-            '<p class="browse-note">The artists holding down the site. Tap a name to pull up their tapes.</p>' +
-            '<div class="rank-list">' + rows.map(function(r, i){
-              return '<button type="button" class="rank-row" data-artist="' + esc(r.name) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(r.name) + '</span></button>';
-            }).join('') + '</div>';
-          showPanelView('Heavy Hitters', 'The artists holding down the site. Tap a name to see their tapes.', html, 'Heavy Hitters — top ' + rows.length + ' artists');
+          countline.textContent = 'Showing ' + fmtNum(n) + ' of ' + fmtNum(TAPES.length) + ' tapes · From the Vault' + (year ? ' — ' + year : ' — oldest to newest');
         }
         function viewTopPlaylists(){
-          var shelfNames = ['East Coast', 'Dirty South', 'Midwest', 'West Coast', 'R&B', 'Party / Dance', 'Reggae / Dancehall', 'Freestyles & DJ Sets', 'Live'];
-          var html = '<h3>The Shelf Playlists</h3>' +
-            '<p class="browse-note">Every shelf on the site, lined up like a playlist. Tap one to open its tapes.</p>' +
-            '<div class="rank-list">' + shelfNames.map(function(s, i){
+          var crateNames = ['East Coast', 'Dirty South', 'Midwest', 'West Coast', 'R&B', 'Party / Dance', 'Reggae / Dancehall', 'Soulful Country', 'Live'];
+          var html = '<div class="rank-list">' + crateNames.map(function(s, i){
               var n = TAPES.filter(function(t){ return t.shelf === s; }).length;
               return '<button type="button" class="rank-row" data-shelf-pick="' + esc(s) + '"><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(s) + '</span><span class="rank-c">' + fmtNum(n) + (n === 1 ? ' tape' : ' tapes') + '</span></button>';
             }).join('') + '</div>';
-          showPanelView('The Shelf Playlists', 'Every shelf on the site, lined up like a playlist. Tap one to open its tapes.', html, 'The Shelf Playlists — all 9 shelves');
+          showPanelView('The Crate Playlists', 'Every crate on the site, lined up like a playlist. Tap one to open its tapes.', html, 'The Crate Playlists — all 9 crates');
         }
-
         function runSearch(text){
           browseMode = null;
           browsePanel.hidden = true;
@@ -5659,8 +5562,11 @@
             if (p){
               browseMode = null;
               browsePanel.hidden = true;
+              browsePanelBody.innerHTML = '';
+              restoreGridHome();
               syncBrowseCurrent();
               setShelf(p.getAttribute('data-shelf-pick'));
+              showListClose();
               scrollToList();
             }
           });
@@ -5675,6 +5581,7 @@
           if (mode === 'all'){
             browseMode = null;
             browsePanel.hidden = true;
+            restoreGridHome();
             syncBrowseCurrent();
             try { homeSlice = false; } catch(e){}
             render();
@@ -5687,8 +5594,6 @@
           else if (mode === 'today') viewToday();
           else if (mode === 'past') viewPast(null);
           else if (mode === 'featured') viewFeatured();
-          else if (mode === 'toptracks') viewTopTracks();
-          else if (mode === 'topartists') viewTopArtists();
           else if (mode === 'topplaylists') viewTopPlaylists();
         }
         if (browseList){
@@ -5705,6 +5610,7 @@
               closeBurger();
               ensureHome();
               setShelf(b.getAttribute('data-shelf-nav'));
+              showListClose();
               scrollToList();
             });
           });
@@ -5718,18 +5624,56 @@
           eraChipsEl.addEventListener('click', function(){
             closeBurger();
             ensureHome();
+            // Build 155: the era view gets the same menu-return ✕ —
+            // the list header carries it, titled for the filter.
+            if (listHead && (activeEra === 'vet' || activeEra === 'new')){
+              listHead.classList.add('show');
+              listHead.setAttribute('data-shelf', '');
+              if (listTitle) listTitle.textContent = activeEra === 'vet' ? 'Established Vets' : 'New & Upcoming';
+              if (listSub) listSub.textContent = activeEra === 'vet'
+                ? 'The established veterans — the names that built this music.'
+                : 'The new and upcoming artists — the next wave, already in the crates.';
+              showListClose();
+            }
             if (typeof scrollToList === 'function') scrollToList();
           });
         }
         syncBrowseCurrent();
 
+        // Build 155: views opened from this menu (a crate page, a
+        // Vet / New & Upcoming filter) carry a small round ✕ in the
+        // list header; closing the view restores the home page and
+        // reopens this menu, ready for the next pick. The Browse
+        // views' own ✕ lives in their one box (see openBrowseBox).
+        var listCloseBtn = document.getElementById('listCloseBtn');
+        function showListClose(){ if (listCloseBtn) listCloseBtn.hidden = false; }
+        function hideListClose(){ if (listCloseBtn) listCloseBtn.hidden = true; }
+        if (listCloseBtn){
+          listCloseBtn.addEventListener('click', function(){
+            hideListClose();
+            try { homeSlice = true; } catch(e){}
+            try { setEra('All'); } catch(e){}
+            setShelf('All');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            openBurgerMenu();
+          });
+        }
+        if (backAllBtn) backAllBtn.addEventListener('click', hideListClose);
+        document.addEventListener('click', function(e){
+          if (e.target.closest && e.target.closest('[data-view-link]')) hideListClose();
+        });
+        var browsePanelCloseBtn = document.getElementById('browsePanelClose');
+        if (browsePanelCloseBtn) browsePanelCloseBtn.addEventListener('click', closeBrowseBox);
+
         // Leaving the browse view: the standard controls (search box,
-        // sort, shelf cards, era chips, hide-search-only, back button,
+        // sort, crate cards, era chips, hide-search-only, back button,
         // Catalog link) hand the grid back to the normal render().
         function resetBrowseChrome(){
           if (!browseMode) return;
           browseMode = null;
+          restoreGridHome();
           if (browsePanel) browsePanel.hidden = true;
+          if (browsePanelBody) browsePanelBody.innerHTML = '';
           syncBrowseCurrent();
         }
         document.addEventListener('click', function(e){
@@ -5745,6 +5689,85 @@
         });
         if (qEl) qEl.addEventListener('input', resetBrowseChrome);
         if (sortSel) sortSel.addEventListener('change', resetBrowseChrome);
+
+        // ——— Build 155: The Messiah Speaks — the full page filters
+        // by chip (All / Beefs / New Drops / Headlines, styled like
+        // the Top Searches chips) and pages 20 posts at a time with
+        // page numbers at the bottom, same as the catalog; the
+        // small ✕ in its header closes back to the catalog. The
+        // homepage preview stays tap-to-expand only. ———
+        (function(){
+          var postsBox = document.getElementById('journalPosts');
+          if (!postsBox) return;
+          var posts = Array.prototype.slice.call(postsBox.querySelectorAll('.journal-post'));
+          var pager = document.getElementById('journalPager');
+          var pagerInfo = document.getElementById('journalPagerInfo');
+          var pagerNums = document.getElementById('journalPagerNums');
+          var filtersBox = document.getElementById('journalFilters');
+          var JPER = 20;
+          var jFilter = 'all';
+          var jPage = 1;
+          function jVisible(){
+            return posts.filter(function(p){
+              if (jFilter === 'all') return true;
+              var cats = (p.getAttribute('data-cat') || '').split(/\s+/);
+              return cats.indexOf(jFilter) !== -1;
+            });
+          }
+          function jApply(){
+            var vis = jVisible();
+            var pages = Math.max(1, Math.ceil(vis.length / JPER));
+            if (jPage > pages) jPage = pages;
+            if (jPage < 1) jPage = 1;
+            posts.forEach(function(p){ p.style.display = 'none'; });
+            vis.slice((jPage - 1) * JPER, jPage * JPER).forEach(function(p){ p.style.display = ''; });
+            if (pagerInfo){
+              if (!vis.length) pagerInfo.textContent = 'Nothing in this corner yet — try All.';
+              else {
+                var a = (jPage - 1) * JPER + 1, b = Math.min(jPage * JPER, vis.length);
+                pagerInfo.textContent = 'Page ' + jPage + ' of ' + pages + ' — showing posts ' + a + '–' + b + ' of ' + vis.length;
+              }
+            }
+            if (pagerNums){
+              function jBtn(n, label, opts){
+                opts = opts || {};
+                if (opts.current) return '<span class="page-btn is-current" aria-current="page">' + label + '</span>';
+                if (opts.disabled) return '<span class="page-btn is-disabled" aria-disabled="true">' + label + '</span>';
+                return '<button type="button" class="page-btn" data-jpage="' + n + '">' + label + '</button>';
+              }
+              var html = jBtn(jPage - 1, '← Prev', { disabled: jPage <= 1 });
+              for (var n = 1; n <= pages; n++) html += jBtn(n, String(n), { current: n === jPage });
+              html += jBtn(jPage + 1, 'Next →', { disabled: jPage >= pages });
+              pagerNums.innerHTML = html;
+            }
+            if (pager) pager.hidden = false;
+          }
+          if (filtersBox){
+            filtersBox.addEventListener('click', function(e){
+              var b = e.target && e.target.closest ? e.target.closest('[data-jfilter]') : null;
+              if (!b) return;
+              jFilter = b.getAttribute('data-jfilter') || 'all';
+              jPage = 1;
+              filtersBox.querySelectorAll('[data-jfilter]').forEach(function(x){
+                x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+              });
+              jApply();
+            });
+          }
+          if (pagerNums){
+            pagerNums.addEventListener('click', function(e){
+              var b = e.target && e.target.closest ? e.target.closest('[data-jpage]') : null;
+              if (!b) return;
+              jPage = parseInt(b.getAttribute('data-jpage'), 10) || 1;
+              jApply();
+              var jv = document.getElementById('view-journal');
+              if (jv) jv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+          var jClose = document.getElementById('journalCloseBtn');
+          if (jClose) jClose.addEventListener('click', function(){ if (typeof showView === 'function') showView('home'); });
+          jApply();
+        })();
       })();
     </script>
   </body>
