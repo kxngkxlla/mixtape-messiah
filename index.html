@@ -550,6 +550,11 @@
       .tape-modal .actions{ margin-top:16px; }
       .tape-modal .stream-note{ margin-top:10px; }
       .tape-modal .song-match{ margin:0 0 12px; }
+      /* Build 162: the song a tape link points at is marked in the
+         tracklist, and the copy-link fallback note sits under the
+         pop-up's buttons. */
+      .tape-modal .modal-tracks li.track-target{ color:var(--ink); font-weight:800; background:var(--surface2); border-radius:4px; padding:1px 6px; margin-left:-6px; }
+      .tape-modal .share-note{ font-size:.85rem; color:var(--muted); margin:10px 0 0; word-break:break-all; }
       body.modal-open{ overflow:hidden; }
 
       .badges{ display:flex; flex-wrap:wrap; gap:6px; }
@@ -2826,6 +2831,95 @@
         '</button>';
       }
 
+      // ——— Build 162: every tape gets its own link ———
+      // #tape/<archive-id> is a tape's own address: opening the
+      // tape's pop-up puts it in the address bar, closing the
+      // pop-up puts back the catalog / shelf address that was
+      // there before, and loading that address cold opens the
+      // pop-up straight away — so a reel or a post can point at
+      // one exact tape. An optional second segment names a track
+      // (#tape/<id>/<track-slug>): the pop-up then marks that
+      // song in the tracklist and, on a tape that streams here,
+      // the player starts the tape on that song. The id is the
+      // tape's Internet Archive identifier (tapeIdFromUrl), with
+      // the collection id as the fallback for ZIP tapes whose
+      // Archive item is the tape on its own. Two kinds of tape
+      // get no link, because no identifier names them alone:
+      // search-only tapes (no Archive item of their own) and the
+      // ZIP tapes filed inside the two big shared Hip Hop
+      // Mixtapes Collection bundles, which all carry the one
+      // collection id — a link built on it would open whichever
+      // tape sits first in the bundle, not the tape it was
+      // copied from. Those pop-ups leave the address as it was.
+      var mmTapeHashOn = false;
+      var mmTapeReturnHash = null;
+      var mmLinkIdCounts = null;
+      function rawTapeLinkId(t){
+        return tapeIdFromUrl(t.url) || collectionIdFromUrl(t.url);
+      }
+      function tapeLinkId(t){
+        if (!t) return null;
+        var id = rawTapeLinkId(t);
+        if (!id) return null;
+        if (!mmLinkIdCounts){
+          mmLinkIdCounts = {};
+          for (var i = 0; i < TAPES.length; i++){
+            var x = rawTapeLinkId(TAPES[i]);
+            if (x) mmLinkIdCounts[x] = (mmLinkIdCounts[x] || 0) + 1;
+          }
+        }
+        return mmLinkIdCounts[id] === 1 ? id : null;
+      }
+      function trackSlug(name){
+        return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function normTrackName(s){
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+      function tapeHashFor(t, trackName){
+        var id = tapeLinkId(t);
+        if (!id) return null;
+        return '#tape/' + encodeURIComponent(id) + (trackName ? '/' + trackSlug(trackName) : '');
+      }
+      function parseTapeHash(h){
+        var m = String(h == null ? (location.hash || '') : h).match(/^#tape\/([^/]+)(?:\/(.+?))?\/?$/);
+        if (!m) return null;
+        var id = '';
+        try { id = decodeURIComponent(m[1]); } catch(e){ id = m[1]; }
+        if (!id) return null;
+        var track = '';
+        if (m[2]){ try { track = decodeURIComponent(m[2]); } catch(e){ track = m[2]; } }
+        return { id: id, track: track };
+      }
+      function tapeIndexByLinkId(id){
+        for (var i = 0; i < TAPES.length; i++){
+          if (tapeLinkId(TAPES[i]) === id) return i;
+        }
+        return -1;
+      }
+      function tapeTrackBySlug(idx, slug){
+        var songs = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[idx] : null;
+        if (!songs || !slug) return null;
+        var want = normTrackName(String(slug).replace(/-/g, ' '));
+        if (!want) return null;
+        for (var i = 0; i < songs.length; i++){
+          if (normTrackName(songs[i]) === want) return songs[i];
+        }
+        for (var j = 0; j < songs.length; j++){
+          var n = normTrackName(songs[j]);
+          if (n && (n.indexOf(want) !== -1 || want.indexOf(n) !== -1)) return songs[j];
+        }
+        return null;
+      }
+      function openTapeFromHash(th){
+        var idx = tapeIndexByLinkId(th.id);
+        if (idx === -1) return;
+        var mt = window.__mmModalTape;
+        if (tapeModalOverlay && !tapeModalOverlay.hidden && mt && mt.idx === idx) return;
+        var trackName = th.track ? tapeTrackBySlug(idx, th.track) : null;
+        openTapeModal(idx, null, trackName ? { track: trackName } : null);
+      }
+
       // ——— Tape detail pop-up (Build 77) ———
       var tapeModalOverlay = document.getElementById('tapeModalOverlay');
       var tapeModal = document.getElementById('tapeModal');
@@ -2843,6 +2937,28 @@
           tapeModalOverlay.hidden = true;
         }
         document.body.classList.remove('modal-open');
+        // Build 162: closing the pop-up puts back the address that
+        // was in the bar before the tape's own link replaced it —
+        // the catalog / shelf page the reader was on. replaceState
+        // only: the page behind never re-renders or scrolls, and
+        // when the pop-up was closed because the address already
+        // moved (browser Back), the flag is off and the address
+        // the browser landed on is left alone.
+        if (mmTapeHashOn){
+          mmTapeHashOn = false;
+          var backTo = mmTapeReturnHash;
+          mmTapeReturnHash = null;
+          // Restore only while the bar still shows a tape link —
+          // if anything already moved the address on (a menu tap
+          // over the pop-up, the browser's own navigation), the
+          // address it shows now wins and is left alone.
+          if (parseTapeHash()){
+            try {
+              if (backTo) history.replaceState(null, '', backTo);
+              else history.replaceState(null, '', location.pathname + location.search);
+            } catch(e){}
+          }
+        }
         if (lastCardFocus && lastCardFocus.focus) lastCardFocus.focus();
         lastCardFocus = null;
         // Build 107: closing the pop-up must never stop the music.
@@ -2868,8 +2984,12 @@
         tapeModalOverlay.classList.add('is-closing');
         modalCloseTimer = window.setTimeout(finishCloseTapeModal, 320);
       }
-      function openTapeModal(idx, triggerEl){
+      function openTapeModal(idx, triggerEl, opts){
         var t = TAPES[idx]; if (!t || !tapeModalContent) return;
+        // Build 162: a tape opened from its own link can name the
+        // track the link points at — the pop-up marks that song in
+        // the tracklist, says so up top, and starts the tape on it.
+        var linkTrack = (opts && opts.track) ? String(opts.track) : null;
         // Reopening mid-dissolve cancels the pending close so the
         // zoom-in below starts clean.
         if (modalCloseTimer){ window.clearTimeout(modalCloseTimer); modalCloseTimer = null; }
@@ -2887,7 +3007,10 @@
         var songs = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[idx] : null;
         var tracksHTML = '';
         if (songs && songs.length){
-          tracksHTML = '<h3>Tracklist — ' + songs.length + (songs.length === 1 ? ' track' : ' tracks') + '</h3><ol class="modal-tracks">' + songs.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+          tracksHTML = '<h3>Tracklist — ' + songs.length + (songs.length === 1 ? ' track' : ' tracks') + '</h3><ol class="modal-tracks">' + songs.map(function(s){
+            var isTarget = !!linkTrack && normTrackName(s) === normTrackName(linkTrack);
+            return '<li' + (isTarget ? ' class="track-target" id="modalTrackTarget"' : '') + '>' + esc(s) + '</li>';
+          }).join('') + '</ol>';
         } else if (t.tracks){
           tracksHTML = '<h3>Tracklist</h3><p class="modal-note">' + t.tracks + (t.tracks === 2 ? ' sides' : ' tracks') + ' listed for this tape. The full track list is not on the Archive for this tape.</p>';
         } else {
@@ -2897,6 +3020,10 @@
         var smLine = '';
         if (sm && sm.length){
           smLine = '<p class="song-match">♪ Song on this tape: ' + sm.map(function(s){ return '<strong>' + esc(s) + '</strong>'; }).join(' · ') + '</p>';
+        }
+        var linkLine = '';
+        if (linkTrack){
+          linkLine = '<p class="song-match">♪ This link points at <strong>' + esc(linkTrack) + '</strong> on this tape' + (kind === 'details' ? ' — hit Play and the tape starts on that song.' : '.') + '</p>';
         }
         var playBtn = '';
         // Build 108: the stream status is stated up front in the
@@ -2947,6 +3074,13 @@
         }
         var dlLabel = t.btn || '↓ Download';
         var viewLabel = searchOnly ? 'Search on Archive.org' : 'View on Archive.org';
+        // Build 162: the pop-up carries this tape's own link. The
+        // button copies the full address — this page plus
+        // #tape/<id>, with the track segment when the pop-up was
+        // opened at a song — ready to paste into a post or a reel.
+        var shareHash = tapeHashFor(t, linkTrack);
+        var shareBtn = shareHash ? '<button type="button" class="btn btn-ghost" id="tapeShareBtn" data-share-hash="' + esc(shareHash) + '">🔗 Copy tape link</button>' : '';
+        var shareNote = shareHash ? '<p class="share-note" id="tapeShareNote" hidden></p>' : '';
         tapeModalContent.innerHTML = '' +
           '<div class="modal-cover"><div class="cover ' + t.color + ' ' + shelfCoverClass(t) + '">' + coverImg +
             '<div class="reels"><span class="side">' + esc(t.shelf) + '</span><span class="reel"></span><span class="reel"></span><span class="side">' + esc(t.genre) + '</span></div>' +
@@ -2956,7 +3090,7 @@
           '<h2 id="tapeModalTitle">' + esc(t.title) + '</h2>' +
           '<p class="modal-artist">' + esc(t.artist) + '</p>' +
           '<p class="modal-meta">' + meta.map(function(m){ return '<span>' + m + '</span>'; }).join('<span aria-hidden="true">·</span>') + '</p>' +
-          smLine +
+          smLine + linkLine +
           '<p class="modal-desc">' + esc(t.desc) + '</p>' +
           (hl ? '<h3>Track highlights</h3><ul class="modal-highlights">' + hl + '</ul>' : '') +
           tracksHTML +
@@ -2964,7 +3098,8 @@
           '<div class="actions">' + playBtn +
             '<a class="btn btn-dl btn-ext" href="' + esc(t.dl ? t.dl.url : t.url) + '" target="_blank" rel="noopener">' + esc(dlLabel) + ' ↗</a>' +
             '<a class="btn btn-ghost btn-ext-o" href="' + esc(t.url) + '" target="_blank" rel="noopener">' + esc(viewLabel) + ' ↗</a>' +
-          '</div>' + modalPlayerHTML + listenHTML;
+            shareBtn +
+          '</div>' + shareNote + modalPlayerHTML + listenHTML;
         tapeModalOverlay.hidden = false;
         document.body.classList.add('modal-open');
         if (tapeModal) tapeModal.scrollTop = 0;
@@ -2975,6 +3110,31 @@
         // tape loaded, or nothing loaded yet).
         window.__mmModalTape = { idx: idx, id: (kind === 'details' ? tapeIdFromUrl(t.url) : null), title: t.title, artist: t.artist };
         if (typeof window.__mmSyncModalPlayer === 'function') window.__mmSyncModalPlayer();
+        // Build 162: while this pop-up is open, the address bar
+        // shows the tape's own link. The address that was there
+        // first is remembered (once — reopening straight from
+        // another tape link keeps the original) and
+        // finishCloseTapeModal puts it back. replaceState only,
+        // so nothing re-renders and no hashchange fires.
+        var myHash = tapeHashFor(t, linkTrack);
+        if (myHash){
+          if (!mmTapeHashOn){
+            var curHash = String(location.hash || '');
+            mmTapeReturnHash = parseTapeHash(curHash) ? '#home' : curHash;
+          }
+          mmTapeHashOn = true;
+          if (String(location.hash || '') !== myHash){
+            try { history.replaceState(null, '', myHash); } catch(e){}
+          }
+        }
+        if (linkTrack){
+          var tgt = document.getElementById('modalTrackTarget');
+          if (tgt && tgt.scrollIntoView){ try { tgt.scrollIntoView({ block: 'center' }); } catch(e){} }
+          if (kind === 'details'){
+            var lid = tapeIdFromUrl(t.url);
+            if (lid && typeof playById === 'function') playById(lid, t.title, t.artist, { song: linkTrack });
+          }
+        }
       }
       if (tapeModalCloseBtn) tapeModalCloseBtn.addEventListener('click', closeTapeModal);
       if (tapeModalOverlay) tapeModalOverlay.addEventListener('click', function(e){ if (e.target === tapeModalOverlay) closeTapeModal(); });
@@ -2983,6 +3143,45 @@
         var card = e.target && e.target.closest ? e.target.closest('[data-tape-idx]') : null;
         if (!card) return;
         openTapeModal(parseInt(card.getAttribute('data-tape-idx'), 10), card);
+      });
+      // Build 162: the pop-up's Copy tape link button. Copies this
+      // page's address with the tape's #tape/ hash on the end. If
+      // the clipboard is refused (some in-app browsers), it falls
+      // back to a hidden-textarea copy, and if that fails too the
+      // link itself is printed under the buttons to copy by hand —
+      // the button never just fails silently.
+      document.addEventListener('click', function(e){
+        var b = e.target && e.target.closest ? e.target.closest('#tapeShareBtn') : null;
+        if (!b) return;
+        var hash = b.getAttribute('data-share-hash');
+        if (!hash) return;
+        var url = String(location.href || '').split('#')[0] + hash;
+        var note = document.getElementById('tapeShareNote');
+        function copied(){
+          if (!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent);
+          b.textContent = '✓ Link copied';
+          window.setTimeout(function(){ b.textContent = b.getAttribute('data-label'); }, 2200);
+        }
+        function showLink(){
+          if (note){ note.hidden = false; note.textContent = 'Copy did not work here — copy the tape link by hand: ' + url; }
+        }
+        function fallback(){
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = url;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = !!(document.execCommand && document.execCommand('copy'));
+            document.body.removeChild(ta);
+            if (ok) copied(); else showLink();
+          } catch(err){ showLink(); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(copied, fallback);
+        } else fallback();
       });
 
       // ——— Build 161: one shared flip-tile engine ———
@@ -4077,6 +4276,26 @@
               }
             }
             startAt = songAt >= 0 ? songAt : (playlist.length > 1 ? Math.floor(Math.random() * playlist.length) : 0);
+          } else if (opts && opts.song && playlist.length){
+            // Build 162: a tape link that names a track starts the
+            // tape on that song — the same exact-then-containment
+            // match as a Radio pick above, except an unmatched name
+            // starts the tape at the top, never at a random track:
+            // the link promised one song, not a surprise.
+            var wantDeep = String(opts.song).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+            var deepAt = -1;
+            if (wantDeep){
+              for (var di = 0; di < playlist.length; di++){
+                if (String(playlist[di].label).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim() === wantDeep){ deepAt = di; break; }
+              }
+              if (deepAt === -1){
+                for (var dj = 0; dj < playlist.length; dj++){
+                  var dLab = String(playlist[dj].label).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+                  if (dLab && (dLab.indexOf(wantDeep) !== -1 || wantDeep.indexOf(dLab) !== -1)){ deepAt = dj; break; }
+                }
+              }
+            }
+            startAt = deepAt >= 0 ? deepAt : 0;
           } else if (opts && opts.randomStart && playlist.length > 1) {
             startAt = Math.floor(Math.random() * playlist.length);
           }
@@ -4801,6 +5020,10 @@
       function syncPageHash(){
         try {
           if (mmBrowseIndices || mmSliceActive) return;
+          // Build 162: while a tape pop-up is open, the address is
+          // the tape's own link — a re-render must not stamp the
+          // catalog / shelf address back over it.
+          if (mmTapeHashOn) return;
           var pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && sortSel && sortSel.value === 'shelf';
           if (!pure) return;
           if (activeShelf !== 'All'){
@@ -5025,8 +5248,19 @@
         });
       }
       window.addEventListener('hashchange', function(){
+        // Build 162: a tape link arriving in the address (a pasted
+        // link, browser Back / Forward) opens that tape's pop-up.
+        var th = parseTapeHash();
+        if (th){ openTapeFromHash(th); return; }
         var route = parsePageHash();
-        if (!route) return;
+        if (!route){
+          // The address moved off a tape link some other way —
+          // close the pop-up and leave the address the browser
+          // landed on exactly as it is.
+          if (mmTapeHashOn){ mmTapeHashOn = false; mmTapeReturnHash = null; closeTapeModal(); }
+          return;
+        }
+        if (mmTapeHashOn){ mmTapeHashOn = false; mmTapeReturnHash = null; closeTapeModal(); }
         var home = document.getElementById('view-home');
         if (home && home.hidden && typeof showView === 'function') showView('home');
         mmPendingPage = route.page;
@@ -5066,6 +5300,16 @@
         mmPendingPage = route.page;
         if (route.type === 'shelf') setShelf(route.shelf);
         else { homeSlice = false; render(); }
+      })();
+      // Build 162: a tape link in the address on load —
+      // #tape/<id>, or #tape/<id>/<track> for one named song —
+      // opens that tape's pop-up over the home page, the way a
+      // tap on its card would, with the player cued at the named
+      // track when the link carries one. Closing the pop-up
+      // leaves the reader on the home page at #home.
+      (function(){
+        var th = parseTapeHash();
+        if (th) openTapeFromHash(th);
       })();
 
       // ——— Info pages: Catalog / About / Journal / Privacy / DMCA / Contact ———
