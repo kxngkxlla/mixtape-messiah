@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="155" />
+    <meta name="build-version" content="156" />
     <meta name="catalog-tapes" content="9500" />
     <script>
       (function () {
-        var BUILD = '155';
+        var BUILD = '156';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -40,7 +40,7 @@
           var seen = null;
           try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
           try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=155(?:&|#|$)/.test(window.location.search);
+          var hasVersionParam = /[?&]v=156(?:&|#|$)/.test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
@@ -1544,7 +1544,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 155 · 9,500 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 156 · 9,500 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1680,7 +1680,7 @@
           <div class="home-sec-head"><h2>The Messiah Speaks</h2><a class="see-all-link" href="#journal" data-view-link="journal">Read The Messiah Speaks →</a></div>
           <p class="home-sec-sub">Latest hip-hop news and blog</p>
           <div class="journal-cards">
-            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="journal-card-title">Weekend Recap: Don Toliver's SNL Debut Caps a Stacked New Music Friday</span><span class="post-date">December 7, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Don Toliver's SNL debut and his new album NITROUS, 2 Chainz's Playaz Only Live Once, Drake's “Not Like Us” appeal hearing, Roc Marciano, Mac Miller and the full Tupac interview — the weekend, recapped.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
+            <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-news">News</span><span class="journal-card-title">Weekend Recap: Don Toliver's SNL Debut Caps a Stacked New Music Friday</span><span class="post-date">December 7, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Don Toliver's SNL debut and his new album NITROUS, 2 Chainz's Playaz Only Live Once, Drake's “Not Like Us” appeal hearing, Roc Marciano, Mac Miller and the full Tupac interview — the weekend, recapped.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
             <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">The Dedication Series: When the Mixtape Became the Main Event</span><span class="post-date">December 4, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>How Lil Wayne's Gangsta Grillz run with DJ Drama turned free tapes into the main event of mid-2000s rap — Dedication 2, the hunger years, and a series that documents an appetite the albums can't show.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
             <article class="journal-card"><button type="button" class="journal-toggle" aria-expanded="false"><span><span class="post-tag tag-feature">Feature</span><span class="journal-card-title">East Atlanta Santa: Gucci Mane Turned Christmas Into a Release Date</span><span class="post-date">December 3, 2026</span></span><span class="fold-chev" aria-hidden="true">▾</span></button><div class="journal-body" hidden><p>Most rappers take December off. Gucci Mane made it a franchise — three holiday tapes, five years apart, that end up telling his story as well as the classics do.</p><a href="#journal" data-view-link="journal">Read it in The Messiah Speaks →</a></div></article>
           </div>
@@ -2029,7 +2029,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 155 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 156 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
