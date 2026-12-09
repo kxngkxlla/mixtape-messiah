@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="160" />
+    <meta name="build-version" content="161" />
     <meta name="catalog-tapes" content="9505" />
     <script>
       (function () {
-        var BUILD = '160';
+        var BUILD = '161';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -1422,6 +1422,34 @@
         .pop-tile-name{ font-size:.88rem; }
       }
 
+      /* ——— Build 161: every homepage carousel is a flip tile ———
+         Featured, Artist Spotlight, Tape Spotlight and the radio
+         playlists all get the Popular Artists treatment: ONE
+         tile / card front and center between the Prev / Next
+         arrows, flipping in 3D to the next item on a swipe or an
+         arrow tap. No sliding tracks, no clones, no dots, and
+         nothing ever moves on its own. The two faces stack in
+         one grid cell, so the card is always exactly as tall as
+         the taller face, and the script pins a min-height from
+         the tallest item so the page below never jumps. The
+         card faces hold the existing .spot-slide cards whole;
+         the radio faces hold the existing .radio-tile buttons,
+         stretched to the tile width. The radio stage uses the
+         narrow tile column (.flip-stage-tile), same width as
+         the Popular Artists tile. */
+      .flip-stage{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:14px; }
+      .flip-scene{ perspective:1200px; flex:1 1 auto; min-width:0; touch-action:pan-y; }
+      .flip-stage-tile .flip-scene{ flex:0 1 auto; width:min(248px, 58vw); }
+      .flip-card{ position:relative; display:grid; transform-style:preserve-3d; transition:transform .55s ease; }
+      @media (prefers-reduced-motion: reduce){ .flip-card{ transition:none; } }
+      .flip-face{ grid-area:1/1; min-width:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+      .flip-face-b{ transform:rotateY(180deg); }
+      .flip-face .spot-slide{ height:100%; }
+      .flip-face .radio-tile{ width:100%; }
+      @media (max-width:760px){
+        .flip-stage{ gap:8px; }
+      }
+
       /* ——— Build 151 ———
          1) Top Tracks shows the artist under each song title
             (.rank-main / .rank-artist); Top Artists drops the
@@ -1613,7 +1641,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,505</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,160</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 160 · 9,505 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 161 · 9,505 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1628,15 +1656,17 @@
             <h2><span class="feat-star" aria-hidden="true">★</span> Featured tapes</h2>
             <p>The biggest recent releases on the site — starting with the most recent popular drop, rotating through the freshest mainstream tapes. Tap a cover to open the tape.</p>
           </div>
-          <div class="feat-nav">
-            <button type="button" class="feat-arrow" id="featPrev" aria-label="Previous featured tape">‹</button>
-            <button type="button" class="feat-arrow" id="featNext" aria-label="Next featured tape">›</button>
+        </div>
+        <div class="flip-stage">
+          <button type="button" class="feat-arrow" id="featPrev" aria-label="Previous featured tape">‹</button>
+          <div class="flip-scene" id="featScene">
+            <div class="flip-card" id="featFlip">
+              <div class="flip-face flip-face-a" id="featFaceA"></div>
+              <div class="flip-face flip-face-b" id="featFaceB"></div>
+            </div>
           </div>
+          <button type="button" class="feat-arrow" id="featNext" aria-label="Next featured tape">›</button>
         </div>
-        <div class="feat-viewport spotc-viewport" id="featViewport">
-          <div class="feat-track spotc-track" id="featTrack"></div>
-        </div>
-        <div class="feat-dots" id="featDots" aria-label="Choose a featured tape"></div>
       </section>
 
       <section class="home-intro" aria-label="About this library">
@@ -1719,42 +1749,48 @@
         <section class="stories spotlight" id="spotlight" aria-label="Artist spotlights">
           <div class="spotc-head">
             <h2>Artist spotlights</h2>
-            <div class="feat-nav">
-              <button type="button" class="feat-arrow" id="artistPrev" aria-label="Previous artist spotlight">‹</button>
-              <button type="button" class="feat-arrow" id="artistNext" aria-label="Next artist spotlight">›</button>
-            </div>
           </div>
           <p class="sub">The top artists in the crates, one tape each, with one short line on every pick. Tap a cover to open the tape.</p>
-          <div class="spotc-viewport" id="artistViewport">
-            <div class="spotc-track" id="artistTrack"></div>
+          <div class="flip-stage">
+            <button type="button" class="feat-arrow" id="artistPrev" aria-label="Previous artist spotlight">‹</button>
+            <div class="flip-scene" id="artistScene">
+              <div class="flip-card" id="artistFlip">
+                <div class="flip-face flip-face-a" id="artistFaceA"></div>
+                <div class="flip-face flip-face-b" id="artistFaceB"></div>
+              </div>
+            </div>
+            <button type="button" class="feat-arrow" id="artistNext" aria-label="Next artist spotlight">›</button>
           </div>
-          <div class="feat-dots" id="artistDots" aria-label="Choose an artist spotlight"></div>
         </section>
         <section class="stories" id="spotlights" aria-label="Tape spotlights">
           <div class="spotc-head">
             <h2>Tape spotlights</h2>
-            <div class="feat-nav">
-              <button type="button" class="feat-arrow" id="spotcPrev" aria-label="Previous tape spotlight">‹</button>
-              <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
-            </div>
           </div>
           <p class="sub">A different handful of tapes every time you visit, with one short line each. Tap a cover to open the tape.</p>
-          <div class="spotc-viewport" id="spotcViewport">
-            <div class="spotc-track" id="spotcTrack">
+          <div class="flip-stage">
+            <button type="button" class="feat-arrow" id="spotcPrev" aria-label="Previous tape spotlight">‹</button>
+            <div class="flip-scene" id="spotcScene">
+              <div class="flip-card" id="spotcFlip">
+                <div class="flip-face flip-face-a" id="spotcFaceA"></div>
+                <div class="flip-face flip-face-b" id="spotcFaceB"></div>
+              </div>
             </div>
+            <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
           </div>
-          <div class="feat-dots" id="spotcDots" aria-label="Choose a tape spotlight"></div>
         </section>
         <section class="home-sec" aria-label="Messiah Music Radio playlists">
           <div class="home-sec-head spotc-head"><h2>Messiah Music Radio — Playlists</h2>
-            <div class="feat-nav">
-              <button type="button" class="feat-arrow" id="radioPrev" aria-label="Previous radio playlists">‹</button>
-              <button type="button" class="feat-arrow" id="radioNext" aria-label="Next radio playlists">›</button>
-            </div>
           </div>
           <p class="home-sec-sub">Press play and the radio shuffles random songs from that crate's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
-          <div class="radio-viewport" id="radioViewport">
-            <div class="radio-track" id="radioTrack"></div>
+          <div class="flip-stage flip-stage-tile">
+            <button type="button" class="feat-arrow" id="radioPrev" aria-label="Previous radio playlist">‹</button>
+            <div class="flip-scene" id="radioScene">
+              <div class="flip-card" id="radioFlip">
+                <div class="flip-face flip-face-a" id="radioFaceA"></div>
+                <div class="flip-face flip-face-b" id="radioFaceB"></div>
+              </div>
+            </div>
+            <button type="button" class="feat-arrow" id="radioNext" aria-label="Next radio playlist">›</button>
           </div>
         </section>
         <section class="home-sec" aria-label="The Messiah Speaks">
@@ -2109,7 +2145,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 160 · Updated December 9, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 161 · Updated December 9, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2949,9 +2985,104 @@
         openTapeModal(parseInt(card.getAttribute('data-tape-idx'), 10), card);
       });
 
-      // ——— Featured carousel (Build 79): popular mainstream picks ———
-      // Build 79 only shrinks the slides (see the carousel CSS); the
-      // picks, order and rotation below are Build 78's, unchanged.
+      // ——— Build 161: one shared flip-tile engine ———
+      // Every homepage carousel is now a single tile / card that
+      // flips in 3D to the next item, exactly like the Popular
+      // Artists tile from Build 160: two faces back to back in a
+      // perspective scene, the inner card rotating a half-turn
+      // per step, the incoming item loaded onto whichever face
+      // is turning away. It moves ONLY on a swipe across the
+      // scene or an arrow tap — no auto-flip, no auto-rotation,
+      // no dots — and it wraps from the last item back to the
+      // first. The face turned away is inert + aria-hidden, so
+      // its buttons stay out of the tab order. A drag past
+      // ~42px flips and swallows the click it would otherwise
+      // fire, so swiping across a card never opens it by
+      // accident; a plain tap still lands on the card's own
+      // buttons exactly as before. The card is pinned to the
+      // tallest item's height so the page below never jumps
+      // mid-flip.
+      // opts: { flip, faceA, faceB, scene, count, htmlFor(i),
+      //         prev, next }
+      function makeFlipTile(o){
+        var N = o.count;
+        var idx = 0;
+        var rot = 0;
+        var flipped = false;
+        function syncFaces(){
+          var front = flipped ? o.faceB : o.faceA;
+          var back = flipped ? o.faceA : o.faceB;
+          if (front){
+            front.removeAttribute('aria-hidden');
+            if ('inert' in front) front.inert = false;
+          }
+          if (back){
+            back.setAttribute('aria-hidden', 'true');
+            if ('inert' in back) back.inert = true;
+          }
+        }
+        if (o.faceA) o.faceA.innerHTML = o.htmlFor(0);
+        if (o.faceB && N > 1) o.faceB.innerHTML = o.htmlFor(1 % N);
+        function go(dir){
+          if (N < 2) return;
+          idx = (idx + dir + N) % N;
+          var target = flipped ? o.faceA : o.faceB;
+          if (target) target.innerHTML = o.htmlFor(idx);
+          rot += dir * 180;
+          if (o.flip) o.flip.style.transform = 'rotateY(' + rot + 'deg)';
+          flipped = !flipped;
+          syncFaces();
+        }
+        if (o.prev) o.prev.addEventListener('click', function(){ go(-1); });
+        if (o.next) o.next.addEventListener('click', function(){ go(1); });
+        if (o.scene && N > 1){
+          var startX = null, suppress = false;
+          o.scene.addEventListener('pointerdown', function(e){ startX = e.clientX; });
+          window.addEventListener('pointerup', function(e){
+            if (startX === null) return;
+            var dx = e.clientX - startX;
+            startX = null;
+            if (Math.abs(dx) >= 42){
+              suppress = true;
+              go(dx < 0 ? 1 : -1);
+              window.setTimeout(function(){ suppress = false; }, 350);
+            }
+          });
+          o.scene.addEventListener('pointercancel', function(){ startX = null; });
+          o.scene.addEventListener('click', function(e){
+            if (suppress){ e.preventDefault(); e.stopPropagation(); suppress = false; }
+          }, true);
+          o.scene.addEventListener('dragstart', function(e){ e.preventDefault(); });
+        }
+        function fitHeight(){
+          if (!o.flip || !o.scene || N < 2) return;
+          var w = o.scene.clientWidth || 0;
+          if (!w) return;
+          var sizer = document.createElement('div');
+          sizer.className = 'flip-face';
+          sizer.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:' + w + 'px;';
+          document.body.appendChild(sizer);
+          var max = 0;
+          for (var i = 0; i < N; i++){
+            sizer.innerHTML = o.htmlFor(i);
+            var child = sizer.firstElementChild;
+            var h = child ? child.offsetHeight : 0;
+            if (h > max) max = h;
+          }
+          document.body.removeChild(sizer);
+          if (max) o.flip.style.minHeight = max + 'px';
+        }
+        fitHeight();
+        var fitTimer = null;
+        window.addEventListener('resize', function(){
+          if (fitTimer) window.clearTimeout(fitTimer);
+          fitTimer = window.setTimeout(fitHeight, 200);
+        });
+        syncFaces();
+        return { go: go };
+      }
+
+      // ——— Featured flip tile (Build 161; picks and order from Builds 78–81) ———
       // Build 78 re-ranks the featured spot by popularity, not raw
       // recency. Build 77 ranked the catalog newest-first and took the
       // first tape from each shelf, which put Big Freedia's 2026 Jazz
@@ -2961,34 +3092,39 @@
       // resolved against TAPES at runtime by artist + title, so each
       // pick's index, URL, track count and search-only flag always
       // come from the live catalog entry. Build 81: the 2026 sweep
-      // added a newer popular mainstream release, so the first slide
-      // is now Quavo's QRÖMELIFE (2026) — a full Archive tape,
-      // executive produced by Pharrell Williams — keeping the
-      // "Newest release" label. It rotates with Lil Durk's Deep
-      // Thoughts (2025), Wiz Khalifa's Kush & Orange Juice 15th
-      // Anniversary Edition (2025), The Game's Every Movie Needs A
-      // Trailer (2025) and Trap Dickey's The Ville (2026) — a
-      // mainstream trap release with a major-feature guest list (Key
-      // Glock, DaBaby, BigXthaPlug), so it fits the popular/mainstream
-      // rule even as a search-only card. Niche / alternative /
-      // specialized acts never feature: Big Freedia is excluded from
-      // the carousel entirely (she stays in the catalog on the Party /
-      // Dance shelf), and other specialized picks — like the Diana
-      // Ross & The Supremes Motown soul blend — are deprioritized out
-      // of the rotation the same way. Slides auto-advance every 6
-      // seconds, pause on hover/focus, while the detail pop-up is
-      // open, and for reduced-motion settings. Tapping a slide's cover,
-      // title or "Album info" button carries data-tape-idx, so it opens
-      // the same detail pop-up as a grid card (see the delegated click
-      // handler above); Play uses the same data-play-idx path as the
-      // pop-up's Play button.
+      // added a newer popular mainstream release, so the first pick
+      // is Quavo's QRÖMELIFE (2026) — a full Archive tape, executive
+      // produced by Pharrell Williams — keeping the "Newest release"
+      // label. It rotates with Lil Durk's Deep Thoughts (2025), Wiz
+      // Khalifa's Kush & Orange Juice 15th Anniversary Edition (2025),
+      // The Game's Every Movie Needs A Trailer (2025) and Trap
+      // Dickey's The Ville (2026) — a mainstream trap release with a
+      // major-feature guest list (Key Glock, DaBaby, BigXthaPlug), so
+      // it fits the popular/mainstream rule even as a search-only
+      // card. Niche / alternative / specialized acts never feature:
+      // Big Freedia is excluded entirely (she stays in the catalog on
+      // the Party / Dance shelf), and other specialized picks — like
+      // the Diana Ross & The Supremes Motown soul blend — are
+      // deprioritized out of the rotation the same way.
+      // Build 161: the sliding carousel (track, clones, dots,
+      // 7-second auto-rotation) is now a single flip tile — one
+      // featured card front and center, flipping in 3D to the next
+      // pick on a swipe or the arrows beside it, wrapping from the
+      // last pick back to the first. The cards are still the compact
+      // .spot-slide cards from Build 153 (cover art on the left,
+      // condensed info on the right), and tapping a card's cover,
+      // title or "Album info" button carries data-tape-idx into the
+      // same detail pop-up as a grid card; Play uses the same
+      // data-play-idx path as the pop-up's Play button.
       (function buildFeatured(){
-        var trackEl = document.getElementById('featTrack');
-        var dotsEl = document.getElementById('featDots');
+        var flipEl = document.getElementById('featFlip');
+        var faceA = document.getElementById('featFaceA');
+        var faceB = document.getElementById('featFaceB');
+        var scene = document.getElementById('featScene');
         var prevBtn = document.getElementById('featPrev');
         var nextBtn = document.getElementById('featNext');
         var section = document.getElementById('featuredCard');
-        if (!trackEl || !section) return;
+        if (!flipEl || !faceA || !section) return;
         var FEATURED_ORDER = [
           { artist: 'Quavo', title: 'QRÖMELIFE' },
           { artist: 'Lil Durk', title: 'Deep Thoughts' },
@@ -3009,19 +3145,7 @@
           }
         });
         if (!picks.length){ section.style.display = 'none'; return; }
-        // Build 153: Featured slides are built exactly like the
-        // Tape Spotlight and Artist Spotlight slides — the same
-        // compact .spot-slide card: cover art on the left
-        // (.spot-cover-btn), condensed info on the right
-        // (.spot-body): tape title, artist and ONE short line
-        // (first highlight, or the opening of the tape's own
-        // description, trimmed short — the same line the
-        // spotlight carousels use). No full description
-        // paragraph, no multi-item highlights list, no stream
-        // note and no large "Album info & tracklist" layout:
-        // the actions are the spotlight's compact Play /
-        // Album info / Download row.
-        var slideHTML = picks.map(function(x, n){
+        var slidesHTML = picks.map(function(x, n){
           var t = x.t;
           var idx = x.i;
           var kind = streamKind(t);
@@ -3062,214 +3186,46 @@
               '</div>' +
             '</div></article>';
         });
-        // Build 153: the track is looped exactly like the Tape
-        // Spotlight and Artist Spotlight carousels — the real
-        // slides go in first, then a clone of the last slide is
-        // placed in front and a clone of the first slide behind.
-        // The rotation steps onto a clone when it runs past
-        // either end, then hops — with the transition off, so
-        // nothing visibly moves — to the matching real slide
-        // (see step / settle below). The loop is continual: it
-        // never jerks back to the start.
-        trackEl.innerHTML = slideHTML.join('');
-        var featSlides = Array.prototype.slice.call(trackEl.children);
-        if (featSlides.length > 1){
-          var lastClone = featSlides[featSlides.length - 1].cloneNode(true);
-          lastClone.setAttribute('aria-hidden', 'true');
-          lastClone.setAttribute('data-feat-clone', '1');
-          var firstClone = featSlides[0].cloneNode(true);
-          firstClone.setAttribute('aria-hidden', 'true');
-          firstClone.setAttribute('data-feat-clone', '1');
-          trackEl.insertBefore(lastClone, featSlides[0]);
-          trackEl.appendChild(firstClone);
+        if (slidesHTML.length < 2){
+          if (prevBtn) prevBtn.style.display = 'none';
+          if (nextBtn) nextBtn.style.display = 'none';
         }
-        if (dotsEl){
-          dotsEl.innerHTML = picks.map(function(x, n){
-            return '<button type="button" class="feat-dot" data-feat-dot="' + n + '" aria-label="Featured tape ' + (n + 1) + ' of ' + picks.length + ': ' + esc(x.t.title) + '" aria-current="' + (n === 0 ? 'true' : 'false') + '"></button>';
-          }).join('');
-        }
-        // Build 150: pos is the track position, clones included —
-        // with more than one pick, real slides sit at positions
-        // 1..N, position 0 is the clone of the last slide and
-        // position N+1 is the clone of the first. cur is the
-        // visitor-facing slide number the dots follow. settle()
-        // performs the invisible hop off a clone onto the real
-        // slide, so stepping past either end looks like the
-        // rotation simply keeps going around.
-        var N = picks.length;
-        var pos = N > 1 ? 1 : 0;
-        var cur = 0;
-        var timer = null;
-        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        function render(animate){
-          if (animate){
-            trackEl.style.transition = '';
-          } else {
-            trackEl.style.transition = 'none';
-          }
-          trackEl.style.transform = 'translateX(-' + (pos * 100) + '%)';
-          if (!animate){
-            void trackEl.offsetWidth;
-            trackEl.style.transition = '';
-          }
-          if (dotsEl){
-            dotsEl.querySelectorAll('[data-feat-dot]').forEach(function(d){
-              d.setAttribute('aria-current', parseInt(d.getAttribute('data-feat-dot'), 10) === cur ? 'true' : 'false');
-            });
-          }
-        }
-        function settle(){
-          if (N < 2) return;
-          if (pos === 0){ pos = N; render(false); }
-          else if (pos === N + 1){ pos = 1; render(false); }
-        }
-        function step(dir){
-          if (N < 2) return;
-          settle();
-          pos += dir;
-          cur = (((pos - 1) % N) + N) % N;
-          render(true);
-          window.setTimeout(settle, 700);
-        }
-        function goTo(n){
-          if (N < 2){ cur = 0; render(false); return; }
-          settle();
-          cur = ((n % N) + N) % N;
-          pos = cur + 1;
-          render(true);
-        }
-        trackEl.addEventListener('transitionend', function(e){
-          if (e.propertyName === 'transform') settle();
+        makeFlipTile({
+          flip: flipEl, faceA: faceA, faceB: faceB, scene: scene,
+          count: slidesHTML.length,
+          htmlFor: function(i){ return slidesHTML[i]; },
+          prev: prevBtn, next: nextBtn
         });
-        function start(){
-          if (reduceMotion || picks.length < 2 || timer) return;
-          timer = window.setInterval(function(){
-            if (document.hidden) return;
-            if (section.classList.contains('is-hidden')) return;
-            if (document.body.classList.contains('modal-open')) return;
-            step(1);
-          }, 7000);
-        }
-        function stop(){
-          if (timer){ window.clearInterval(timer); timer = null; }
-        }
-        function restart(){ stop(); start(); }
-        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
-        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
-        if (dotsEl){
-          dotsEl.addEventListener('click', function(e){
-            var d = e.target && e.target.closest ? e.target.closest('[data-feat-dot]') : null;
-            if (!d) return;
-            goTo(parseInt(d.getAttribute('data-feat-dot'), 10));
-            restart();
-          });
-        }
-        // Build 117: swipe / drag the carousel itself. A finger
-        // swipe on a phone or a mouse drag on desktop moves
-        // through the featured tapes alongside the arrows, dots
-        // and the auto-rotation: the slide follows the drag
-        // live, letting go past ~40px (or a fifth of the width)
-        // settles on the next or previous tape, a shorter drag
-        // snaps back, and restart() starts the 7-second
-        // auto-rotation again after every swipe so it resumes
-        // on its own. The handlers hang off the window while a
-        // drag is live (never setPointerCapture on the
-        // viewport), so a plain tap on a slide's cover, title
-        // or buttons still lands on those buttons exactly as
-        // before; a drag that does move suppresses the click
-        // it would otherwise fire on release, so swiping past
-        // a tape never opens it by accident. Vertical drags
-        // are left alone — with touch-action:pan-y (see the
-        // carousel CSS) the browser keeps them for scrolling
-        // the page.
-        var featViewport = document.getElementById('featViewport') || section.querySelector('.feat-viewport');
-        if (featViewport && window.PointerEvent){
-          var dragX = null, dragY = null, dragDX = 0, dragOn = false, featSuppressClick = false;
-          function featDragMove(e){
-            if (dragX === null) return;
-            var dx = e.clientX - dragX;
-            var dy = e.clientY - dragY;
-            if (!dragOn && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){
-              dragOn = true;
-              stop();
-              featViewport.classList.add('is-dragging');
-              trackEl.style.transition = 'none';
-            }
-            if (dragOn){
-              dragDX = dx;
-              trackEl.style.transform = 'translateX(calc(-' + (pos * 100) + '% + ' + dx + 'px))';
-            }
-          }
-          function featDragEnd(){
-            window.removeEventListener('pointermove', featDragMove);
-            if (dragX === null) return;
-            var wasOn = dragOn;
-            var dx = dragDX;
-            dragX = null; dragY = null; dragDX = 0; dragOn = false;
-            featViewport.classList.remove('is-dragging');
-            trackEl.style.transition = '';
-            if (!wasOn) return;
-            featSuppressClick = true;
-            window.setTimeout(function(){ featSuppressClick = false; }, 400);
-            var w = featViewport.clientWidth || 0;
-            var threshold = Math.max(40, w * 0.18);
-            if (dx <= -threshold) step(1);
-            else if (dx >= threshold) step(-1);
-            else render(true);
-            restart();
-          }
-          featViewport.addEventListener('pointerdown', function(e){
-            if (picks.length < 2 || dragX !== null) return;
-            if (e.button !== undefined && e.button !== 0) return;
-            settle();
-            dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragOn = false;
-            window.addEventListener('pointermove', featDragMove);
-            window.addEventListener('pointerup', featDragEnd, { once: true });
-            window.addEventListener('pointercancel', featDragEnd, { once: true });
-          });
-          featViewport.addEventListener('click', function(e){
-            if (featSuppressClick){ e.preventDefault(); e.stopPropagation(); }
-          }, true);
-          featViewport.addEventListener('dragstart', function(e){ e.preventDefault(); });
-        }
-        section.addEventListener('pointerenter', stop);
-        section.addEventListener('pointerleave', start);
-        section.addEventListener('focusin', stop);
-        section.addEventListener('focusout', start);
-        render(false);
-        start();
       })();
 
-      // ——— Tape Spotlight carousel (Build 150) ———
-      // The four Tape Spotlight write-ups used to sit in a static
-      // grid below "How streaming & downloading works". The
-      // section is a carousel now and sits above that section.
-      // It loops exactly like the featured carousel: a clone of
-      // the last slide in front and a clone of the first slide
-      // behind, steps onto a clone at either end, then an
-      // invisible hop to the matching real slide — a continual
-      // rotation that never snaps back to the start. It
-      // auto-advances every 7 seconds and pauses on hover /
-      // focus, while the tape pop-up is open, and for
-      // reduced-motion settings; arrows, dots and swipe all
-      // work. Build 151: the slides are no longer the four
-        // static write-ups — fillSpotSlides below picks a random
-        // handful of streamable tapes from the live catalog on
-        // every page load and builds compact cover-art cards.
+      // ——— Tape Spotlight flip tile (Build 161) ———
+      // The set is still a fresh random handful of tapes drawn
+      // from the live catalog on every page load (Build 151) —
+      // the randomness is deliberate: it exposes visitors to
+      // tapes they would not otherwise find. Only the movement
+      // changed in Build 161: the sliding carousel (track,
+      // clones, dots, 7-second auto-rotation) is now a single
+      // flip tile — one card front and center, flipping in 3D
+      // through this visit's random set on a swipe or the
+      // arrows beside it, wrapping from the last tape back to
+      // the first. The cards are unchanged: streamable Archive
+      // tapes only, so every card carries its real cover art
+      // and a working Play button — cover, title, artist and
+      // one short line (first highlight, or the opening of the
+      // tape's own description, trimmed short). Tapping the
+      // cover, title or "Album info" rides data-tape-idx into
+      // the tape pop-up, Play rides data-play-idx, exactly as
+      // the carousel's cards did.
       (function buildSpotlightCarousel(){
         var section = document.getElementById('spotlights');
-        var trackEl = document.getElementById('spotcTrack');
-        var viewport = document.getElementById('spotcViewport');
-        var dotsEl = document.getElementById('spotcDots');
+        var flipEl = document.getElementById('spotcFlip');
+        var faceA = document.getElementById('spotcFaceA');
+        var faceB = document.getElementById('spotcFaceB');
+        var scene = document.getElementById('spotcScene');
         var prevBtn = document.getElementById('spotcPrev');
         var nextBtn = document.getElementById('spotcNext');
-        if (!section || !trackEl || !viewport) return;
-        // Build 151: a different random set of mixtapes on every
-        // page load — streamable Archive tapes only, so every
-        // card carries its real cover art and a working Play
-        // button. Each card is compact: cover, title, artist
-        // and one short line (first highlight, or the opening
-        // of the tape's own description, trimmed short).
+        if (!section || !flipEl || !faceA) return;
+        var spotHTMLs = [];
         (function fillSpotSlides(){
           if (typeof TAPES === 'undefined' || !TAPES || !TAPES.length) return;
           var pool = [];
@@ -3280,7 +3236,7 @@
             var sj = Math.floor(Math.random() * (si + 1));
             var swp = pool[si]; pool[si] = pool[sj]; pool[sj] = swp;
           }
-          trackEl.innerHTML = pool.slice(0, 6).map(function(idx){
+          spotHTMLs = pool.slice(0, 6).map(function(idx){
             var t = TAPES[idx];
             var coverImg = coverImgHTML(t);
             var line = '';
@@ -3311,155 +3267,19 @@
                   '<a class="btn btn-dl" href="' + esc(t.dl ? t.dl.url : t.url) + '" target="_blank" rel="noopener">' + esc(t.btn || '↓ Download') + '</a>' +
                 '</div>' +
               '</div></article>';
-          }).join('');
+          });
         })();
-        var slides = Array.prototype.slice.call(trackEl.children);
-        var N = slides.length;
-        if (!N) return;
-        if (N > 1){
-          var lastClone = slides[N - 1].cloneNode(true);
-          lastClone.setAttribute('aria-hidden', 'true');
-          lastClone.setAttribute('data-spotc-clone', '1');
-          var firstClone = slides[0].cloneNode(true);
-          firstClone.setAttribute('aria-hidden', 'true');
-          firstClone.setAttribute('data-spotc-clone', '1');
-          trackEl.insertBefore(lastClone, slides[0]);
-          trackEl.appendChild(firstClone);
+        if (!spotHTMLs.length) return;
+        if (spotHTMLs.length < 2){
+          if (prevBtn) prevBtn.style.display = 'none';
+          if (nextBtn) nextBtn.style.display = 'none';
         }
-        var pos = N > 1 ? 1 : 0;
-        var cur = 0;
-        var timer = null;
-        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        if (dotsEl){
-          dotsEl.innerHTML = slides.map(function(s, n){
-            var h = s.querySelector('h3');
-            var name = h ? h.textContent : ('Spotlight ' + (n + 1));
-            return '<button type="button" class="feat-dot" data-spotc-dot="' + n + '" aria-label="Tape spotlight ' + (n + 1) + ' of ' + N + ': ' + esc(name) + '" aria-current="' + (n === 0 ? 'true' : 'false') + '"></button>';
-          }).join('');
-        }
-        function render(animate){
-          if (animate){
-            trackEl.style.transition = '';
-          } else {
-            trackEl.style.transition = 'none';
-          }
-          trackEl.style.transform = 'translateX(-' + (pos * 100) + '%)';
-          if (!animate){
-            void trackEl.offsetWidth;
-            trackEl.style.transition = '';
-          }
-          if (dotsEl){
-            dotsEl.querySelectorAll('[data-spotc-dot]').forEach(function(d){
-              d.setAttribute('aria-current', parseInt(d.getAttribute('data-spotc-dot'), 10) === cur ? 'true' : 'false');
-            });
-          }
-        }
-        function settle(){
-          if (N < 2) return;
-          if (pos === 0){ pos = N; render(false); }
-          else if (pos === N + 1){ pos = 1; render(false); }
-        }
-        function step(dir){
-          if (N < 2) return;
-          settle();
-          pos += dir;
-          cur = (((pos - 1) % N) + N) % N;
-          render(true);
-          window.setTimeout(settle, 700);
-        }
-        function goTo(n){
-          if (N < 2){ cur = 0; render(false); return; }
-          settle();
-          cur = ((n % N) + N) % N;
-          pos = cur + 1;
-          render(true);
-        }
-        trackEl.addEventListener('transitionend', function(e){
-          if (e.propertyName === 'transform') settle();
+        makeFlipTile({
+          flip: flipEl, faceA: faceA, faceB: faceB, scene: scene,
+          count: spotHTMLs.length,
+          htmlFor: function(i){ return spotHTMLs[i]; },
+          prev: prevBtn, next: nextBtn
         });
-        function start(){
-          if (reduceMotion || N < 2 || timer) return;
-          timer = window.setInterval(function(){
-            if (document.hidden) return;
-            if (document.body.classList.contains('modal-open')) return;
-            step(1);
-          }, 7000);
-        }
-        function stop(){
-          if (timer){ window.clearInterval(timer); timer = null; }
-        }
-        function restart(){ stop(); start(); }
-        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
-        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
-        if (dotsEl){
-          dotsEl.addEventListener('click', function(e){
-            var d = e.target && e.target.closest ? e.target.closest('[data-spotc-dot]') : null;
-            if (!d) return;
-            goTo(parseInt(d.getAttribute('data-spotc-dot'), 10));
-            restart();
-          });
-        }
-        // Swipe / drag, mirroring the featured carousel: the
-        // slide follows the drag live, letting go past ~40px
-        // (or a fifth of the width) settles on the next or
-        // previous spotlight, a shorter drag snaps back, and a
-        // real drag suppresses the click it would otherwise
-        // fire so swiping never taps a button by accident.
-        if (window.PointerEvent){
-          var dragX = null, dragY = null, dragDX = 0, dragOn = false, spotSuppressClick = false;
-          function spotDragMove(e){
-            if (dragX === null) return;
-            var dx = e.clientX - dragX;
-            var dy = e.clientY - dragY;
-            if (!dragOn && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){
-              dragOn = true;
-              stop();
-              viewport.classList.add('is-dragging');
-              trackEl.style.transition = 'none';
-            }
-            if (dragOn){
-              dragDX = dx;
-              trackEl.style.transform = 'translateX(calc(-' + (pos * 100) + '% + ' + dx + 'px))';
-            }
-          }
-          function spotDragEnd(){
-            window.removeEventListener('pointermove', spotDragMove);
-            if (dragX === null) return;
-            var wasOn = dragOn;
-            var dx = dragDX;
-            dragX = null; dragY = null; dragDX = 0; dragOn = false;
-            viewport.classList.remove('is-dragging');
-            trackEl.style.transition = '';
-            if (!wasOn) return;
-            spotSuppressClick = true;
-            window.setTimeout(function(){ spotSuppressClick = false; }, 400);
-            var w = viewport.clientWidth || 0;
-            var threshold = Math.max(40, w * 0.18);
-            if (dx <= -threshold) step(1);
-            else if (dx >= threshold) step(-1);
-            else render(true);
-            restart();
-          }
-          viewport.addEventListener('pointerdown', function(e){
-            if (N < 2 || dragX !== null) return;
-            if (e.button !== undefined && e.button !== 0) return;
-            settle();
-            dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragOn = false;
-            window.addEventListener('pointermove', spotDragMove);
-            window.addEventListener('pointerup', spotDragEnd, { once: true });
-            window.addEventListener('pointercancel', spotDragEnd, { once: true });
-          });
-          viewport.addEventListener('click', function(e){
-            if (spotSuppressClick){ e.preventDefault(); e.stopPropagation(); }
-          }, true);
-          viewport.addEventListener('dragstart', function(e){ e.preventDefault(); });
-        }
-        section.addEventListener('pointerenter', stop);
-        section.addEventListener('pointerleave', start);
-        section.addEventListener('focusin', stop);
-        section.addEventListener('focusout', start);
-        render(false);
-        start();
       })();
 
       // ——— Streaming player ———
@@ -4527,27 +4347,29 @@
         }
       })();
 
-      // ——— Artist Spotlight carousel (Build 152; Nipsey Hussle spotlight added in Build 154) ———
-      // Built exactly like the Tape Spotlight carousel: compact
-      // cards (small cover on the left, condensed info on the
-      // right), a clone of the last slide in front and a clone of
-      // the first slide behind for a seamless continual loop,
-      // arrows, dots and swipe, auto-rotating every 7 seconds and
-      // pausing on hover / focus, while the tape pop-up is open,
-      // and for reduced-motion settings. Each slide spotlights a
-      // top artist through one of their tapes: the tape's real
-      // cover art (see tapeCoverSrc), the artist's name, the tape
-      // title and one short line. Play rides data-play-idx and the
-      // cover / title / Album info buttons ride data-tape-idx,
-      // exactly like the tape cards.
+      // ——— Artist Spotlight flip tile (Build 161; Nipsey Hussle spotlight added in Build 154) ———
+      // The artist set is unchanged: each pick spotlights a top
+      // artist through one of their tapes, resolved against
+      // TAPES at runtime by artist + title (with a best-cover
+      // fallback per artist) — the tape's real cover art, the
+      // artist's name, the tape title and one short line. Only
+      // the movement changed in Build 161: the sliding carousel
+      // (track, clones, dots, 7-second auto-rotation) is now a
+      // single flip tile — one artist card front and center,
+      // flipping in 3D to the next artist on a swipe or the
+      // arrows beside it, wrapping from the last back to the
+      // first. Play rides data-play-idx and the cover / title /
+      // Album info buttons ride data-tape-idx, exactly like
+      // the tape cards.
       (function buildArtistCarousel(){
         var section = document.getElementById('spotlight');
-        var trackEl = document.getElementById('artistTrack');
-        var viewport = document.getElementById('artistViewport');
-        var dotsEl = document.getElementById('artistDots');
+        var flipEl = document.getElementById('artistFlip');
+        var faceA = document.getElementById('artistFaceA');
+        var faceB = document.getElementById('artistFaceB');
+        var scene = document.getElementById('artistScene');
         var prevBtn = document.getElementById('artistPrev');
         var nextBtn = document.getElementById('artistNext');
-        if (!section || !trackEl || !viewport) return;
+        if (!section || !flipEl || !faceA) return;
         function resolve(artist, title){
           for (var i = 0; i < TAPES.length; i++){
             var t = TAPES[i];
@@ -4586,7 +4408,7 @@
           if (p && !usedIdx[p.i]){ usedIdx[p.i] = 1; picks.push({ name: w.name, t: p.t, i: p.i }); }
         });
         if (!picks.length){ section.style.display = 'none'; return; }
-        trackEl.innerHTML = picks.map(function(x){
+        var slidesHTML = picks.map(function(x){
           var t = x.t, idx = x.i;
           var kind = streamKind(t);
           var coverImg = coverImgHTML(t);
@@ -4620,152 +4442,17 @@
                 '<a class="btn btn-dl" href="' + esc(t.dl ? t.dl.url : t.url) + '" target="_blank" rel="noopener">' + esc(t.btn || '↓ Download') + '</a>' +
               '</div>' +
             '</div></article>';
-        }).join('');
-        var slides = Array.prototype.slice.call(trackEl.children);
-        var N = slides.length;
-        if (!N) return;
-        if (N > 1){
-          var lastClone = slides[N - 1].cloneNode(true);
-          lastClone.setAttribute('aria-hidden', 'true');
-          lastClone.setAttribute('data-artist-clone', '1');
-          var firstClone = slides[0].cloneNode(true);
-          firstClone.setAttribute('aria-hidden', 'true');
-          firstClone.setAttribute('data-artist-clone', '1');
-          trackEl.insertBefore(lastClone, slides[0]);
-          trackEl.appendChild(firstClone);
-        }
-        var pos = N > 1 ? 1 : 0;
-        var cur = 0;
-        var timer = null;
-        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        if (dotsEl){
-          dotsEl.innerHTML = picks.map(function(x, n){
-            return '<button type="button" class="feat-dot" data-artist-dot="' + n + '" aria-label="Artist spotlight ' + (n + 1) + ' of ' + N + ': ' + esc(x.name) + '" aria-current="' + (n === 0 ? 'true' : 'false') + '"></button>';
-          }).join('');
-        }
-        function render(animate){
-          if (animate){
-            trackEl.style.transition = '';
-          } else {
-            trackEl.style.transition = 'none';
-          }
-          trackEl.style.transform = 'translateX(-' + (pos * 100) + '%)';
-          if (!animate){
-            void trackEl.offsetWidth;
-            trackEl.style.transition = '';
-          }
-          if (dotsEl){
-            dotsEl.querySelectorAll('[data-artist-dot]').forEach(function(d){
-              d.setAttribute('aria-current', parseInt(d.getAttribute('data-artist-dot'), 10) === cur ? 'true' : 'false');
-            });
-          }
-        }
-        function settle(){
-          if (N < 2) return;
-          if (pos === 0){ pos = N; render(false); }
-          else if (pos === N + 1){ pos = 1; render(false); }
-        }
-        function step(dir){
-          if (N < 2) return;
-          settle();
-          pos += dir;
-          cur = (((pos - 1) % N) + N) % N;
-          render(true);
-          window.setTimeout(settle, 700);
-        }
-        function goTo(n){
-          if (N < 2){ cur = 0; render(false); return; }
-          settle();
-          cur = ((n % N) + N) % N;
-          pos = cur + 1;
-          render(true);
-        }
-        trackEl.addEventListener('transitionend', function(e){
-          if (e.propertyName === 'transform') settle();
         });
-        function start(){
-          if (reduceMotion || N < 2 || timer) return;
-          timer = window.setInterval(function(){
-            if (document.hidden) return;
-            if (document.body.classList.contains('modal-open')) return;
-            step(1);
-          }, 7000);
+        if (slidesHTML.length < 2){
+          if (prevBtn) prevBtn.style.display = 'none';
+          if (nextBtn) nextBtn.style.display = 'none';
         }
-        function stop(){
-          if (timer){ window.clearInterval(timer); timer = null; }
-        }
-        function restart(){ stop(); start(); }
-        if (prevBtn) prevBtn.addEventListener('click', function(){ step(-1); restart(); });
-        if (nextBtn) nextBtn.addEventListener('click', function(){ step(1); restart(); });
-        if (dotsEl){
-          dotsEl.addEventListener('click', function(e){
-            var d = e.target && e.target.closest ? e.target.closest('[data-artist-dot]') : null;
-            if (!d) return;
-            goTo(parseInt(d.getAttribute('data-artist-dot'), 10));
-            restart();
-          });
-        }
-        // Swipe / drag, mirroring the tape spotlight carousel:
-        // the slide follows the drag live, letting go past ~40px
-        // (or a fifth of the width) settles on the next or
-        // previous artist, a shorter drag snaps back, and a real
-        // drag suppresses the click it would otherwise fire so
-        // swiping never taps a button by accident.
-        if (window.PointerEvent){
-          var dragX = null, dragY = null, dragDX = 0, dragOn = false, artSuppressClick = false;
-          function artDragMove(e){
-            if (dragX === null) return;
-            var dx = e.clientX - dragX;
-            var dy = e.clientY - dragY;
-            if (!dragOn && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){
-              dragOn = true;
-              stop();
-              viewport.classList.add('is-dragging');
-              trackEl.style.transition = 'none';
-            }
-            if (dragOn){
-              dragDX = dx;
-              trackEl.style.transform = 'translateX(calc(-' + (pos * 100) + '% + ' + dx + 'px))';
-            }
-          }
-          function artDragEnd(){
-            window.removeEventListener('pointermove', artDragMove);
-            if (dragX === null) return;
-            var wasOn = dragOn;
-            var dx = dragDX;
-            dragX = null; dragY = null; dragDX = 0; dragOn = false;
-            viewport.classList.remove('is-dragging');
-            trackEl.style.transition = '';
-            if (!wasOn) return;
-            artSuppressClick = true;
-            window.setTimeout(function(){ artSuppressClick = false; }, 400);
-            var w = viewport.clientWidth || 0;
-            var threshold = Math.max(40, w * 0.18);
-            if (dx <= -threshold) step(1);
-            else if (dx >= threshold) step(-1);
-            else render(true);
-            restart();
-          }
-          viewport.addEventListener('pointerdown', function(e){
-            if (N < 2 || dragX !== null) return;
-            if (e.button !== undefined && e.button !== 0) return;
-            settle();
-            dragX = e.clientX; dragY = e.clientY; dragDX = 0; dragOn = false;
-            window.addEventListener('pointermove', artDragMove);
-            window.addEventListener('pointerup', artDragEnd, { once: true });
-            window.addEventListener('pointercancel', artDragEnd, { once: true });
-          });
-          viewport.addEventListener('click', function(e){
-            if (artSuppressClick){ e.preventDefault(); e.stopPropagation(); }
-          }, true);
-          viewport.addEventListener('dragstart', function(e){ e.preventDefault(); });
-        }
-        section.addEventListener('pointerenter', stop);
-        section.addEventListener('pointerleave', start);
-        section.addEventListener('focusin', stop);
-        section.addEventListener('focusout', start);
-        render(false);
-        start();
+        makeFlipTile({
+          flip: flipEl, faceA: faceA, faceB: faceB, scene: scene,
+          count: slidesHTML.length,
+          htmlFor: function(i){ return slidesHTML[i]; },
+          prev: prevBtn, next: nextBtn
+        });
       })();
 
       // ——— Build 148 homepage sections: the Newest mini-grid,
@@ -4785,24 +4472,44 @@
         if (newestEl){
           newestEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); }).slice(0, 6));
         }
-        // Build 160: Popular Artists — the old chip row is now a
-        // single flip tile. Each face carries a representative
-        // tape cover from the catalog for that name: the first
-        // catalog match (same title / artist / genre / shelf
-        // fields the search itself reads) that has real cover
-        // art, else the first match, else the gold-bubble-letter
-        // fallback panel naming the term itself. Swiping the
-        // tile or tapping the Prev / Next arrows beside it flips
-        // the card a half-turn to the next name in the same
-        // twelve-term order, wrapping from the last back to the
-        // first; there is NO auto-flip. Tapping the tile itself
-        // still runs that name's catalog search through the same
-        // [data-search-term] delegated handler the chips used —
-        // the tile's attribute is updated on every flip, so the
-        // search stays correct on every face, wrap included.
+        // Build 161: Popular Artists — the flip tile from Build
+        // 160, but the fixed twelve-name list is gone. Every
+        // page load now draws a DIFFERENT set of ten artists at
+        // random from a pool of the catalog's biggest artists:
+        // the top 40 headliners by tape count, counted live from
+        // TAPES (the name billed before the "·" on each tape;
+        // "Various Artists" compilations are not an artist and
+        // never enter the pool). Each face carries a
+        // representative tape cover from the catalog for that
+        // name: the first catalog match (same title / artist /
+        // genre / shelf fields the search itself reads) that has
+        // real cover art, else the first match, else the
+        // gold-bubble-letter fallback panel naming the artist
+        // itself. Swiping the tile or tapping the Prev / Next
+        // arrows beside it flips the card a half-turn to the next
+        // name in this visit's set, wrapping from the last back
+        // to the first; there is NO auto-flip. Tapping the tile
+        // itself still runs that name's catalog search through
+        // the same [data-search-term] delegated handler the chips
+        // used — the tile's attribute is updated on every flip,
+        // so the search stays correct on every face, wrap
+        // included.
         var popEl = document.getElementById('secPopularArtists');
         if (popEl){
-          var popTerms = ['Lil Wayne', 'Gucci Mane', 'DJ Screw', 'Nas', 'Pop Smoke', 'King Von', 'Dedication', 'DJ Drama', 'Future', 'Young Dolph', 'June 27th', 'drill'];
+          var popCounts = {};
+          TAPES.forEach(function(t){
+            var head = String(t.artist || '').split('·')[0].trim();
+            if (!head || /^various artists$/i.test(head)) return;
+            popCounts[head] = (popCounts[head] || 0) + 1;
+          });
+          var popPool = Object.keys(popCounts).sort(function(a, b){
+            return popCounts[b] - popCounts[a];
+          }).slice(0, 40);
+          for (var psi = popPool.length - 1; psi > 0; psi--){
+            var psj = Math.floor(Math.random() * (psi + 1));
+            var psw = popPool[psi]; popPool[psi] = popPool[psj]; popPool[psj] = psw;
+          }
+          var popTerms = popPool.slice(0, 10);
           var popTile = document.getElementById('popTile');
           var popFlip = document.getElementById('popFlip');
           var popFaceA = document.getElementById('popFaceA');
@@ -4856,9 +4563,14 @@
               '<span class="pop-tile-name">' + esc(term) + '</span>';
           }
           var popIdx = 0, popRot = 0, popFlipped = false;
-          if (popFaceA) popFaceA.innerHTML = popFaceHTML(popTerms[0]);
-          if (popFaceB) popFaceB.innerHTML = popFaceHTML(popTerms[1]);
+          if (popFaceA && popTerms.length) popFaceA.innerHTML = popFaceHTML(popTerms[0]);
+          if (popFaceB && popTerms.length > 1) popFaceB.innerHTML = popFaceHTML(popTerms[1]);
+          if (popTile && popTerms.length){
+            popTile.setAttribute('data-search-term', popTerms[0]);
+            popTile.setAttribute('aria-label', 'Search the catalog for ' + popTerms[0]);
+          }
           function popGo(dir){
+            if (popTerms.length < 2) return;
             popIdx = (popIdx + dir + popTerms.length) % popTerms.length;
             var target = popFlipped ? popFaceA : popFaceB;
             if (target) target.innerHTML = popFaceHTML(popTerms[popIdx]);
@@ -4894,19 +4606,23 @@
             popTile.addEventListener('dragstart', function(e){ e.preventDefault(); });
           }
         }
-        // Build 159: the radio playlists are square picture tiles
-        // in one swipe row (the chip grid is gone). Each tile's art
-        // is a representative tape from that playlist's own radio
-        // pool — the first pool tape carrying real cover art, else
-        // the first pool tape — laid over the styled fallback
-        // cover, whose panel names the playlist itself. Tapping a
-        // tile still runs through the [data-radio-shelf] handler
-        // below into startRadioPlaylist, exactly as the chips did.
-        // The row scrolls sideways (native swipe); the head arrows
-        // step it one tile at a time. No auto-rotation.
-        var radioTrackEl = document.getElementById('radioTrack');
-        var radioViewport = document.getElementById('radioViewport');
-        if (radioTrackEl){
+        // Build 161: the radio playlists are one flip tile — the
+        // Build 159 sideways swipe row of five tiles is gone. One
+        // square picture tile front and center flips in 3D
+        // through the five playlists on a swipe or the arrows
+        // beside it, wrapping from the last back to the first;
+        // no auto-flip. Each tile's art is still a representative
+        // tape from that playlist's own radio pool — the first
+        // pool tape carrying real cover art, else the first pool
+        // tape — laid over the styled fallback cover, whose
+        // panel names the playlist itself. Tapping a tile still
+        // runs through the [data-radio-shelf] handler below into
+        // startRadioPlaylist, exactly as the row did.
+        var radioFlipEl = document.getElementById('radioFlip');
+        var radioFaceA = document.getElementById('radioFaceA');
+        var radioFaceB = document.getElementById('radioFaceB');
+        var radioScene = document.getElementById('radioScene');
+        if (radioFlipEl && radioFaceA){
           var radioPlaylists = [
             { shelf: '', name: 'Every Crate Shuffle' },
             { shelf: 'Dirty South', name: 'Dirty South Ride-Out' },
@@ -4927,7 +4643,7 @@
             }
             return firstInPool;
           }
-          radioTrackEl.innerHTML = radioPlaylists.map(function(p){
+          var radioTileHTMLs = radioPlaylists.map(function(p){
             var t = radioTileTape(p.shelf || null);
             var fb = t ? shelfCoverClass(t) : shelfCoverClass({ shelf: p.shelf });
             var colorCls = t ? t.color : 'c-gold';
@@ -4939,19 +4655,14 @@
               '</span>' +
               '<span class="radio-tile-name">' + esc(p.name) + '</span>' +
             '</button>';
-          }).join('');
-          var radioPrevBtn = document.getElementById('radioPrev');
-          var radioNextBtn = document.getElementById('radioNext');
-          function radioStep(dir){
-            if (!radioViewport) return;
-            var tile = radioTrackEl.querySelector('.radio-tile');
-            var step = tile ? tile.offsetWidth + 12 : 170;
-            var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-            try { radioViewport.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' }); }
-            catch (e) { radioViewport.scrollLeft += dir * step; }
-          }
-          if (radioPrevBtn) radioPrevBtn.addEventListener('click', function(){ radioStep(-1); });
-          if (radioNextBtn) radioNextBtn.addEventListener('click', function(){ radioStep(1); });
+          });
+          makeFlipTile({
+            flip: radioFlipEl, faceA: radioFaceA, faceB: radioFaceB, scene: radioScene,
+            count: radioTileHTMLs.length,
+            htmlFor: function(i){ return radioTileHTMLs[i]; },
+            prev: document.getElementById('radioPrev'),
+            next: document.getElementById('radioNext')
+          });
         }
         function runHomeSearch(text){
           if (q) q.value = text;
