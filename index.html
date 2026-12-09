@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="159" />
+    <meta name="build-version" content="160" />
     <meta name="catalog-tapes" content="9505" />
     <script>
       (function () {
-        var BUILD = '159';
+        var BUILD = '160';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -850,7 +850,7 @@
 
       /* Build 155: The Messiah Speaks — every post carries a News or
          Feature tag, the full page filters by chip (All / Beefs /
-         New Drops / Headlines, styled like the Top Searches chips)
+         New Drops / Headlines, styled like the filter chips)
          and pages 20 posts at a time, and a small round ✕ closes
          the page — never a big bar button. */
       .post-tag{ display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; padding:3px 9px; border-radius:999px; margin:0 0 7px; vertical-align:middle; }
@@ -1163,7 +1163,7 @@
 
       /* Build 148: LiveMixtapes-style split — the home page is one
          page of sections (featured carousel, newest / popular /
-         featured picks, top tracks, top artists, top searches,
+         featured picks, top tracks, top artists, popular artists,
          radio playlists, the Journal and a 20-tape Mixtapes preview
          with a See all link); the catalog, every crate page, search
          results and the Browse views run on true pagination — 20
@@ -1385,6 +1385,43 @@
         .radio-tile-name{ font-size:.82rem; }
       }
 
+      /* ——— Build 160: Popular Artists flip tile ———
+         The old quick-search chip row is now ONE square picture
+         tile front and center, flanked by the Prev / Next arrows.
+         The tile is a real 3D card flip: two faces back to back
+         inside a perspective scene, and the script rotates the
+         inner card a half-turn per step, loading the incoming
+         artist onto whichever face is turning away. It never
+         auto-flips — only a swipe on the tile or an arrow tap
+         moves it. Each face mirrors the radio tiles: a
+         representative tape cover over the gold-bubble-letter
+         fallback panel, with the artist / term name under the
+         art. Tapping the tile itself runs that name's catalog
+         search, exactly as the chips did. */
+      .pop-stage{ display:flex; align-items:center; justify-content:center; gap:14px; margin-top:16px; }
+      .pop-scene{ perspective:1000px; width:min(248px, 58vw); flex:0 1 auto; }
+      .pop-tile{ display:block; width:100%; background:none; border:0; padding:0; margin:0;
+        cursor:pointer; font:inherit; color:inherit; -webkit-tap-highlight-color:rgba(233,188,79,.3);
+        touch-action:pan-y; }
+      .pop-tile:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:10px; }
+      .pop-flip{ display:block; position:relative; width:100%; aspect-ratio:9/10;
+        transform-style:preserve-3d; transition:transform .55s ease; }
+      @media (prefers-reduced-motion: reduce){ .pop-flip{ transition:none; } }
+      .pop-face{ position:absolute; inset:0; display:flex; flex-direction:column; gap:8px;
+        background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px;
+        box-shadow:var(--shadow); backface-visibility:hidden; -webkit-backface-visibility:hidden;
+        transition:border-color .18s ease, box-shadow .18s ease; }
+      .pop-face-b{ transform:rotateY(180deg); }
+      .pop-tile:hover .pop-face, .pop-tile:focus-visible .pop-face{ border-color:var(--gold); box-shadow:0 0 14px rgba(233,188,79,.35), var(--shadow); }
+      .pop-face .pop-art{ width:100%; aspect-ratio:1/1; padding:10px; border-radius:6px; }
+      .pop-face .pop-art .ctitle{ font-size:1.12rem; line-height:1.3; }
+      .pop-tile-name{ font-weight:800; font-size:.95rem; line-height:1.25; text-align:center; padding:0 2px 2px; }
+      @media (max-width:760px){
+        .pop-stage{ gap:10px; }
+        .pop-face .pop-art .ctitle{ font-size:1rem; }
+        .pop-tile-name{ font-size:.88rem; }
+      }
+
       /* ——— Build 151 ———
          1) Top Tracks shows the artist under each song title
             (.rank-main / .rank-artist); Top Artists drops the
@@ -1576,7 +1613,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,505</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,160</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 159 · 9,505 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 160 · 9,505 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1663,10 +1700,21 @@
           </div>
           <div class="hot-grid" id="hotTrack"></div>
         </section>
-        <section class="home-sec" aria-label="Top searches">
-          <div class="home-sec-head"><h2>Top Searches</h2></div>
-          <p class="home-sec-sub">The names and tapes people dig for first. Tap one to run the search across the whole catalog.</p>
-          <div class="search-chips" id="secTopSearches"></div>
+        <section class="home-sec" aria-label="Popular artists">
+          <div class="home-sec-head"><h2>Popular Artists</h2></div>
+          <p class="home-sec-sub">Fan favorites from the catalog. Tap a tile to run the search.</p>
+          <div class="pop-stage" id="secPopularArtists">
+            <button type="button" class="feat-arrow" id="popPrev" aria-label="Previous popular artist">‹</button>
+            <div class="pop-scene">
+              <button type="button" class="pop-tile" id="popTile" data-search-term="Lil Wayne" aria-label="Search the catalog for Lil Wayne">
+                <span class="pop-flip" id="popFlip">
+                  <span class="pop-face pop-face-a" id="popFaceA"></span>
+                  <span class="pop-face pop-face-b" id="popFaceB"></span>
+                </span>
+              </button>
+            </div>
+            <button type="button" class="feat-arrow" id="popNext" aria-label="Next popular artist">›</button>
+          </div>
         </section>
         <section class="stories spotlight" id="spotlight" aria-label="Artist spotlights">
           <div class="spotc-head">
@@ -2061,7 +2109,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 159 · Updated December 9, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 160 · Updated December 9, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -4720,8 +4768,8 @@
         start();
       })();
 
-      // ——— Build 148 homepage sections: the Newest mini-grid, Top
-      // Searches and the radio playlists, all built from the live
+      // ——— Build 148 homepage sections: the Newest mini-grid,
+      // Popular Artists and the radio playlists, all built from the live
       // catalog. (Build 155: Popular, the duplicate Featured grid,
       // Top Tracks and Top Artists are gone — Hot Right Now sits in
       // Popular's old spot, and the radio playlists are picture
@@ -4737,12 +4785,114 @@
         if (newestEl){
           newestEl.innerHTML = cards(TAPES.slice().sort(function(a, b){ return (b.year || 0) - (a.year || 0) || (b.tracks || 0) - (a.tracks || 0); }).slice(0, 6));
         }
-        var tsEl = document.getElementById('secTopSearches');
-        if (tsEl){
-          var terms = ['Lil Wayne', 'Gucci Mane', 'DJ Screw', 'Nas', 'Pop Smoke', 'King Von', 'Dedication', 'DJ Drama', 'Future', 'Young Dolph', 'June 27th', 'drill'];
-          tsEl.innerHTML = terms.map(function(term){
-            return '<button type="button" class="chip" data-search-term="' + esc(term) + '">' + esc(term) + '</button>';
-          }).join('');
+        // Build 160: Popular Artists — the old chip row is now a
+        // single flip tile. Each face carries a representative
+        // tape cover from the catalog for that name: the first
+        // catalog match (same title / artist / genre / shelf
+        // fields the search itself reads) that has real cover
+        // art, else the first match, else the gold-bubble-letter
+        // fallback panel naming the term itself. Swiping the
+        // tile or tapping the Prev / Next arrows beside it flips
+        // the card a half-turn to the next name in the same
+        // twelve-term order, wrapping from the last back to the
+        // first; there is NO auto-flip. Tapping the tile itself
+        // still runs that name's catalog search through the same
+        // [data-search-term] delegated handler the chips used —
+        // the tile's attribute is updated on every flip, so the
+        // search stays correct on every face, wrap included.
+        var popEl = document.getElementById('secPopularArtists');
+        if (popEl){
+          var popTerms = ['Lil Wayne', 'Gucci Mane', 'DJ Screw', 'Nas', 'Pop Smoke', 'King Von', 'Dedication', 'DJ Drama', 'Future', 'Young Dolph', 'June 27th', 'drill'];
+          var popTile = document.getElementById('popTile');
+          var popFlip = document.getElementById('popFlip');
+          var popFaceA = document.getElementById('popFaceA');
+          var popFaceB = document.getElementById('popFaceB');
+          function popTileTape(term){
+            var needle = term.toLowerCase();
+            // Representative tape for a name, picked the way the
+            // search itself reads the catalog (whole-word matches
+            // via queryMatchesText), best billing first: a tape
+            // the name headlines, then any tape billing it, then
+            // a title match (Dedication, June 27th), then any
+            // field match (drill, via genre). Inside each pass the
+            // first tape with real cover art wins, else the first
+            // match — its fallback panel still names the tape.
+            var passes = [
+              function(t){
+                var seg = String(t.artist || '').split('·')[0].trim().toLowerCase();
+                if (seg.indexOf(needle) !== 0) return false;
+                var j = needle.length;
+                return j >= seg.length || !/[a-z0-9]/.test(seg.charAt(j));
+              },
+              function(t){ return queryMatchesText(String(t.artist || '').toLowerCase(), needle); },
+              function(t){ return queryMatchesText(String(t.title || '').toLowerCase(), needle); },
+              function(t){
+                var hay = (t.title + ' ' + t.artist + ' ' + t.genre + ' ' + t.shelf + ' ' + (t.eraLabel || '')).toLowerCase();
+                return queryMatchesText(hay, needle);
+              }
+            ];
+            for (var p = 0; p < passes.length; p++){
+              var firstMatch = null;
+              for (var i = 0; i < TAPES.length; i++){
+                var t = TAPES[i];
+                if (!passes[p](t)) continue;
+                if (!firstMatch) firstMatch = t;
+                if (tapeCoverSrc(t)) return t;
+              }
+              if (firstMatch) return firstMatch;
+            }
+            return null;
+          }
+          function popFaceHTML(term){
+            var t = popTileTape(term);
+            var fb = t ? shelfCoverClass(t) : 'fb-south';
+            var colorCls = t ? t.color : 'c-gold';
+            var img = t ? coverImgHTML(t) : '';
+            var panel = t
+              ? '<span class="ctitle" style="display:block;">' + esc(t.title) + '</span><span class="cartist" style="display:block;">' + esc(t.artist) + '</span>'
+              : '<span class="ctitle" style="display:block;">' + esc(term) + '</span>';
+            return '<span class="pop-art cover ' + colorCls + ' ' + fb + '">' + img +
+              '<span class="fb-panel">' + panel + '</span></span>' +
+              '<span class="pop-tile-name">' + esc(term) + '</span>';
+          }
+          var popIdx = 0, popRot = 0, popFlipped = false;
+          if (popFaceA) popFaceA.innerHTML = popFaceHTML(popTerms[0]);
+          if (popFaceB) popFaceB.innerHTML = popFaceHTML(popTerms[1]);
+          function popGo(dir){
+            popIdx = (popIdx + dir + popTerms.length) % popTerms.length;
+            var target = popFlipped ? popFaceA : popFaceB;
+            if (target) target.innerHTML = popFaceHTML(popTerms[popIdx]);
+            popRot += dir * 180;
+            if (popFlip) popFlip.style.transform = 'rotateY(' + popRot + 'deg)';
+            popFlipped = !popFlipped;
+            if (popTile){
+              popTile.setAttribute('data-search-term', popTerms[popIdx]);
+              popTile.setAttribute('aria-label', 'Search the catalog for ' + popTerms[popIdx]);
+            }
+          }
+          var popPrevBtn = document.getElementById('popPrev');
+          var popNextBtn = document.getElementById('popNext');
+          if (popPrevBtn) popPrevBtn.addEventListener('click', function(){ popGo(-1); });
+          if (popNextBtn) popNextBtn.addEventListener('click', function(){ popGo(1); });
+          if (popTile){
+            var popStartX = null, popSuppress = false;
+            popTile.addEventListener('pointerdown', function(e){ popStartX = e.clientX; });
+            window.addEventListener('pointerup', function(e){
+              if (popStartX === null) return;
+              var dx = e.clientX - popStartX;
+              popStartX = null;
+              if (Math.abs(dx) >= 42){
+                popSuppress = true;
+                popGo(dx < 0 ? 1 : -1);
+                window.setTimeout(function(){ popSuppress = false; }, 350);
+              }
+            });
+            popTile.addEventListener('pointercancel', function(){ popStartX = null; });
+            popTile.addEventListener('click', function(e){
+              if (popSuppress){ e.preventDefault(); e.stopPropagation(); popSuppress = false; }
+            }, true);
+            popTile.addEventListener('dragstart', function(e){ e.preventDefault(); });
+          }
         }
         // Build 159: the radio playlists are square picture tiles
         // in one swipe row (the chip grid is gone). Each tile's art
@@ -5783,7 +5933,7 @@
 
         // ——— Build 155: The Messiah Speaks — the full page filters
         // by chip (All / Beefs / New Drops / Headlines, styled like
-        // the Top Searches chips) and pages 20 posts at a time with
+        // the filter chips) and pages 20 posts at a time with
         // page numbers at the bottom, same as the catalog; the
         // small ✕ in its header closes back to the catalog. The
         // homepage preview stays tap-to-expand only. ———
