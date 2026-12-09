@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="158" />
+    <meta name="build-version" content="159" />
     <meta name="catalog-tapes" content="9505" />
     <script>
       (function () {
-        var BUILD = '158';
+        var BUILD = '159';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -1350,6 +1350,41 @@
       @media (prefers-reduced-motion: reduce){ .spotc-track{ transition:none; } }
       .spotc-track .story{ flex:0 0 100%; min-width:0; }
 
+      /* ——— Build 159: Messiah Music Radio playlist tiles ———
+         The five radio playlists are square picture tiles in one
+         sideways swipe row (the Build 148 chip grid is gone). The
+         row scrolls natively — touch swipe on a phone, the two
+         feat-arrow buttons in the section head step it on any
+         screen — and it never auto-rotates: these are controls
+         the visitor taps, not a showcase. Each tile's art is a
+         representative tape cover from that playlist's pool laid
+         over the site's styled fallback cover, whose panel names
+         the playlist in gold bubble letters; the playlist name
+         also sits under the art, and tapping the tile loads the
+         playlist into the bottom player through the same
+         [data-radio-shelf] handler the chips used. */
+      .radio-viewport{ overflow-x:auto; overflow-y:hidden; border-radius:10px; margin-top:2px;
+        scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .radio-viewport::-webkit-scrollbar{ display:none; }
+      .radio-track{ display:flex; gap:12px; padding:2px; }
+      .radio-tile{ flex:0 0 auto; width:158px; scroll-snap-align:start; display:flex; flex-direction:column; gap:8px;
+        background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px;
+        box-shadow:var(--shadow); cursor:pointer; font:inherit; color:inherit; text-align:left;
+        -webkit-tap-highlight-color:rgba(233,188,79,.3); transition:border-color .18s ease, box-shadow .18s ease; }
+      .radio-tile:hover, .radio-tile:focus-visible{ border-color:var(--gold); box-shadow:0 0 14px rgba(233,188,79,.35), var(--shadow); }
+      .radio-tile:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+      .radio-tile .radio-art{ width:100%; aspect-ratio:1/1; padding:10px; border-radius:6px; }
+      .radio-tile .radio-art .ctitle{ font-size:1.02rem; line-height:1.3; }
+      .radio-play-badge{ position:absolute; right:8px; bottom:8px; z-index:3; width:34px; height:34px; border-radius:50%;
+        background:rgba(5,2,0,.78); border:1.5px solid var(--gold); color:var(--gold);
+        display:flex; align-items:center; justify-content:center; font-size:.8rem; padding-left:2px; }
+      .radio-tile-name{ font-weight:800; font-size:.88rem; line-height:1.25; padding:0 2px 2px; }
+      @media (max-width:760px){
+        .radio-tile{ width:136px; }
+        .radio-tile .radio-art .ctitle{ font-size:.9rem; }
+        .radio-tile-name{ font-size:.82rem; }
+      }
+
       /* ——— Build 151 ———
          1) Top Tracks shows the artist under each song title
             (.rank-main / .rank-artist); Top Artists drops the
@@ -1541,7 +1576,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,505</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,160</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 158 · 9,505 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 159 · 9,505 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1663,14 +1698,15 @@
           <div class="feat-dots" id="spotcDots" aria-label="Choose a tape spotlight"></div>
         </section>
         <section class="home-sec" aria-label="Messiah Music Radio playlists">
-          <div class="home-sec-head"><h2>Messiah Music Radio — Playlists</h2></div>
+          <div class="home-sec-head spotc-head"><h2>Messiah Music Radio — Playlists</h2>
+            <div class="feat-nav">
+              <button type="button" class="feat-arrow" id="radioPrev" aria-label="Previous radio playlists">‹</button>
+              <button type="button" class="feat-arrow" id="radioNext" aria-label="Next radio playlists">›</button>
+            </div>
+          </div>
           <p class="home-sec-sub">Press play and the radio shuffles random songs from that crate's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
-          <div class="search-chips radio-chips">
-            <button type="button" class="chip" data-radio-shelf="">▶ Every Crate Shuffle</button>
-            <button type="button" class="chip" data-radio-shelf="Dirty South">▶ Dirty South Ride-Out</button>
-            <button type="button" class="chip" data-radio-shelf="East Coast">▶ East Coast Classics</button>
-            <button type="button" class="chip" data-radio-shelf="R&amp;B">▶ R&amp;B Slow Jam Session</button>
-            <button type="button" class="chip" data-radio-shelf="Party / Dance">▶ Party / Dance Floor</button>
+          <div class="radio-viewport" id="radioViewport">
+            <div class="radio-track" id="radioTrack"></div>
           </div>
         </section>
         <section class="home-sec" aria-label="The Messiah Speaks">
@@ -1833,7 +1869,7 @@
         <ul>
           <li><strong>The files are big.</strong> One tape runs roughly 50–150 MB as a ZIP of MP3s. Saving even a crate of favourites could eat gigabytes of phone storage, so offline needs a proper “saved tapes” library — save a tape, see how much space it's using, delete it when you're done — not just a switch.</li>
           <li><strong>The browser guards that storage.</strong> A web page doesn't get a permanent locker on your phone. Browsers cap how much a site can store and can clear it out when storage runs low or the site isn't visited for a while — so a saved tape could quietly vanish, and the site would have to detect that and say so honestly instead of promising music that isn't there.</li>
-          <li><strong>It needs machinery this page doesn't have.</strong> Real offline takes a background worker that downloads each track, stores it, checks it arrived whole, and serves it back to the player with no network — plus keeping that in step with a catalog of 4,843 tapes that changes with every sweep. Lock-screen controls, by comparison, are one standard phone feature switched on for the player that already exists.</li>
+          <li><strong>It needs machinery this page doesn't have.</strong> Real offline takes a background worker that downloads each track, stores it, checks it arrived whole, and serves it back to the player with no network — plus keeping that in step with a catalog of 9,505 tapes that changes with every sweep. Lock-screen controls, by comparison, are one standard phone feature switched on for the player that already exists.</li>
           <li><strong>The music isn't this site's to copy around.</strong> Every tape lives on the Archive and streams from there. Downloading copies into the site's own storage to re-serve offline is a different thing from linking to the Archive — the way the Download button already works — and it isn't a step to take quietly.</li>
         </ul>
         <p>So for now there is no offline mode — but you are not stuck. The <strong>Download</strong> button on any tape grabs its ZIP from the Archive or its download page; once it's on your phone it plays in whatever music app you already use, with no internet at all. That is real offline listening today, through your own player. A built-in “save for offline” crate stays on the list for later — it is a project of its own, not a toggle.</p>
@@ -2025,7 +2061,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 158 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,505</span> tapes · <span id="footerTrackCount">179,160</span> tracks</strong> · Build 159 · Updated December 9, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,505, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -4688,7 +4724,8 @@
       // Searches and the radio playlists, all built from the live
       // catalog. (Build 155: Popular, the duplicate Featured grid,
       // Top Tracks and Top Artists are gone — Hot Right Now sits in
-      // Popular's old spot, and the radio playlists are chips.) Card
+      // Popular's old spot, and the radio playlists are picture
+      // tiles in a swipe row since Build 159.) Card
       // clicks open the tape pop-up through the same delegated
       // [data-tape-idx] handler as the main grid; song / artist /
       // search rows run a real search through render(). ———
@@ -4706,6 +4743,65 @@
           tsEl.innerHTML = terms.map(function(term){
             return '<button type="button" class="chip" data-search-term="' + esc(term) + '">' + esc(term) + '</button>';
           }).join('');
+        }
+        // Build 159: the radio playlists are square picture tiles
+        // in one swipe row (the chip grid is gone). Each tile's art
+        // is a representative tape from that playlist's own radio
+        // pool — the first pool tape carrying real cover art, else
+        // the first pool tape — laid over the styled fallback
+        // cover, whose panel names the playlist itself. Tapping a
+        // tile still runs through the [data-radio-shelf] handler
+        // below into startRadioPlaylist, exactly as the chips did.
+        // The row scrolls sideways (native swipe); the head arrows
+        // step it one tile at a time. No auto-rotation.
+        var radioTrackEl = document.getElementById('radioTrack');
+        var radioViewport = document.getElementById('radioViewport');
+        if (radioTrackEl){
+          var radioPlaylists = [
+            { shelf: '', name: 'Every Crate Shuffle' },
+            { shelf: 'Dirty South', name: 'Dirty South Ride-Out' },
+            { shelf: 'East Coast', name: 'East Coast Classics' },
+            { shelf: 'R&B', name: 'R&B Slow Jam Session' },
+            { shelf: 'Party / Dance', name: 'Party / Dance Floor' }
+          ];
+          function radioTileTape(shelf){
+            var firstInPool = null;
+            for (var i = 0; i < TAPES.length; i++){
+              var t = TAPES[i];
+              if (shelf && t.shelf !== shelf) continue;
+              if (!tapeIdFromUrl(t.url)) continue;
+              var songs = (typeof TRACKLISTS !== 'undefined' && TRACKLISTS) ? TRACKLISTS[i] : null;
+              if (!songs || !songs.length) continue;
+              if (!firstInPool) firstInPool = t;
+              if (tapeCoverSrc(t)) return t;
+            }
+            return firstInPool;
+          }
+          radioTrackEl.innerHTML = radioPlaylists.map(function(p){
+            var t = radioTileTape(p.shelf || null);
+            var fb = t ? shelfCoverClass(t) : shelfCoverClass({ shelf: p.shelf });
+            var colorCls = t ? t.color : 'c-gold';
+            var img = t ? coverImgHTML(t) : '';
+            return '<button type="button" class="radio-tile" data-radio-shelf="' + esc(p.shelf) + '" aria-label="Play the ' + esc(p.name) + ' playlist on Messiah Music Radio">' +
+              '<span class="radio-art cover ' + colorCls + ' ' + fb + '">' + img +
+                '<span class="fb-panel"><span class="ctitle" style="display:block;">' + esc(p.name) + '</span></span>' +
+                '<span class="radio-play-badge" aria-hidden="true">▶</span>' +
+              '</span>' +
+              '<span class="radio-tile-name">' + esc(p.name) + '</span>' +
+            '</button>';
+          }).join('');
+          var radioPrevBtn = document.getElementById('radioPrev');
+          var radioNextBtn = document.getElementById('radioNext');
+          function radioStep(dir){
+            if (!radioViewport) return;
+            var tile = radioTrackEl.querySelector('.radio-tile');
+            var step = tile ? tile.offsetWidth + 12 : 170;
+            var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            try { radioViewport.scrollBy({ left: dir * step, behavior: reduce ? 'auto' : 'smooth' }); }
+            catch (e) { radioViewport.scrollLeft += dir * step; }
+          }
+          if (radioPrevBtn) radioPrevBtn.addEventListener('click', function(){ radioStep(-1); });
+          if (radioNextBtn) radioNextBtn.addEventListener('click', function(){ radioStep(1); });
         }
         function runHomeSearch(text){
           if (q) q.value = text;
