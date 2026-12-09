@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="156" />
+    <meta name="build-version" content="157" />
     <meta name="catalog-tapes" content="9500" />
     <script>
       (function () {
-        var BUILD = '156';
+        var BUILD = '157';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -40,7 +40,7 @@
           var seen = null;
           try { seen = window.localStorage.getItem('mm-build'); } catch (e) {}
           try { window.localStorage.setItem('mm-build', BUILD); } catch (e) {}
-          var hasVersionParam = /[?&]v=156(?:&|#|$)/.test(window.location.search);
+          var hasVersionParam = /[?&]v=157(?:&|#|$)/.test(window.location.search);
           var stale = (seen && seen !== BUILD) || !hasVersionParam;
           if (stale) {
             var guard = null;
@@ -1544,7 +1544,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,500</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">179,081</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 156 · 9,500 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 157 · 9,500 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1951,7 +1951,7 @@
           </div>
         </article>
         </div>
-        <nav class="pager" id="journalPager" aria-label="The Messiah Speaks page numbers">
+        <nav class="pager" id="journalPager" aria-label="The Messiah Speaks pages">
           <p class="pager-info" id="journalPagerInfo" aria-live="polite"></p>
           <div class="pager-nums" id="journalPagerNums"></div>
         </nav>
@@ -2029,7 +2029,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 156 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,500</span> tapes · <span id="footerTrackCount">179,081</span> tracks</strong> · Build 157 · Updated December 5, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,500, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -4995,9 +4995,9 @@
         if (searching) label += ' \u00b7 Search: \u201c' + q.value.trim() + '\u201d';
         var total = visibleTotal();
         if (sliceMode){
-          countline.textContent = 'Home \u2014 the Mixtapes section below shows ' + mmPageShown + ' of ' + fmtNum(list.length) + ' tapes. \u201cSee all\u201d opens the full catalog, one page at a time.';
+          countline.textContent = 'Home \u2014 the Mixtapes section below shows ' + mmPageShown + ' of ' + fmtNum(list.length) + ' tapes. \u201cSee all\u201d opens the full catalog.';
         } else if (list.length > MM_PAGE_SIZE){
-          countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label + ' \u2014 page numbers are at the bottom';
+          countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label;
         } else if (list.length === total && !label){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Soulful Country';
         } else if (hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
