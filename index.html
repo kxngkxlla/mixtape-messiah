@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="167" />
+    <meta name="build-version" content="168" />
     <meta name="catalog-tapes" content="9567" />
     <script>
       (function () {
-        var BUILD = '167';
+        var BUILD = '168';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -1646,7 +1646,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,567</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">180,650</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 167 · 9,567 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 168 · 9,567 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -1698,7 +1698,8 @@
         <p class="filter-label" id="availabilityLabel">Availability</p>
         <div class="availability-row">
           <button type="button" class="chip chip-availability" id="hideSearchOnlyBtn" aria-pressed="false" aria-describedby="hideSearchOnlyNote">Hide search-only</button>
-          <span class="availability-note" id="hideSearchOnlyNote">Search-only tapes have no stream or download file yet — turn this on to see only tapes you can play or download here.</span>
+          <button type="button" class="chip chip-availability" id="streamOnlyBtn" aria-pressed="false" aria-describedby="hideSearchOnlyNote">Stream only</button>
+          <span class="availability-note" id="hideSearchOnlyNote">Search-only tapes have no stream or download file yet — hide them, or use Stream only for Audiomack, SoundCloud and Bandcamp stream cards.</span>
         </div>
         <p class="countline" id="countline" aria-live="polite"></p>
       </div>
@@ -1823,7 +1824,7 @@
       </nav>
       <div class="empty" id="empty">
         <h2>Nothing in that crate</h2>
-        <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Hide search-only, or try another artist, city, or song title.</p>
+        <p>No tapes match that combination. Try a different region, clear the Vet / New filter, turn off Hide search-only or Stream only, or try another artist, city, or song title.</p>
       </div>
 
       <section class="shelves shelf-directory" id="shelfDirectory" aria-label="Diggin' N Da Crates">
@@ -1972,7 +1973,7 @@
         <h3>The short version</h3>
         <p>Mixtape Messiah has no accounts, no sign-up, and no database of its own. The site itself collects no personal information about you and does not track you across the web. The one exception is advertising: this site is set up to serve ads through Google AdSense, and Google and its partners may use cookies to serve and personalize those ads, as explained in the <strong>Cookies</strong> and <strong>Advertising</strong> sections below.</p>
         <h3>What happens when you use the site</h3>
-        <p>Searching, filtering and sorting happen entirely in your browser, on this page — what you type into the search bar is never sent to or stored by Mixtape Messiah. Your filter choices (region, era, the Hide search-only toggle) live only in the page while it's open and are gone when you close it.</p>
+        <p>Searching, filtering and sorting happen entirely in your browser, on this page — what you type into the search bar is never sent to or stored by Mixtape Messiah. Your filter choices (region, era, the Hide search-only and Stream only toggles) live only in the page while it's open and are gone when you close it.</p>
         <h3>Cookies</h3>
         <p>Mixtape Messiah sets no cookies of its own and runs no analytics or tracking scripts. The page does keep one small note in your browser's local storage recording which build of the site you last loaded, purely so returning visitors are handed the newest copy of the page instead of a stale one. It holds no personal information and is never used for advertising.</p>
         <p>Third parties are different. When ads are served on this site, Google and other third-party ad vendors may place and read cookies in your browser, or use web beacons and similar technology, to serve and measure ads — including ads personalized to your interests, as described in the Advertising section below. The Internet Archive and any other site you visit from a link here may also set their own cookies under their own policies.</p>
@@ -2150,7 +2151,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,650</span> tracks</strong> · Build 167 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,650</span> tracks</strong> · Build 168 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2282,6 +2283,7 @@
       var activeEra = 'All';
       var searchCommitted = false;
       var hideSearchOnly = false;
+      var streamOnly = false;
       // Song-title search state for the current render: maps a tape's position
       // in TAPES to the track names that matched the query, and how many tapes
       // in the current results were found that way.
@@ -2324,13 +2326,29 @@
         return !!t && !t.dl && !t.stream && (t.format === 'Search Archive.org' || String(t.url || '').indexOf('/search?') !== -1);
       }
       var searchOnlyTotal = (window.MM && MM.totals) ? MM.totals.searchOnly : TAPES.filter(tapeIsSearchOnly).length;
+      // Build 168: Stream only is the stream-card lane on its own.
+      // Those cards are identified by the catalog format itself
+      // ("Audiomack · free stream", "SoundCloud · free stream" or
+      // "Bandcamp · free stream"), so download cards and search-only
+      // cards both stay out. Turning Stream only on also turns Hide
+      // search-only on; turning Hide search-only off clears Stream
+      // only, which keeps the two availability choices from ever
+      // contradicting each other.
+      function tapeIsStreamOnly(t){
+        return !!t && String(t.format || '').toLowerCase().indexOf('free stream') !== -1;
+      }
+      var streamOnlyTotal = TAPES.filter(tapeIsStreamOnly).length;
+      function tapeMatchesAvailability(t){
+        if (streamOnly) return tapeIsStreamOnly(t);
+        return !hideSearchOnly || !tapeIsSearchOnly(t);
+      }
       // Exact total of listed tracks across the whole catalog: sum every
       // tape's listed track count, including search-only cards where a
       // count is listed. Tapes with tracks: null have no listed count
       // and contribute 0. Computed live from TAPES, like the tape count,
       // so it stays correct as tapes are added.
       var totalTracks = (window.MM && MM.totals) ? MM.totals.tracks : TAPES.reduce(function(sum, t){ return sum + (typeof t.tracks === 'number' ? t.tracks : 0); }, 0);
-      function visibleTotal(){ return hideSearchOnly ? TAPES.length - searchOnlyTotal : TAPES.length; }
+      function visibleTotal(){ return streamOnly ? streamOnlyTotal : (hideSearchOnly ? TAPES.length - searchOnlyTotal : TAPES.length); }
       function fmtNum(n){ return n.toLocaleString('en-US'); }
       function updateHeroCounts(){
         var heroN = document.getElementById('heroTapeCount');
@@ -2354,13 +2372,13 @@
         if (footT) footT.textContent = fmtNum(totalTracks);
       }
 
-      // Shelf counts (respect the Hide search-only toggle)
+      // Shelf counts (respect the availability toggles)
       function updateShelfCounts(){
         document.querySelectorAll('[data-count-for]').forEach(function(el){
           var s = el.getAttribute('data-count-for');
           var mc = (window.MM && MM.shelfCounts) ? MM.shelfCounts[s] : null;
-          var n = mc ? (hideSearchOnly ? mc.n - mc.so : mc.n)
-            : TAPES.filter(function(t){ return t.shelf === s && (!hideSearchOnly || !tapeIsSearchOnly(t)); }).length;
+          var n = (mc && !streamOnly) ? (hideSearchOnly ? mc.n - mc.so : mc.n)
+            : TAPES.filter(function(t){ return t.shelf === s && tapeMatchesAvailability(t); }).length;
           el.textContent = n + (n === 1 ? ' tape' : ' tapes') + ' →';
         });
       }
@@ -4944,7 +4962,7 @@
         // sorted or searched lists page in place with buttons, so
         // a page click never drops the visitor's filter.
         var pure = false;
-        try { pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && sortSel && sortSel.value === 'shelf'; } catch(e){}
+        try { pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && !streamOnly && sortSel && sortSel.value === 'shelf'; } catch(e){}
         if (!pure) return null;
         if (activeShelf !== 'All') return '#shelf/' + encodeURIComponent(activeShelf) + '/';
         if (homeSlice) return null;
@@ -5027,7 +5045,7 @@
           // the tape's own link — a re-render must not stamp the
           // catalog / shelf address back over it.
           if (mmTapeHashOn) return;
-          var pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && sortSel && sortSel.value === 'shelf';
+          var pure = !q.value.trim() && activeEra === 'All' && !hideSearchOnly && !streamOnly && sortSel && sortSel.value === 'shelf';
           if (!pure) return;
           if (activeShelf !== 'All'){
             history.replaceState(null, '', '#shelf/' + encodeURIComponent(activeShelf) + (mmCurrentPage > 1 ? '/' + mmCurrentPage : ''));
@@ -5074,7 +5092,7 @@
         var list = TAPES.filter(function(t, idx){
           var okShelf = activeShelf === 'All' || t.shelf === activeShelf;
           var okEra = eraMatches(t);
-          var okAvail = !hideSearchOnly || !tapeIsSearchOnly(t);
+          var okAvail = tapeMatchesAvailability(t);
           if (!(okShelf && okEra && okAvail)) return false;
           if (!query) return true;
           // Artist rule: a name only matches where the artist actually is —
@@ -5110,12 +5128,12 @@
         // a shared address like #catalog/47 opens on page 47.
         var shelfSpecific = activeShelf !== 'All';
         var searching = searchCommitted && query !== '';
-        var isDefault = !shelfSpecific && activeEra === 'All' && !query && sortSel.value === 'shelf' && !hideSearchOnly;
+        var isDefault = !shelfSpecific && activeEra === 'All' && !query && sortSel.value === 'shelf' && !hideSearchOnly && !streamOnly;
         var sliceMode = isDefault && homeSlice;
         mmSliceActive = sliceMode;
         mmBrowseIndices = null;
         mmPageList = list;
-        var sig = [query, activeShelf, activeEra, sortSel.value, hideSearchOnly ? '1' : '0', sliceMode ? 'slice' : 'page'].join('|');
+        var sig = [query, activeShelf, activeEra, sortSel.value, hideSearchOnly ? '1' : '0', streamOnly ? '1' : '0', sliceMode ? 'slice' : 'page'].join('|');
         if (sig !== mmLastSig){ mmLastSig = sig; mmCurrentPage = 1; }
         if (mmPendingPage){ mmCurrentPage = mmPendingPage; mmPendingPage = 0; }
         if (sliceMode){
@@ -5169,7 +5187,8 @@
         if (activeShelf !== 'All') label += ' \u00b7 ' + activeShelf;
         if (activeEra === 'vet') label += ' \u00b7 Established Vets';
         if (activeEra === 'new') label += ' \u00b7 New & Upcoming';
-        if (hideSearchOnly) label += ' \u00b7 Search-only hidden';
+        if (streamOnly) label += ' \u00b7 Stream only';
+        else if (hideSearchOnly) label += ' \u00b7 Search-only hidden';
         if (searching) label += ' \u00b7 Search: \u201c' + q.value.trim() + '\u201d';
         var total = visibleTotal();
         if (sliceMode){
@@ -5178,7 +5197,9 @@
           countline.textContent = 'Page ' + mmCurrentPage + ' of ' + fmtNum(Math.ceil(list.length / MM_PAGE_SIZE)) + ' \u2014 showing ' + fmtNum(mmPageShown) + ' of ' + fmtNum(list.length) + ' tapes' + label;
         } else if (list.length === total && !label){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' tapes \u2014 every region, vets and new artists, plus R&B, Party / Dance, Reggae / Dancehall and Live';
-        } else if (hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
+        } else if (streamOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
+          countline.textContent = 'Showing all ' + fmtNum(list.length) + ' stream-only tapes \u2014 download and search-only tapes hidden';
+        } else if (!streamOnly && hideSearchOnly && list.length === total && activeShelf === 'All' && activeEra === 'All' && !searching){
           countline.textContent = 'Showing all ' + fmtNum(list.length) + ' streamable / downloadable tapes \u2014 ' + searchOnlyTotal + ' search-only hidden';
         } else {
           countline.textContent = 'Showing ' + fmtNum(list.length) + ' of ' + fmtNum(total) + ' tapes' + label;
@@ -5190,24 +5211,39 @@
       }
 
       var hideSearchOnlyBtn = document.getElementById('hideSearchOnlyBtn');
+      var streamOnlyBtn = document.getElementById('streamOnlyBtn');
       var hideSearchOnlyNote = document.getElementById('hideSearchOnlyNote');
-      function syncHideToggle(){
+      function syncAvailabilityToggles(){
         if (hideSearchOnlyBtn) hideSearchOnlyBtn.setAttribute('aria-pressed', hideSearchOnly ? 'true' : 'false');
+        if (streamOnlyBtn) streamOnlyBtn.setAttribute('aria-pressed', streamOnly ? 'true' : 'false');
         if (hideSearchOnlyNote){
-          hideSearchOnlyNote.textContent = hideSearchOnly
-            ? 'Hiding ' + searchOnlyTotal + ' search-only tapes — showing only tapes with a stream or download file.'
-            : searchOnlyTotal + ' of ' + fmtNum(TAPES.length) + ' tapes are search-only (no stream/download file yet). Turn this on to hide them.';
+          hideSearchOnlyNote.textContent = streamOnly
+            ? 'Showing ' + fmtNum(streamOnlyTotal) + ' stream-only tapes from Audiomack, SoundCloud and Bandcamp — download and search-only tapes are hidden.'
+            : (hideSearchOnly
+              ? 'Hiding ' + searchOnlyTotal + ' search-only tapes — showing only tapes with a stream or download file.'
+              : searchOnlyTotal + ' of ' + fmtNum(TAPES.length) + ' tapes are search-only (no stream/download file yet). Hide them, or use Stream only for the ' + fmtNum(streamOnlyTotal) + ' Audiomack, SoundCloud and Bandcamp stream cards.');
         }
+      }
+      function applyAvailabilityChange(){
+        syncAvailabilityToggles();
+        updateShelfCounts();
+        render();
       }
       if (hideSearchOnlyBtn){
         hideSearchOnlyBtn.addEventListener('click', function(){
           hideSearchOnly = !hideSearchOnly;
-          syncHideToggle();
-          updateShelfCounts();
-          render();
+          if (!hideSearchOnly) streamOnly = false;
+          applyAvailabilityChange();
         });
       }
-      syncHideToggle();
+      if (streamOnlyBtn){
+        streamOnlyBtn.addEventListener('click', function(){
+          streamOnly = !streamOnly;
+          if (streamOnly) hideSearchOnly = true;
+          applyAvailabilityChange();
+        });
+      }
+      syncAvailabilityToggles();
 
       q.addEventListener('input', function(){
         if (q.value.trim() === '') searchCommitted = false;
@@ -5574,7 +5610,7 @@
             else b.removeAttribute('aria-current');
           });
         }
-        function availOk(idx){ return !hideSearchOnly || !tapeIsSearchOnly(TAPES[idx]); }
+        function availOk(idx){ return tapeMatchesAvailability(TAPES[idx]); }
         function clearSearchState(){
           if (qEl) qEl.value = '';
           try { searchCommitted = false; songMatches = {}; songHitCount = 0; } catch(e){}
@@ -5865,7 +5901,7 @@
         if (browsePanelCloseBtn) browsePanelCloseBtn.addEventListener('click', closeBrowseBox);
 
         // Leaving the browse view: the standard controls (search box,
-        // sort, crate cards, era chips, hide-search-only, back button,
+        // sort, crate cards, era chips, availability toggles, back button,
         // Catalog link) hand the grid back to the normal render().
         function resetBrowseChrome(){
           if (!browseMode) return;
@@ -5884,7 +5920,7 @@
             return;
           }
           if (e.target.closest('.shelf-card') || e.target.closest('#eraChips') ||
-              e.target.closest('#hideSearchOnlyBtn') || e.target.closest('#backAllBtn')) resetBrowseChrome();
+              e.target.closest('#hideSearchOnlyBtn') || e.target.closest('#streamOnlyBtn') || e.target.closest('#backAllBtn')) resetBrowseChrome();
         });
         if (qEl) qEl.addEventListener('input', resetBrowseChrome);
         if (sortSel) sortSel.addEventListener('change', resetBrowseChrome);
