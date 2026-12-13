@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="169" />
+    <meta name="build-version" content="170" />
     <meta name="catalog-tapes" content="9567" />
     <script>
       (function () {
-        var BUILD = '169';
+        var BUILD = '170';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -213,7 +213,7 @@
       .chip[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
       .chip-era[aria-pressed="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
       .availability-row{ display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin-top:8px; }
-      .chip-availability[aria-pressed="true"]{ background:var(--teal); color:#06231f; border-color:var(--teal); }
+      .chip-availability[aria-pressed="true"]{ background:var(--gold); color:#241a02; border-color:#8a6508; }
       .availability-note{ font-size:.88rem; color:var(--muted); max-width:34rem; }
       .countline{ margin:12px 2px 0; font-size:.9rem; color:var(--muted); }
 
@@ -1646,7 +1646,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,567</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">180,672</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 169 · 9,567 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 170 · 9,567 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -2151,7 +2151,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,672</span> tracks</strong> · Build 169 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,672</span> tracks</strong> · Build 170 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2330,10 +2330,12 @@
       // Those cards are identified by the catalog format itself
       // ("Audiomack · free stream", "SoundCloud · free stream" or
       // "Bandcamp · free stream"), so download cards and search-only
-      // cards both stay out. Turning Stream only on also turns Hide
-      // search-only on; turning Hide search-only off clears Stream
-      // only, which keeps the two availability choices from ever
-      // contradicting each other.
+      // cards both stay out. Build 170: the two availability chips
+      // are independent toggles — switching one never changes the
+      // other. Stream only on shows stream cards alone whatever
+      // Hide search-only says; with Stream only off, Hide
+      // search-only drops the search-only cards; both off is the
+      // full catalog.
       function tapeIsStreamOnly(t){
         return !!t && String(t.format || '').toLowerCase().indexOf('free stream') !== -1;
       }
@@ -5232,14 +5234,12 @@
       if (hideSearchOnlyBtn){
         hideSearchOnlyBtn.addEventListener('click', function(){
           hideSearchOnly = !hideSearchOnly;
-          if (!hideSearchOnly) streamOnly = false;
           applyAvailabilityChange();
         });
       }
       if (streamOnlyBtn){
         streamOnlyBtn.addEventListener('click', function(){
           streamOnly = !streamOnly;
-          if (streamOnly) hideSearchOnly = true;
           applyAvailabilityChange();
         });
       }
