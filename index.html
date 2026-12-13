@@ -7,11 +7,11 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <meta name="build-version" content="170" />
+    <meta name="build-version" content="171" />
     <meta name="catalog-tapes" content="9567" />
     <script>
       (function () {
-        var BUILD = '170';
+        var BUILD = '171';
         function canonicalUrl() {
           return window.location.pathname + '?v=' + BUILD + window.location.hash;
         }
@@ -1646,7 +1646,7 @@
           <div class="hero-stats">
             <p class="hero-stats-row"><span class="hero-stat"><strong id="heroTapeCount">9,567</strong><span class="hero-stat-label">tapes in the crates</span></span><span class="hero-stat"><strong id="heroTrackCount">180,672</strong><span class="hero-stat-label">tracks total</span></span><span class="hero-stat"><strong>$0</strong><span class="hero-stat-label">every stream &amp; download</span></span></p>
             <span><a href="#support">Support the digging — tip jar &amp; indie spotlight ↓</a></span>
-            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 170 · 9,567 tapes</button></span>
+            <span><button type="button" class="fresh-copy-btn" onclick="window.mmFreshCopy && window.mmFreshCopy()">⟳ Get the latest copy — Build 171 · 9,567 tapes</button></span>
           </div>
           <p class="hero-count-note">The track total adds up the listed track count on every tape — including search-only cards where a count is listed. Tapes with no listed count add 0.</p>
         </div>
@@ -2151,7 +2151,7 @@
 
       <footer>
         <p class="foot-nav"><a href="#home" data-view-link="home">Catalog</a> · <a href="#about" data-view-link="about">About</a> · <a href="#journal" data-view-link="journal">The Messiah Speaks</a> · <a href="#privacy" data-view-link="privacy">Privacy Policy</a> · <a href="#dmca" data-view-link="dmca">Copyright &amp; Takedown</a> · <a href="#contact" data-view-link="contact">Contact</a> · <a href="#submit" data-view-link="submit">Submit Your Tape</a> · © 2026 Mixtape Messiah</p>
-        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,672</span> tracks</strong> · Build 170 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
+        <p>Current library: <strong><span id="footerTapeCount">9,567</span> tapes · <span id="footerTrackCount">180,672</span> tracks</strong> · Build 171 · Updated December 13, 2026. The track total adds up the listed track counts across all tapes, including search-only cards where a count is listed; tapes with no listed count add 0. If the number at the top of this page doesn't say 9,567, you're looking at an old copy — tap “Get the latest copy” at the top of the page.</p>
         <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
           <span class="ad-label">Advertisement</span>
           <p>Ad slot — footer. Google AdSense code goes here; no ads are loaded yet.</p>
@@ -2210,7 +2210,7 @@
 
         <script>
       /* ——— Build 147 catalog, split for GitHub Pages ———
-         The catalog data lives in data/chunk-01.js ... data/chunk-23.js,
+         The catalog data lives in data/chunk-01.js ... data/chunk-24.js,
          loaded in order below. This inline block only seeds the empty
          arrays, the totals/shelf counts, and the window.MM shim the
          main script already uses — nothing is fetched at runtime. */
@@ -2257,6 +2257,7 @@
     <script src="data/chunk-21.js"></script>
     <script src="data/chunk-22.js"></script>
     <script src="data/chunk-23.js"></script>
+    <script src="data/chunk-24.js"></script>
 
     <script>
       // Build 146: TAPES and TRACKLISTS come straight from the
@@ -2492,10 +2493,12 @@
         if (isZipUrl(t.url) && collectionIdFromUrl(t.url)) return 'zip';
         return 'search';
       }
-      // Cover art source (Build 152): a tape shows, in order — its own
-      // attached cover file (t.cover, a real album cover saved with
-      // the site for tapes whose Archive item can't serve one, like
-      // Quavo's QRÖMELIFE, whose Archive item went dark), then the
+      // Cover art source (Build 152, stream cards added in Build 171):
+      // a tape shows, in order — its own attached cover (t.cover: a
+      // real album cover saved with the site for tapes whose Archive
+      // item can't serve one, like Quavo's QRÖMELIFE, or, for stream
+      // cards, the cover art from the tape's own Audiomack, SoundCloud
+      // or Bandcamp page), then the
       // Archive image of an attached cover item (t.coverId, for tapes
       // like Lil Durk's Deep Thoughts whose Archive item is cover
       // art only), then its own Archive item's image when it has one.
@@ -2822,12 +2825,13 @@
           smLine = '<p class="song-match">♪ Song on this tape: ' + shownSongs + (sm.length > 2 ? ' <span class="more">+' + (sm.length - 2) + ' more</span>' : '') + '</p>';
         }
         var kind = streamKind(t);
-        // Cover art (Build 72, kept in Build 77): only a tape with its own
-        // Archive item (a details link) can show cover art — the Archive's
-        // own image for that exact item, laid over the graffiti-style
-        // fallback cover. ZIP-collection tapes and search-only cards keep
-        // the fallback. A wide waveform strip or a failed load is removed
-        // by the img handlers, so the fallback shows either way.
+        // Cover art (Build 72, stream cards added in Build 171): the
+        // tape's real cover — its attached cover (stream cards carry
+        // the art from their Audiomack, SoundCloud or Bandcamp page) or
+        // its Archive item's own image — laid over the graffiti-style
+        // fallback cover. Tapes with no real cover keep the fallback,
+        // and a wide waveform strip or a failed load is removed by the
+        // img handlers, so the fallback shows either way.
         var coverImg = coverImgHTML(t);
         var metaBits = [];
         if (t.year) metaBits.push(t.year);
