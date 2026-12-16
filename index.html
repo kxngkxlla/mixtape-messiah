@@ -1656,11 +1656,11 @@
         </div>
       </section>
 
-      <section class="featured-carousel" id="featuredCard" aria-label="Featured tapes — weekly picks">
+      <section class="featured-carousel" id="featuredCard" aria-label="Featured tapes — newest releases">
         <div class="feat-head spotc-head">
           <div>
             <h2><span class="feat-star" aria-hidden="true">★</span> Featured tapes</h2>
-            <p>The biggest recent releases on the site — starting with the most recent popular drop, rotating through the freshest mainstream tapes. Tap a cover to open the tape.</p>
+            <p>The newest mainstream releases in the crates — 2026 drops, front and center. Tap a cover to open the tape.</p>
           </div>
         </div>
         <div class="flip-stage">
@@ -3087,15 +3087,16 @@
         // For full Archive tapes the pop-up also carries the player
         // itself (see modalPlayerHTML below), so the player status
         // messages show here, not hidden in the bottom bar behind
-        // this pop-up. Build 109: the button-shaped "Streams here"
-        // pill that sat beside Play is gone — it looked tappable but
-        // did nothing, and read as a second Play button; the status
-        // box above the buttons carries the verdict on its own.
+        // this pop-up. Full Archive tapes carry no status box at
+        // all — the big green "Streams here" box is gone from every
+        // tape pop-up (Killa's call); the Play button and the
+        // in-pop-up player below say it on their own. The other
+        // kinds keep their status box, since those explain why a
+        // tape plays elsewhere or not yet.
         var streamStatus = '';
         var modalPlayerHTML = '';
         if (kind === 'details'){
           playBtn = '<button type="button" class="btn btn-play" data-play-idx="' + idx + '">▶ Play</button>';
-          streamStatus = '<div class="stream-status ss-here" role="status"><span class="ss-ico" aria-hidden="true">▶</span><span><strong>Streams here.</strong> Hit Play and this tape plays right on this page — the player is built into this pop-up below (the same player as the bar at the bottom of the page), streaming from the Internet Archive. Close the pop-up with the ✕ up top and it keeps playing down there — or hit <strong>Close</strong> in the player below to stop it. Lock your screen and it keeps playing there too: pause, skip and seek from your lock screen controls.</span></div>';
           modalPlayerHTML = '<div class="modal-player" id="modalPlayer">' +
             '<div class="player-inner">' +
               '<div class="player-meta"><strong id="mpTitle">' + esc(t.title) + '</strong><span id="mpArtist">' + esc(t.artist) + '</span><span class="p-status" id="mpStatus" aria-live="polite">Hit Play — this tape streams right here, from the Internet Archive.</span></div>' +
@@ -3347,30 +3348,20 @@
         return { go: go };
       }
 
-      // ——— Featured flip tile (Build 161; picks and order from Builds 78–81) ———
-      // Build 78 re-ranks the featured spot by popularity, not raw
-      // recency. Build 77 ranked the catalog newest-first and took the
-      // first tape from each shelf, which put Big Freedia's 2026 Jazz
-      // Fest set in the first slide purely for being the newest tape —
-      // See called that a specialized niche pick, not the face of the
-      // site. The rotation is now a fixed popular/mainstream order,
-      // resolved against TAPES at runtime by artist + title, so each
-      // pick's index, URL, track count and search-only flag always
-      // come from the live catalog entry. Build 81: the 2026 sweep
-      // added a newer popular mainstream release, so the first pick
-      // is Quavo's QRÖMELIFE (2026) — a full Archive tape, executive
-      // produced by Pharrell Williams — keeping the "Newest release"
-      // label. It rotates with Lil Durk's Deep Thoughts (2025), Wiz
-      // Khalifa's Kush & Orange Juice 15th Anniversary Edition (2025),
-      // The Game's Every Movie Needs A Trailer (2025) and Trap
-      // Dickey's The Ville (2026) — a mainstream trap release with a
-      // major-feature guest list (Key Glock, DaBaby, BigXthaPlug), so
-      // it fits the popular/mainstream rule even as a search-only
-      // card. Niche / alternative / specialized acts never feature:
-      // Big Freedia is excluded entirely (she stays in the catalog on
-      // the Party / Dance shelf), and other specialized picks — like
-      // the Diana Ross & The Supremes Motown soul blend — are
-      // deprioritized out of the rotation the same way.
+      // ——— Featured flip tile (Build 161; newest-release picks) ———
+      // The featured spot shows the newest mainstream releases in
+      // the catalog, ranked by release year (newest first) with
+      // track count as the tie-break, resolved against TAPES at
+      // runtime by artist + title so each pick's index, URL, track
+      // count and flags always come from the live catalog entry:
+      // Future's The Real Me (2026, 22 tracks) first, then the
+      // 2026 eighteen-track drops — T.I.'s Kill the King, Offset's
+      // GMFU, Don Toliver's Nitrous and Sexyy Red's Yo Favorite
+      // Trappa Favorite Rappa. Normal card size, mainstream only:
+      // niche / alternative / specialized acts never feature
+      // (Big Freedia stays excluded entirely; she remains in the
+      // catalog on the Party / Dance shelf). The Chosen Ones view
+      // carries the same picks in the same order.
       // Build 161: the sliding carousel (track, clones, dots,
       // 7-second auto-rotation) is now a single flip tile — one
       // featured card front and center, flipping in 3D to the next
@@ -3391,11 +3382,11 @@
         var section = document.getElementById('featuredCard');
         if (!flipEl || !faceA || !section) return;
         var FEATURED_ORDER = [
-          { artist: 'Quavo', title: 'QRÖMELIFE' },
-          { artist: 'Lil Durk', title: 'Deep Thoughts' },
-          { artist: 'Wiz Khalifa', title: 'Kush & Orange Juice (15th Anniversary Edition)' },
-          { artist: 'The Game', title: 'Every Movie Needs A Trailer' },
-          { artist: 'Trap Dickey', title: 'The Ville' }
+          { artist: 'Future', title: 'The Real Me' },
+          { artist: 'T.I.', title: 'Kill the King' },
+          { artist: 'Offset', title: 'GMFU' },
+          { artist: 'Don Toliver', title: 'Nitrous' },
+          { artist: 'Sexyy Red', title: 'Yo Favorite Trappa Favorite Rappa' }
         ];
         var FEATURED_EXCLUDED = /big freedia/i;
         var picks = [];
@@ -4894,7 +4885,7 @@
         // Build 161: the radio playlists are one flip tile — the
         // Build 159 sideways swipe row of five tiles is gone. One
         // square picture tile front and center flips in 3D
-        // through the five playlists on a swipe or the arrows
+        // through the nine playlists on a swipe or the arrows
         // beside it, wrapping from the last back to the first;
         // no auto-flip. Each tile's art is still a representative
         // tape from that playlist's own radio pool — the first
@@ -4902,7 +4893,11 @@
         // tape — laid over the styled fallback cover, whose
         // panel names the playlist itself. Tapping a tile still
         // runs through the [data-radio-shelf] handler below into
-        // startRadioPlaylist, exactly as the row did.
+        // startRadioPlaylist, exactly as the row did. The set
+        // covers every crate: Every Crate Shuffle plus Dirty
+        // South, East Coast, Midwest, West Coast, R&B, Reggae /
+        // Dancehall, Party / Dance and Live — nine playlists,
+        // each shuffling its own shelf's streamable tapes.
         var radioFlipEl = document.getElementById('radioFlip');
         var radioFaceA = document.getElementById('radioFaceA');
         var radioFaceB = document.getElementById('radioFaceB');
@@ -4912,8 +4907,12 @@
             { shelf: '', name: 'Every Crate Shuffle' },
             { shelf: 'Dirty South', name: 'Dirty South Ride-Out' },
             { shelf: 'East Coast', name: 'East Coast Classics' },
+            { shelf: 'Midwest', name: 'Midwest Motion' },
+            { shelf: 'West Coast', name: 'West Coast Classics' },
             { shelf: 'R&B', name: 'R&B Slow Jam Session' },
-            { shelf: 'Party / Dance', name: 'Party / Dance Floor' }
+            { shelf: 'Reggae / Dancehall', name: 'Reggae / Dancehall Heat' },
+            { shelf: 'Party / Dance', name: 'Party / Dance Floor' },
+            { shelf: 'Live', name: 'Live & Direct' }
           ];
           function radioTileTape(shelf){
             var firstInPool = null;
@@ -5551,11 +5550,11 @@
         // The Chosen Ones: the same picks, in the same order, as the
         // featured carousel (see buildFeatured in the main script).
         var FEATURED_ORDER = [
-          { artist: 'Quavo', title: 'QRÖMELIFE' },
-          { artist: 'Lil Durk', title: 'Deep Thoughts' },
-          { artist: 'Wiz Khalifa', title: 'Kush & Orange Juice (15th Anniversary Edition)' },
-          { artist: 'The Game', title: 'Every Movie Needs A Trailer' },
-          { artist: 'Trap Dickey', title: 'The Ville' }
+          { artist: 'Future', title: 'The Real Me' },
+          { artist: 'T.I.', title: 'Kill the King' },
+          { artist: 'Offset', title: 'GMFU' },
+          { artist: 'Don Toliver', title: 'Nitrous' },
+          { artist: 'Sexyy Red', title: 'Yo Favorite Trappa Favorite Rappa' }
         ];
         function featuredIndices(){
           var out = [];
@@ -5782,7 +5781,7 @@
         }
         function viewFeatured(){
           var idxs = featuredIndices().filter(availOk);
-          showGridView(idxs, 'The Chosen Ones', 'The same tapes as the featured carousel — the biggest recent releases on the site, in the same order.');
+          showGridView(idxs, 'The Chosen Ones', 'The same tapes as the featured carousel — the newest mainstream releases in the crates, in the same order.');
         }
         function vaultIndices(year){
           var idxs = [];
