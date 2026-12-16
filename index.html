@@ -621,7 +621,7 @@
       .stream-status.ss-away .ss-ico{ color:#ffd83d; }
       .stream-status.ss-none{ background:rgba(255,106,53,.12); border-color:var(--accent); color:#ffd9c7; }
       .stream-status.ss-none .ss-ico{ color:var(--accent); }
-      /* Build 155: the pop-up player wears the Messiah Music Radio
+      /* Build 155: the pop-up player wears the Legendary Radio
          player bar's exact layout — the same meta block, the same
          gold transport strip (Prev / Play / Next cluster, seek,
          time), the same action row (Tracks / On Archive / Close) —
@@ -1008,7 +1008,7 @@
       .nav-search-btn svg{ width:24px; height:24px; display:block; }
       @media (max-width:560px){
         /* Build 117: the nav wraps instead of forcing one row —
-           the renamed "Messiah Music Radio" button is wider than
+           the renamed "Legendary Radio" button is wider than
            the old "Radio" pill, and a forced single row would
            push the page sideways on a narrow phone. The button
            keeps its full size and tap target on the next line. */
@@ -1092,7 +1092,7 @@
         .nav-stack{ gap:8px; }
       }
       /* Radio queue (Build 117; compact in Build 118; 10-up in
-         Build 119): the queue lists Messiah Music Radio's
+         Build 119): the queue lists Legendary Radio's
          lined-up songs — the one playing now first, marked and
          lit gold, then the ten songs coming up in order, each
          row naming the song, the tape and the artist. Rows are
@@ -1119,7 +1119,7 @@
       #playerQueue li{ margin:2px 0; }
 
       /* Compact Radio bar (Build 118; smaller in Build 119):
-         while Messiah Music Radio is on, the bottom player bar
+         while Legendary Radio is on, the bottom player bar
          stays a small strip — the long lock-screen hint
          paragraph is hidden (the lock-screen controls
          themselves still work through the phone's media
@@ -1356,7 +1356,7 @@
       @media (prefers-reduced-motion: reduce){ .spotc-track{ transition:none; } }
       .spotc-track .story{ flex:0 0 100%; min-width:0; }
 
-      /* ——— Build 159: Messiah Music Radio playlist tiles ———
+      /* ——— Build 159: Legendary Radio playlist tiles ———
          The five radio playlists are square picture tiles in one
          sideways swipe row (the Build 148 chip grid is gone). The
          row scrolls natively — touch swipe on a phone, the two
@@ -1636,7 +1636,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
         </button>
         </div>
-        <button type="button" class="radio-btn-nav" id="radioBtn" aria-pressed="false" aria-label="Messiah Music Radio — play random songs from random tapes">📻 Messiah Music Radio</button>
+        <button type="button" class="radio-btn-nav" id="radioBtn" aria-pressed="false" aria-label="Legendary Radio — play random songs from random tapes">📻 Legendary Radio</button>
         </div>
       </nav>
 
@@ -1676,7 +1676,7 @@
       </section>
 
       <section class="home-intro" aria-label="About this library">
-        <p>Legendary Mixtapes is a free mixtape library — <strong>9,668 tapes and 182,221 tracks</strong> stacked in crates by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by crate, search any artist, tape or song title, or press play on Messiah Music Radio and let it shuffle.</p>
+        <p>Legendary Mixtapes is a free mixtape library — <strong>9,668 tapes and 182,221 tracks</strong> stacked in crates by region and scene: East Coast, Dirty South, Midwest and West Coast hip-hop, plus R&amp;B, reggae &amp; dancehall, house, go-go and bounce, live recordings, freestyles and DJ sets, running from 1980s DJ tapes to this year's drops. Every tape streams and downloads free through the Internet Archive — no paywall, no sign-up. Dig by crate, search any artist, tape or song title, or press play on Legendary Radio and let it shuffle.</p>
       </section>
 
       <div class="ad-slot" role="complementary" aria-label="Advertisement placeholder">
@@ -1785,8 +1785,8 @@
             <button type="button" class="feat-arrow" id="spotcNext" aria-label="Next tape spotlight">›</button>
           </div>
         </section>
-        <section class="home-sec" aria-label="Messiah Music Radio playlists">
-          <div class="home-sec-head spotc-head"><h2>Messiah Music Radio — Playlists</h2>
+        <section class="home-sec" aria-label="Legendary Radio playlists">
+          <div class="home-sec-head spotc-head"><h2>Legendary Radio — Playlists</h2>
           </div>
           <p class="home-sec-sub">Press play and the radio shuffles random songs from that crate's tapes — the queue lines up ten deep in the player bar, with Prev / Next to ride it.</p>
           <div class="flip-stage flip-stage-tile">
@@ -2234,7 +2234,7 @@
            same slot in the bar and toggled the same way; only
            the list inside differs (the song playing now plus
            the 10 coming up, tap a row to jump to it). -->
-      <div class="player-tracks" id="playerQueueWrap"><ol id="playerQueue" aria-label="Messiah Music Radio queue — the song playing now first, then the ten songs coming up; tap a song to jump to it"></ol></div>
+      <div class="player-tracks" id="playerQueueWrap"><ol id="playerQueue" aria-label="Legendary Radio queue — the song playing now first, then the ten songs coming up; tap a song to jump to it"></ol></div>
       <div class="player-embed" id="playerEmbedWrap" hidden></div>
     </div>
 
@@ -3581,8 +3581,8 @@
       // button: the bar's Close stops the radio and closes the
       // player in one tap. Tapping the Radio button again also
       // stops it, and so does playing any tape by hand.
-      // ——— Build 117: Messiah Music Radio runs off a queue ———
-      // The button is renamed Messiah Music Radio, and the picks
+      // ——— Build 117: Legendary Radio runs off a queue ———
+      // The button is renamed Legendary Radio, and the picks
       // are now lined up ahead of time in radioQueue instead of
       // being rolled one at a time as each song ends. Each pick
       // names a real song up front: the tape is a streamable
@@ -3737,7 +3737,7 @@
         }
         if (radioBtn){
           radioBtn.setAttribute('aria-pressed', radioOn ? 'true' : 'false');
-          radioBtn.textContent = radioOn ? '📻 Messiah Music Radio — On' : '📻 Messiah Music Radio';
+          radioBtn.textContent = radioOn ? '📻 Legendary Radio — On' : '📻 Legendary Radio';
         }
         if (playerQueueBtn) playerQueueBtn.hidden = !radioOn;
         if (radioOn) renderRadioQueue();
@@ -3799,12 +3799,12 @@
         radioEnsureQueue();
         setRadio(true);
         showPlayer();
-        playerTitle.textContent = '📻 Messiah Music Radio';
+        playerTitle.textContent = '📻 Legendary Radio';
         playerArtist.textContent = 'Picking a random tape…';
-        playerStatus.textContent = 'Messiah Music Radio is starting — a random song from a random tape.';
+        playerStatus.textContent = 'Legendary Radio is starting — a random song from a random tape.';
         radioPlayCurrent();
       }
-      // Build 148: a homepage radio playlist — Messiah Music Radio
+      // Build 148: a homepage radio playlist — Legendary Radio
       // shuffling random songs from one shelf's tapes (or every
       // shelf when shelf is null). Same queue, same player bar.
       function startRadioPlaylist(shelf){
@@ -3815,11 +3815,11 @@
         radioEnsureQueue();
         setRadio(true);
         showPlayer();
-        playerTitle.textContent = '📻 Messiah Music Radio';
+        playerTitle.textContent = '📻 Legendary Radio';
         playerArtist.textContent = radioShelfFilter ? (radioShelfFilter + ' playlist') : 'Every crate playlist';
         playerStatus.textContent = radioShelfFilter
-          ? 'Messiah Music Radio is playing the ' + radioShelfFilter + ' playlist — random songs from ' + radioShelfFilter + ' tapes.'
-          : 'Messiah Music Radio is playing every crate — random songs from random tapes.';
+          ? 'Legendary Radio is playing the ' + radioShelfFilter + ' playlist — random songs from ' + radioShelfFilter + ' tapes.'
+          : 'Legendary Radio is playing every crate — random songs from random tapes.';
         radioPlayCurrent();
       }
       function stopRadio(){
@@ -4132,7 +4132,7 @@
           // song that is really playing.
           playerTitle.textContent = tr.label;
           playerArtist.textContent = (radioTape.artist || '') + ' — from the tape “' + (radioTape.title || '') + '”';
-          playerStatus.textContent = '📻 Messiah Music Radio — on air';
+          playerStatus.textContent = '📻 Legendary Radio — on air';
           var curQ = radioQueue[radioQueueIdx];
           if (curQ && curQ.tape === radioTape && curQ.song !== tr.label) curQ.song = tr.label;
           radioEnsureQueue();
@@ -4320,7 +4320,7 @@
           if (data && data.metadata && data.metadata.title && !title) playerTitle.textContent = data.metadata.title;
           var startAt = 0;
           if (opts && opts.radioSong && playlist.length){
-            // Build 117: a Messiah Music Radio queue pick names
+            // Build 117: a Legendary Radio queue pick names
             // its song up front (from TRACKLISTS). Play that exact
             // track when the loaded file list carries it — exact
             // match on the cleaned name first, then a containment
@@ -4933,7 +4933,7 @@
             var fb = t ? shelfCoverClass(t) : shelfCoverClass({ shelf: p.shelf });
             var colorCls = t ? t.color : 'c-gold';
             var img = t ? coverImgHTML(t) : '';
-            return '<button type="button" class="radio-tile" data-radio-shelf="' + esc(p.shelf) + '" aria-label="Play the ' + esc(p.name) + ' playlist on Messiah Music Radio">' +
+            return '<button type="button" class="radio-tile" data-radio-shelf="' + esc(p.shelf) + '" aria-label="Play the ' + esc(p.name) + ' playlist on Legendary Radio">' +
               '<span class="radio-art cover ' + colorCls + ' ' + fb + '">' + img +
                 '<span class="fb-panel"><span class="ctitle" style="display:block;">' + esc(p.name) + '</span></span>' +
                 '<span class="radio-play-badge" aria-hidden="true">▶</span>' +
